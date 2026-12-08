@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style>
+    :root {
+      --background: #f8fafc; --foreground: #0f172a; --card: #ffffff;
+      --card-border: #e2e8f0; --border: #cbd5e1; --muted-foreground: #64748b;
+      --primary: #2563eb; --primary-foreground: #ffffff;
+      --secondary: #eff6ff; --secondary-foreground: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: var(--background); color: var(--foreground);
+      -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none;
+    }
+    body { padding: 8px; display: flex; flex-direction: column; }
+    body > div { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; height: 100%; }
+    body > div > div:first-child {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px 10px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 6px; font-size: 12px; flex-shrink: 0;
+    }
+    body > div > div:first-child > div {
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    }
+    button {
+      font-family: inherit; font-size: 12px; line-height: 1.25; white-space: nowrap;
+      padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--card); color: var(--foreground); cursor: pointer; font-weight: 500;
+    }
+    button:hover { background: #f1f5f9; }
+    button.bg-\[var\(--primary\)\], button.active-zone {
+      background: var(--primary) !important; color: var(--primary-foreground) !important;
+      border-color: var(--primary) !important; font-weight: 600;
+    }
+    button.bg-\[var\(--secondary\)\] {
+      background: var(--secondary) !important; color: var(--secondary-foreground) !important;
+      border-color: #bfdbfe !important; font-weight: 600;
+    }
+    #vp, #viewport {
+      position: relative; width: 100%; flex: 1; min-height: 0; height: auto !important;
+      border-radius: 10px; border: 1px solid var(--border); background: #ffffff;
+      overflow: hidden; cursor: grab; touch-action: none;
+    }
+    #vp:active, #viewport:active { cursor: grabbing; }
+    #vp > div, #viewport > div {
+      position: absolute; bottom: 8px; left: 8px; right: 8px; width: fit-content; max-width: calc(100% - 16px);
+      padding: 4px 9px; border-radius: 7px; background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border); font-size: 11px; color: var(--muted-foreground);
+      pointer-events: none;
+    }
+    #zl, #zoom-label { font-family: ui-monospace, monospace; min-width: 40px; text-align: center; color: var(--muted-foreground); }
+    @media (max-width: 680px) {
+      body { padding: 5px; }
+      body > div { gap: 5px; }
+      body > div > div:first-child {
+        flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        padding: 5px 8px; justify-content: flex-start; scrollbar-width: none;
+      }
+      body > div > div:first-child::-webkit-scrollbar { display: none; }
+      body > div > div:first-child > div { flex-wrap: nowrap; flex-shrink: 0; }
+      button { padding: 4px 8px; font-size: 11.5px; }
+      #vp > div, #viewport > div { font-size: 10.5px; padding: 3px 7px; }
+    }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0 select-none">
+  <div class="py-1.5 space-y-2">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[var(--card-border)] text-xs">
+      <div class="flex items-center gap-1.5">
+        <button id="b-s1" onclick="sw('s1')" class="px-2.5 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+          画风 1：单点深挖风（脑技术二维选型坐标 + 生物反馈闭环）
+        </button>
+        <button id="b-s2" onclick="sw('s2')" class="px-2.5 py-1 rounded-md font-semibold border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          画风 2：全章一图风（四步追问适中密度卡片）
+        </button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="fit()" class="px-2 py-0.5 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">适配</button>
+        <button onclick="dl()" class="px-2.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium hover:opacity-90">⬇ 导出 .excalidraw</button>
+      </div>
+    </div>
+    <div id="vp" class="w-full h-[375px] rounded-lg border border-[var(--card-border)] overflow-hidden cursor-grab active:cursor-grabbing">
+      <canvas id="cv"></canvas>
+    </div>
+  </div>
+  <script>
+    const DATA = {
+      s1: {"w":1470,"h":516,"name":"专题1研究与调控技术_画风1_选型坐标与生物反馈闭环卡.excalidraw","els":[{"t":"text","x":50,"y":28,"w":746,"h":29,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":791901,"rd":0,"tx":"研究与调控技术核心原理 —— 怎么按问题选脑技术？生物反馈如何形成闭环？","fs":21,"lh":1.35},{"t":"text","x":50,"y":60,"w":839,"h":18,"sc":"#6c757d","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":799820,"rd":0,"tx":"课本锚定提纯（第1章动态控制痛点 × 第10章眼动预判 × 第13章放松与模拟训练）：摒弃死背参数，紧抓「问题匹配」与「测—馈—调闭环」","fs":13,"lh":1.35},{"t":"rectangle","x":50,"y":104,"w":640,"h":372,"sc":"#5f3dc4","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":807739,"rd":1},{"t":"rectangle","x":52,"y":106,"w":636,"h":36,"sc":"transparent","bg":"#f3f0ff","sw":1,"ss":"solid","r":0,"sd":815658,"rd":1},{"t":"line","x":58,"y":142,"w":624,"h":1,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":823577,"rd":1,"pts":[[0,0],[624,0]],"sa":null,"ea":null},{"t":"text","x":64,"y":113,"w":399,"h":21,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":831496,"rd":0,"tx":"🧭 脑与认知观测技术选型二维坐标（按科学问题匹配！）","fs":15,"lh":1.35},{"t":"arrow","x":118,"y":410,"w":1,"h":250,"sc":"#495057","bg":"transparent","sw":1.8,"ss":"solid","r":1,"sd":839415,"rd":1,"pts":[[0,0],[0,-250]],"sa":null,"ea":"arrow"},{"t":"arrow","x":118,"y":410,"w":542,"h":1,"sc":"#495057","bg":"transparent","sw":1.8,"ss":"solid","r":1,"sd":847334,"rd":1,"pts":[[0,0],[542,0]],"sa":null,"ea":"arrow"},{"t":"text","x":60,"y":166,"w":35,"h":45,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":855253,"rd":0,"tx":"运动\n自然度\n(高)","fs":11,"lh":1.35},{"t":"text","x":60,"y":362,"w":23,"h":30,"sc":"#868e96","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":863172,"rd":0,"tx":"躺卧\n受限","fs":11,"lh":1.35},{"t":"text","x":268,"y":418,"w":210,"h":17,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":871091,"rd":0,"tx":"时间分辨率：秒级(慢) ➔ 毫秒级(快)","fs":12,"lh":1.35},{"t":"rectangle","x":136,"y":172,"w":235,"h":88,"sc":"#0c8599","bg":"#e3fafc","sw":1.5,"ss":"solid","r":0,"sd":879010,"rd":1},{"t":"text","x":146,"y":180,"w":181,"h":62,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":886929,"rd":0,"tx":"【fNIRS 近红外成像】\n• 测浅表皮层血红蛋白\n• 抗运动干扰较好，适合动态任务\n  认知负荷；但测不到深部脑区","fs":11.5,"lh":1.34},{"t":"rectangle","x":393,"y":172,"w":265,"h":88,"sc":"#2f9e44","bg":"#ebfbee","sw":1.5,"ss":"solid","r":0,"sd":894848,"rd":1},{"t":"text","x":403,"y":180,"w":219,"h":62,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":902767,"rd":0,"tx":"【眼动追踪 + MoBI 移动脑体成像】\n• 课本冰球实验：高手看球杆线索预判，\n  新手死盯球本身！\n• 真实运动脑+眼+肌电同步(难在去伪迹)","fs":11.5,"lh":1.34},{"t":"rectangle","x":136,"y":286,"w":235,"h":96,"sc":"#1971c2","bg":"#e7f5ff","sw":1.5,"ss":"solid","r":0,"sd":910686,"rd":1},{"t":"text","x":146,"y":294,"w":199,"h":62,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":918605,"rd":0,"tx":"【fMRI 功能磁共振】\n• 测 BOLD 血氧信号(间接反映神经)\n• ★全脑覆盖、高空间分辨率！\n• 查参与脑区/专家网络；不能大幅动","fs":11.5,"lh":1.34},{"t":"rectangle","x":393,"y":286,"w":265,"h":96,"sc":"#d9480f","bg":"#fff4e6","sw":1.5,"ss":"solid","r":0,"sd":926524,"rd":1},{"t":"text","x":403,"y":294,"w":207,"h":62,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":934443,"rd":0,"tx":"【EEG 脑电 / ERP · MEG 脑磁】\n• ★毫秒级时间分辨率！查何时加工\n• P300(注意)·N200(抑制)·ERN(纠错)\n• 空间定位粗，易受眼动/肌电干扰","fs":11.5,"lh":1.34},{"t":"text","x":64,"y":440,"w":577,"h":17,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":942362,"rd":0,"tx":"⚡ 探因果用无创脑刺激：TMS(磁场测皮层兴奋性MEP) · tDCS(微电流调学习，个体差异大≠直接提成绩)","fs":12,"lh":1.35},{"t":"rectangle","x":785,"y":104,"w":645,"h":202,"sc":"#0c8599","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":950281,"rd":1},{"t":"rectangle","x":787,"y":106,"w":641,"h":36,"sc":"transparent","bg":"#e3fafc","sw":1,"ss":"solid","r":0,"sd":958200,"rd":1},{"t":"line","x":793,"y":142,"w":629,"h":1,"sc":"#0c8599","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":966119,"rd":1,"pts":[[0,0],[629,0]],"sa":null,"ea":null},{"t":"text","x":799,"y":113,"w":500,"h":21,"sc":"#0c8599","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":974038,"rd":0,"tx":"🔄 生物反馈 vs 普通监测：必须形成「测—馈—调」闭环（课本 p.234）","fs":15,"lh":1.35},{"t":"rectangle","x":803,"y":156,"w":165,"h":42,"sc":"#495057","bg":"#f8f9fa","sw":1.5,"ss":"solid","r":0,"sd":981957,"rd":1},{"t":"text","x":813,"y":164,"w":141,"h":29,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":989876,"rd":0,"tx":"① 仪器采集生理信号\n  (心率/肌电/脑电/皮电)","fs":11.5,"lh":1.25},{"t":"arrow","x":968,"y":177,"w":45,"h":1,"sc":"#0c8599","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":997795,"rd":1,"pts":[[0,0],[45,0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":1013,"y":156,"w":165,"h":42,"sc":"#0c8599","bg":"#e3fafc","sw":1.5,"ss":"solid","r":0,"sd":1005714,"rd":1},{"t":"text","x":1023,"y":164,"w":122,"h":29,"sc":"#0c8599","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1013633,"rd":0,"tx":"② 转化为可视听反馈\n  (让内隐状态看得见)","fs":11.5,"lh":1.25},{"t":"arrow","x":1178,"y":177,"w":45,"h":1,"sc":"#2f9e44","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1021552,"rd":1,"pts":[[0,0],[45,0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":1223,"y":156,"w":188,"h":42,"sc":"#2f9e44","bg":"#ebfbee","sw":1.5,"ss":"solid","r":0,"sd":1029471,"rd":1},{"t":"text","x":1233,"y":164,"w":152,"h":29,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1037390,"rd":0,"tx":"③ 个体主动呼吸/放松调节\n  (渐进先紧后松·自生温暖)","fs":11.5,"lh":1.25},{"t":"arrow","x":1317,"y":198,"w":432,"h":20,"sc":"#2f9e44","bg":"transparent","sw":2,"ss":"dashed","r":1,"sd":1045309,"rd":1,"pts":[[0,0],[0,20],[-432,20],[-432,0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":804.0,"y":207,"w":162,"h":21,"sc":"#2f9e44","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":1053228,"rd":1},{"t":"text","x":810.0,"y":210,"w":150,"h":15,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1061147,"rd":0,"tx":"生理唤醒与肌张力实时回落","fs":12,"lh":1.25},{"t":"text","x":801,"y":238,"w":608,"h":34,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1069066,"rd":0,"tx":"• 辨析考点：普通穿戴手环仅停在①；生物反馈训练必须包含③个体依据反馈主动学会自我调节！\n• 四类配对：HRV心率变异性(呼吸抗压) · EMG肌电(降多余肌紧张) · EEG(专注情绪) · EDA皮电(觉察唤醒)","fs":12,"lh":1.38},{"t":"rectangle","x":785,"y":326,"w":645,"h":141.2,"sc":"#2f9e44","bg":"#fff9db","sw":2,"ss":"solid","r":1,"sd":1076985,"rd":1},{"t":"rectangle","x":787,"y":328,"w":641,"h":34.2,"sc":"transparent","bg":"#ffec99","sw":1,"ss":"solid","r":0,"sd":1084904,"rd":1},{"t":"line","x":793,"y":362.2,"w":629,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1092823,"rd":1,"pts":[[0,0.0],[629,0.0]],"sa":null,"ea":null},{"t":"text","x":797,"y":333.8,"w":429,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1100742,"rd":0,"tx":"🎯 VR/AR 虚拟现实 × 课本第13章「模拟训练」先期适应原理","fs":15,"lh":1.3},{"t":"text","x":797,"y":368.8,"w":614,"h":90,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1108661,"rd":0,"tx":"• 课本理论根基【适应 Adaptation】(p.236)：针对关键落后球、裁判错判、观众倒彩做实景/图像模\n   拟，\n  建立稳固动力定型，防止实战超强应激刺激打断动作自动化。\n• VR/AR 升级价值：在可控、可重复、安全(尤适伤后康复与焦虑脱敏)环境中复现高压赛场并同步测生\n   理。","fs":13,"lh":1.38},{"t":"arrow","x":690,"y":254,"w":95,"h":50,"sc":"#0c8599","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1116580,"rd":1,"pts":[[0,0],[95,-50]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":700.0,"y":208.0,"w":75,"h":21,"sc":"#0c8599","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":1124499,"rd":1},{"t":"text","x":706.0,"y":211.0,"w":63,"h":15,"sc":"#0c8599","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1132418,"rd":0,"tx":"监测转干预","fs":12,"lh":1.25},{"t":"arrow","x":1107.5,"y":306,"w":1,"h":20,"sc":"#2f9e44","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1140337,"rd":1,"pts":[[0.0,0],[0.0,20]],"sa":null,"ea":"arrow"}]},
+      s2: {"w":1500,"h":570,"name":"专题1研究与调控技术_画风2_全章四问推导图.excalidraw","els":[{"t":"text","x":50,"y":26,"w":872,"h":29,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":791901,"rd":0,"tx":"专题一《运动心理研究与调控新技术》（第09–10课 × 课本锚定版）—— 四步追问推导全图","fs":21,"lh":1.35},{"t":"rectangle","x":50,"y":76,"w":450,"h":123.2,"sc":"#5f3dc4","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":799820,"rd":1},{"t":"rectangle","x":52,"y":78,"w":446,"h":34.2,"sc":"transparent","bg":"#f3f0ff","sw":1,"ss":"solid","r":0,"sd":807739,"rd":1},{"t":"line","x":58,"y":112.2,"w":434,"h":1,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":815658,"rd":1,"pts":[[0,0.0],[434,0.0]],"sa":null,"ea":null},{"t":"text","x":62,"y":83.8,"w":337,"h":20,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":823577,"rd":0,"tx":"第1问：有了问卷和反应时，为何还要引脑技术？","fs":15,"lh":1.3},{"t":"text","x":62,"y":118.8,"w":397,"h":72,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":831496,"rd":0,"tx":"• 传统四法(问卷/行为实验/观察访谈/心理干预)简便实用，但\n  主观报告易有偏差，且看不见几百毫秒内的神经加工黑箱\n• 课本 p.15 痛点：动态对抗项目难做实验控制，传统偏静态射击\n• 铁律：新技术仍须结合行为指标与任务情境解释(忌看图猜心)","fs":13,"lh":1.38},{"t":"rectangle","x":555,"y":76,"w":465,"h":141.2,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":839415,"rd":1},{"t":"rectangle","x":557,"y":78,"w":461,"h":34.2,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":847334,"rd":1},{"t":"line","x":563,"y":112.2,"w":449,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":855253,"rd":1,"pts":[[0,0.0],[449,0.0]],"sa":null,"ea":null},{"t":"text","x":567,"y":83.8,"w":328,"h":20,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":863172,"rd":0,"tx":"附：运动表现涉及哪些核心脑系统与成像大类？","fs":15,"lh":1.3},{"t":"text","x":567,"y":118.8,"w":439,"h":90,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":871091,"rd":0,"tx":"• 脑系统分工：视觉皮层(识别球路) · 前额叶(注意/工作记忆/决策)\n  · 运动皮层(准备执行) · 小脑(协调纠错) · 基底节(习惯与技能)\n• 成像二分法：结构成像(MRI灰质皮层厚度 · DTI白质纤维束) vs\n  功能成像(电磁直接记录 EEG/MEG · 血流动力学间接测量 fMRI/fNIRS\n   )","fs":13,"lh":1.38},{"t":"rectangle","x":1075,"y":76,"w":385,"h":123.2,"sc":"#0c8599","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":879010,"rd":1},{"t":"rectangle","x":1077,"y":78,"w":381,"h":34.2,"sc":"transparent","bg":"#e3fafc","sw":1,"ss":"solid","r":0,"sd":886929,"rd":1},{"t":"line","x":1083,"y":112.2,"w":369,"h":1,"sc":"#0c8599","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":894848,"rd":1,"pts":[[0,0.0],[369,0.0]],"sa":null,"ea":null},{"t":"text","x":1087,"y":83.8,"w":219,"h":20,"sc":"#0c8599","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":902767,"rd":0,"tx":"附：课本经典认知实验范式衔接","fs":15,"lh":1.3},{"t":"text","x":1087,"y":118.8,"w":276,"h":72,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":910686,"rd":0,"tx":"• 眼动记录(课本 p.159)：冰球守门员高手盯\n  球杆线索提前预判，初学者死盯冰球滞后\n• 双重任务范式(课本 p.401)：用次任务反应\n  时延缓量测算主任务占用的注意资源容量","fs":13,"lh":1.38},{"t":"arrow","x":500,"y":137.6,"w":55,"h":9.0,"sc":"#1971c2","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":918605,"rd":1,"pts":[[0,0.0],[55,9.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":502.5,"y":121.1,"w":50,"h":21,"sc":"#1971c2","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":926524,"rd":1},{"t":"text","x":508.5,"y":124.1,"w":38,"h":15,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":934443,"rd":0,"tx":"脑底座","fs":12,"lh":1.25},{"t":"arrow","x":1020,"y":146.6,"w":55,"h":9.0,"sc":"#0c8599","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":942362,"rd":1,"pts":[[0,0.0],[55,-9.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":1016.5,"y":121.1,"w":62,"h":21,"sc":"#0c8599","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":950281,"rd":1},{"t":"text","x":1022.5,"y":124.1,"w":50,"h":15,"sc":"#0c8599","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":958200,"rd":0,"tx":"课本衔接","fs":12,"lh":1.25},{"t":"arrow","x":755,"y":217.2,"w":1,"h":38.0,"sc":"#d9480f","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":966119,"rd":1,"pts":[[0,0.0],[0,38.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":539.5,"y":223.2,"w":431,"h":21,"sc":"#d9480f","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":974038,"rd":1},{"t":"text","x":545.5,"y":226.2,"w":419,"h":15,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":981957,"rd":0,"tx":"第2问：不同科学问题，分别匹配哪种脑观测或脑刺激技术？（高频连线题）","fs":12,"lh":1.25},{"t":"rectangle","x":50,"y":259.2,"w":455,"h":105.2,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":989876,"rd":1},{"t":"rectangle","x":52,"y":261.2,"w":451,"h":34.2,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":997795,"rd":1},{"t":"line","x":58,"y":295.4,"w":439,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1005714,"rd":1,"pts":[[0,0.0],[439,0.0]],"sa":null,"ea":null},{"t":"text","x":62,"y":267.0,"w":290,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1013633,"rd":0,"tx":"① 问「何时加工/毫秒时程」➔ EEG / MEG","fs":15,"lh":1.3},{"t":"text","x":62,"y":302.0,"w":407,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1021552,"rd":0,"tx":"• 毫秒级时间分辨率，空间定位较粗、怕运动肌电伪迹\n• ERP成分：P300(注意分配) · N200(冲突抑制) · ERN(错误监测)\n• 节律频段：Alpha(注意) · Mu(动作观察与表象) · Theta(控制)","fs":13,"lh":1.38},{"t":"rectangle","x":535,"y":259.2,"w":460,"h":105.2,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1029471,"rd":1},{"t":"rectangle","x":537,"y":261.2,"w":456,"h":34.2,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":1037390,"rd":1},{"t":"line","x":543,"y":295.4,"w":444,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1045309,"rd":1,"pts":[[0,0.0],[444,0.0]],"sa":null,"ea":null},{"t":"text","x":547,"y":267.0,"w":374,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1053228,"rd":0,"tx":"② 问「哪块脑区/动态运动」➔ fMRI / fNIRS / MoBI","fs":15,"lh":1.3},{"t":"text","x":547,"y":302.0,"w":400,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1061147,"rd":0,"tx":"• fMRI：测BOLD血氧(间接)，全脑高空间精度，但限制自然运动\n• fNIRS：测浅表皮层血红蛋白，允许动态运动测负荷，深度有限\n• MoBI：移动EEG+眼动+动捕+肌电同步测真实运动(难在同步去噪)","fs":13,"lh":1.38},{"t":"rectangle","x":1025,"y":259.2,"w":435,"h":123.2,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1069066,"rd":1},{"t":"rectangle","x":1027,"y":261.2,"w":431,"h":34.2,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":1076985,"rd":1},{"t":"line","x":1033,"y":295.4,"w":419,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1084904,"rd":1,"pts":[[0,0.0],[419,0.0]],"sa":null,"ea":null},{"t":"text","x":1037,"y":267.0,"w":321,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1092823,"rd":0,"tx":"③ 问「改变脑活动后行为变吗」➔ TMS / tDCS","fs":15,"lh":1.3},{"t":"text","x":1037,"y":302.0,"w":405,"h":72,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1100742,"rd":0,"tx":"• 从相关观察走向因果干预探索：\n  - TMS(经颅磁刺激)：磁生电测运动皮层兴奋性与 MEP\n  - tDCS(经颅直流电)：弱电流调兴奋性(个体差异大，非必提成绩\n   !)","fs":13,"lh":1.38},{"t":"arrow","x":755,"y":382.4,"w":1,"h":38.0,"sc":"#2f9e44","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1108661,"rd":1,"pts":[[0,0.0],[0,38.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":564.0,"y":388.4,"w":382,"h":21,"sc":"#2f9e44","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1116580,"rd":1},{"t":"text","x":570.0,"y":391.4,"w":370,"h":15,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1124499,"rd":0,"tx":"第3–4问：如何把监测转化为调控训练，并联合诊断赛场疑难问题？","fs":12,"lh":1.25},{"t":"rectangle","x":50,"y":424.4,"w":700,"h":105.2,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1132418,"rd":1},{"t":"rectangle","x":52,"y":426.4,"w":696,"h":34.2,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1140337,"rd":1},{"t":"line","x":58,"y":460.6,"w":684,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1148256,"rd":1,"pts":[[0,0.0],[684,0.0]],"sa":null,"ea":null},{"t":"text","x":62,"y":432.2,"w":395,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1156175,"rd":0,"tx":"第3问：生物反馈闭环 × 课本第13章放松/表象/模拟训练","fs":15,"lh":1.3},{"t":"text","x":62,"y":467.2,"w":613,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1164094,"rd":0,"tx":"• 生物反馈核心：采集信号 ➔ 可视听反馈 ➔ 配合渐进放松(先紧后松)/自生放松(温暖沉重)主动调节\n  四类型：HRV(呼吸抗压) · EMG(减多余肌张力，呼应表象念动EMG) · EEG(专注) · EDA(皮电唤醒)\n• VR/AR 模拟训练：数字化实现课本「模拟训练」适应(Adaptation)机制，复现关键分与观众压力","fs":13,"lh":1.38},{"t":"rectangle","x":780,"y":424.4,"w":680,"h":105.2,"sc":"#c92a2a","bg":"#fff5f5","sw":2,"ss":"solid","r":1,"sd":1172013,"rd":1},{"t":"rectangle","x":782,"y":426.4,"w":676,"h":34.2,"sc":"transparent","bg":"#ffc9c9","sw":1,"ss":"solid","r":0,"sd":1179932,"rd":1},{"t":"line","x":788,"y":460.6,"w":664,"h":1,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1187851,"rd":1,"pts":[[0,0.0],[664,0.0]],"sa":null,"ea":null},{"t":"text","x":792,"y":432.2,"w":446,"h":20,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1195770,"rd":0,"tx":"第4问：综合案例模板（平时稳定，关键分接发球频频判断失误）","fs":15,"lh":1.3},{"t":"text","x":792,"y":467.2,"w":616,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1203689,"rd":0,"tx":"• 按环节精准配对：看球线索慢 ➔【眼动仪】｜ 几百毫秒预判/抢攻抑制失常 ➔【EEG + 反应时实验】\n• 关键分大脑决策网络 ➔【fMRI】｜ 临场心率飙升手僵 ➔【HRV/EMG生物反馈】\n• 比赛高压情境适应练习 ➔【VR模拟训练】｜ 日常负荷与疲劳监控 ➔【穿戴设备 + 心理量表基线】","fs":13,"lh":1.38}]}
+    };
+    let cur='s1',sc=0.6,ox=8,oy=8,drag=false,lx=0,ly=0;
+    const vp=document.getElementById('vp'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+    function jit(v,s,a){const h=Math.sin(s*12.9898)*43758.5453;return v+((h-Math.floor(h))-0.5)*a;}
+    function rr(x,y,w,h,r){const d=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+d,y);ctx.arcTo(x+w,y,x+w,y+h,d);ctx.arcTo(x+w,y+h,x,y+h,d);ctx.arcTo(x,y+h,x,y,d);ctx.arcTo(x,y,x+w,y,d);ctx.closePath();}
+    function sw(k){cur=k;const act="px-2.5 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]",idl="px-2.5 py-1 rounded-md font-semibold border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]";document.getElementById('b-s1').className=k==='s1'?act:idl;document.getElementById('b-s2').className=k==='s2'?act:idl;fit();}
+    function fit(){const r=vp.getBoundingClientRect(),d=DATA[cur];sc=Math.min((r.width-16)/d.w,(r.height-16)/d.h);ox=(r.width-d.w*sc)/2;oy=Math.max(6,(r.height-d.h*sc)/2);draw();}
+    function draw(){const r=vp.getBoundingClientRect(),dpr=window.devicePixelRatio||1,d=DATA[cur];cv.width=r.width*dpr;cv.height=r.height*dpr;cv.style.width=r.width+'px';cv.style.height=r.height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#ffffff';ctx.fillRect(0,0,r.width,r.height);ctx.save();ctx.translate(ox,oy);ctx.scale(sc,sc);ctx.fillStyle='#e9ecef';for(let x=0;x<d.w;x+=24)for(let y=0;y<d.h;y+=24)ctx.fillRect(x-0.7,y-0.7,1.4,1.4);for(const e of d.els){ctx.save();if(e.t==='rectangle'){const rad=e.rd?8:0;if(e.bg&&e.bg!=='transparent'){ctx.fillStyle=e.bg;rr(e.x,e.y,e.w,e.h,rad);ctx.fill();}if(e.sc&&e.sc!=='transparent'){ctx.strokeStyle=e.sc;ctx.lineWidth=e.sw;ctx.setLineDash(e.ss==='dashed'?[7,5]:[]);rr(e.x,e.y,e.w,e.h,rad);ctx.stroke();if(e.r>0&&e.ss==='solid'){ctx.globalAlpha=0.5;ctx.lineWidth=e.sw*0.65;rr(jit(e.x,e.sd,1.1),jit(e.y,e.sd+1,1.1),jit(e.w,e.sd+2,1.1),jit(e.h,e.sd+3,1.1),rad);ctx.stroke();}}}else if(e.t==='line'||e.t==='arrow'){ctx.strokeStyle=e.sc;ctx.lineWidth=e.sw;ctx.lineCap='round';ctx.setLineDash(e.ss==='dashed'?[6,5]:[]);ctx.beginPath();ctx.moveTo(e.x+e.pts[0][0],e.y+e.pts[0][1]);for(let i=1;i<e.pts.length;i++)ctx.lineTo(e.x+e.pts[i][0],e.y+e.pts[i][1]);ctx.stroke();if(e.t==='arrow'&&e.ea==='arrow'){const n=e.pts.length,x1=e.x+e.pts[n-2][0],y1=e.y+e.pts[n-2][1],x2=e.x+e.pts[n-1][0],y2=e.y+e.pts[n-1][1],a=Math.atan2(y2-y1,x2-x1);ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(x2-10*Math.cos(a-0.48),y2-10*Math.sin(a-0.48));ctx.lineTo(x2,y2);ctx.lineTo(x2-10*Math.cos(a+0.48),y2-10*Math.sin(a+0.48));ctx.stroke();}}else if(e.t==='text'){ctx.fillStyle=e.sc;ctx.font=`500 ${e.fs}px "PingFang SC", system-ui, sans-serif`;ctx.textBaseline='top';const ls=e.tx.split('\n'),st=e.fs*(e.lh||1.35);for(let i=0;i<ls.length;i++)ctx.fillText(ls[i],e.x,e.y+i*st+1);}ctx.restore();}ctx.restore();}
+    function dl(){const d=DATA[cur];const els=d.els.map((e,i)=>{const b={id:`g_${i}`,type:e.t,x:e.x,y:e.y,width:e.w,height:e.h,angle:0,strokeColor:e.sc,backgroundColor:e.bg,fillStyle:"solid",strokeWidth:e.sw,strokeStyle:e.ss,roughness:e.r,opacity:100,groupIds:[],frameId:null,roundness:e.rd?{type:3}:null,seed:e.sd,version:1,versionNonce:e.sd+9,isDeleted:false,boundElements:[],updated:1763313600000,link:null,locked:false};if(e.t==='text')Object.assign(b,{text:e.tx,fontSize:e.fs,fontFamily:1,textAlign:"left",verticalAlign:"top",containerId:null,originalText:e.tx,lineHeight:e.lh});else if(e.pts)Object.assign(b,{points:e.pts,lastCommittedPoint:null,startBinding:null,endBinding:null,startArrowhead:null,endArrowhead:e.ea||null});return b;});const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({type:"excalidraw",version:2,source:"https://excalidraw.com",elements:els,appState:{gridSize:null,viewBackgroundColor:"#ffffff"},files:{}},null,2)],{type:"application/json"}));a.download=d.name;a.click();}
+    vp.addEventListener('mousedown',e=>{drag=true;lx=e.clientX;ly=e.clientY;});window.addEventListener('mousemove',e=>{if(!drag)return;ox+=e.clientX-lx;oy+=e.clientY-ly;lx=e.clientX;ly=e.clientY;draw();});window.addEventListener('mouseup',()=>drag=false);
+    vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top,ns=Math.min(2.2,Math.max(0.35,sc*(e.deltaY<0?1.12:0.89)));ox=cx-(cx-ox)*(ns/sc);oy=cy-(cy-oy)*(ns/sc);sc=ns;draw();},{passive:false});
+    window.addEventListener('resize',fit);window.addEventListener('themechange',draw);setTimeout(fit,25);
+  
+    // Touch pan, two-finger pinch-zoom & ?zone=N / ?style=s1|s2 URL deep-linking
+    (function(){
+      const el = document.getElementById('vp') || document.getElementById('viewport');
+      if (el) {
+        let tMode = 0, tx = 0, ty = 0, startDist = 0;
+        function dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+        function mid(t, r) { return [(t[0].clientX + t[1].clientX)/2 - r.left, (t[0].clientY + t[1].clientY)/2 - r.top]; }
+        el.addEventListener('touchstart', e => {
+          if (e.touches.length === 1) { tMode = 1; tx = e.touches[0].clientX; ty = e.touches[0].clientY; }
+          else if (e.touches.length === 2) { tMode = 2; startDist = dist(e.touches); }
+        }, {passive: false});
+        el.addEventListener('touchmove', e => {
+          e.preventDefault();
+          if (tMode === 1 && e.touches.length === 1) {
+            const dx = e.touches[0].clientX - tx, dy = e.touches[0].clientY - ty;
+            tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+            ox += dx; oy += dy; draw();
+          } else if (tMode === 2 && e.touches.length === 2) {
+            const nd = dist(e.touches);
+            if (startDist > 5) {
+              const f = nd / startDist; startDist = nd;
+              const r = el.getBoundingClientRect(), [cx, cy] = mid(e.touches, r);
+              if (typeof zoomBy === 'function') { zoomBy(f, cx, cy); }
+              else if (typeof sc !== 'undefined') {
+                const ns = Math.min(2.8, Math.max(0.25, sc * f));
+                ox = cx - (cx - ox) * (ns / sc); oy = cy - (cy - oy) * (ns / sc); sc = ns; draw();
+              }
+            }
+          }
+        }, {passive: false});
+        el.addEventListener('touchend', () => { tMode = 0; });
+      }
+      // Auto-focus target zone or style from URL query (?zone=1 or ?style=s2)
+      setTimeout(() => {
+        const params = new URLSearchParams(location.search);
+        const st = params.get('style');
+        if (st && typeof sw === 'function') sw(st);
+        const zn = params.get('zone');
+        if (zn !== null) {
+          const zBtns = Array.from(document.querySelectorAll('button[onclick^="focusZone"]'));
+          const idx = parseInt(zn, 10) - 1;
+          if (zBtns[idx]) {
+            zBtns.forEach(b => b.classList.remove('active-zone'));
+            zBtns[idx].classList.add('active-zone');
+            zBtns[idx].click();
+          }
+        } else if (window.innerWidth < 640) {
+          // On narrow mobile portrait screens, default focus first layer so text is immediately legible!
+          const zBtns = Array.from(document.querySelectorAll('button[onclick^="focusZone"]'));
+          if (zBtns[0] && !params.has('overview')) { zBtns[0].click(); }
+        }
+      }, 60);
+    })();
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>第一章《运动心理学的简史与任务》全图总览</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style>
+    :root {
+      --background: #f8fafc; --foreground: #0f172a; --card: #ffffff;
+      --card-border: #e2e8f0; --border: #cbd5e1; --muted-foreground: #64748b;
+      --primary: #2563eb; --primary-foreground: #ffffff;
+      --secondary: #eff6ff; --secondary-foreground: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: var(--background); color: var(--foreground);
+      -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none;
+    }
+    body { padding: 8px; display: flex; flex-direction: column; }
+    body > div { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; height: 100%; }
+    body > div > div:first-child {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px 10px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 6px; font-size: 12px; flex-shrink: 0;
+    }
+    body > div > div:first-child > div {
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    }
+    button {
+      font-family: inherit; font-size: 12px; line-height: 1.25; white-space: nowrap;
+      padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--card); color: var(--foreground); cursor: pointer; font-weight: 500;
+    }
+    button:hover { background: #f1f5f9; }
+    button.bg-\[var\(--primary\)\], button.active-zone {
+      background: var(--primary) !important; color: var(--primary-foreground) !important;
+      border-color: var(--primary) !important; font-weight: 600;
+    }
+    button.bg-\[var\(--secondary\)\] {
+      background: var(--secondary) !important; color: var(--secondary-foreground) !important;
+      border-color: #bfdbfe !important; font-weight: 600;
+    }
+    #vp, #viewport {
+      position: relative; width: 100%; flex: 1; min-height: 0; height: auto !important;
+      border-radius: 10px; border: 1px solid var(--border); background: #ffffff;
+      overflow: hidden; cursor: grab; touch-action: none;
+    }
+    #vp:active, #viewport:active { cursor: grabbing; }
+    #vp > div, #viewport > div {
+      position: absolute; bottom: 8px; left: 8px; right: 8px; width: fit-content; max-width: calc(100% - 16px);
+      padding: 4px 9px; border-radius: 7px; background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border); font-size: 11px; color: var(--muted-foreground);
+      pointer-events: none;
+    }
+    #zl, #zoom-label { font-family: ui-monospace, monospace; min-width: 40px; text-align: center; color: var(--muted-foreground); }
+    @media (max-width: 680px) {
+      body { padding: 5px; }
+      body > div { gap: 5px; }
+      body > div > div:first-child {
+        flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        padding: 5px 8px; justify-content: flex-start; scrollbar-width: none;
+      }
+      body > div > div:first-child::-webkit-scrollbar { display: none; }
+      body > div > div:first-child > div { flex-wrap: nowrap; flex-shrink: 0; }
+      button { padding: 4px 8px; font-size: 11.5px; }
+      #vp > div, #viewport > div { font-size: 10.5px; padding: 3px 7px; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 select-none">
+  <div class="flex flex-col gap-2.5">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span class="font-semibold text-[var(--muted-foreground)] mr-1">快速定位：</span>
+        <button onclick="fitView()" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-80">全图总览</button>
+        <button onclick="focusZone(40, 120, 2055, 405)" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-80">① 心理三分法·简史·金字塔</button>
+        <button onclick="focusZone(50, 560, 1465, 315)" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-80">② 广义狭义区分与四大任务</button>
+        <button onclick="focusZone(1515, 560, 570, 325)" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-80">③ AAASP 伦理·出处核验·考核</button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="zoomBy(1.2)" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)]">＋</button>
+        <span id="zl" class="font-mono tabular-nums text-[var(--muted-foreground)] min-w-[44px] text-center">100%</span>
+        <button onclick="zoomBy(1/1.2)" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)]">－</button>
+        <button onclick="exportEx()" class="px-3 py-1 rounded-lg font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">⬇ 导出 .excalidraw</button>
+      </div>
+    </div>
+    <div id="vp" class="relative w-full h-[700px] rounded-xl border border-[var(--border)] overflow-hidden cursor-grab active:cursor-grabbing">
+      <canvas id="cv"></canvas>
+      <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-[var(--card)]/90 border border-[var(--border)] text-xs text-[var(--muted-foreground)] pointer-events-none">
+        💡 单指/鼠标拖拽 · 双指/滚轮缩放 · 顶部按钮一键跳模块
+      </div>
+    </div>
+  </div>
+  <script>
+    const ELS = [{"t":"rectangle","x":40,"y":28,"w":2055,"h":84,"sc":"#1e1e1e","bg":"#fff9db","sw":2,"ss":"solid","r":1,"sd":791901,"rd":1},{"t":"text","x":68,"y":40,"w":520,"h":34,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":799820,"rd":0,"tx":"第一章《运动心理学的简史与任务》全图总览","fs":25,"lh":1.35},{"t":"text","x":68,"y":78,"w":811,"h":18,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":807739,"rd":0,"tx":"双向车道总主线：心理现象三分法 ➔ 国际三大标志与中国演进 ➔ 广义三合一与狭义三学科区分(谁因谁果) ➔ 任务、金字塔与职业伦理","fs":13,"lh":1.35},{"t":"rectangle","x":40,"y":136,"w":2055,"h":377.5,"sc":"#5f3dc4","bg":"#faf8ff","sw":2,"ss":"dashed","r":1,"sd":1013633,"rd":1},{"t":"rectangle","x":56,"y":122,"w":495,"h":31,"sc":"#5f3dc4","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1021552,"rd":1},{"t":"text","x":68,"y":126,"w":471,"h":23,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1029471,"rd":0,"tx":"第一层：研究对象三分法 × 国际三大标志与本土三层次演进","fs":17,"lh":1.3},{"t":"rectangle","x":65,"y":176,"w":540,"h":179.8,"sc":"#5f3dc4","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":815658,"rd":1},{"t":"rectangle","x":67,"y":178,"w":536,"h":35.5,"sc":"transparent","bg":"#f3f0ff","sw":1,"ss":"solid","r":0,"sd":823577,"rd":1},{"t":"line","x":73,"y":213.6,"w":524,"h":1,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":831496,"rd":1,"pts":[[0,0.0],[524,0.0]],"sa":null,"ea":null},{"t":"text","x":78,"y":184.4,"w":345,"h":20,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":839415,"rd":0,"tx":"① 研究对象地图：心理现象三分法与全书章节对应","fs":15,"lh":1.3},{"t":"text","x":78,"y":220.7,"w":461,"h":126,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":847334,"rd":0,"tx":"• 心理学：研究人的心理现象发生、发展和活动规律的科学。\n  脱胎于生理学与哲学，兼具自然科学与社会科学属性，不是玄学。\n• 运动心理学（广义）：阐明体育运动的心理学基础、研究体育中心理规律。\n• ⭐ 心理现象三分法（整本书的知识地图）：\n  1. 心理过程（认知、情绪情感、意志） ➔ 如第 3 章焦虑\n  2. 个性心理倾向（需要、动机、兴趣） ➔ 第 2 章《动机》\n  3. 个性心理特征（能力、气质、性格） ➔ 第 6 章《人格》","fs":13,"lh":1.38},{"t":"rectangle","x":635,"y":176,"w":650,"h":179.8,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":855253,"rd":1},{"t":"rectangle","x":637,"y":178,"w":646,"h":35.5,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":863172,"rd":1},{"t":"line","x":643,"y":213.6,"w":634,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":871091,"rd":1,"pts":[[0,0.0],[634,0.0]],"sa":null,"ea":null},{"t":"text","x":648,"y":184.4,"w":392,"h":20,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":879010,"rd":0,"tx":"② 国际三大标志性时间节点与奥运指导案例（邱健射击）","fs":15,"lh":1.3},{"t":"text","x":648,"y":220.7,"w":575,"h":126,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":886929,"rd":0,"tx":"• 艾宾浩斯：“心理学有一个漫长的过去，但只有短暂的历史。”\n• 国际三大标志性时间节点（课本与课堂核心）：\n  1. 1879 冯特（德国莱比锡大学创立第一个心理学实验室）➔ 标志着科学心理学的诞生；\n  2. 1925 格里菲斯（美国伊利诺斯大学创立运动心理学实验室）➔ 标志着运动心理学的诞生；\n  3. 1965 国际运动心理学会（ISSP）在罗马成立 ➔ 标志着正式走上科学的发展道路。\n• 🏅 课堂案例（第 2 课｜2008 北京奥运刘淑慧指导射击邱健）：\n  预赛“做个枪傻子，只想射击”；决赛“只关注这一枪、享受比赛”。","fs":13,"lh":1.38},{"t":"rectangle","x":1315,"y":176,"w":755,"h":315.6,"sc":"#0c8599","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":894848,"rd":1},{"t":"rectangle","x":1317,"y":178,"w":751,"h":35.5,"sc":"transparent","bg":"#e3fafc","sw":1,"ss":"solid","r":0,"sd":902767,"rd":1},{"t":"line","x":1323,"y":213.6,"w":739,"h":1,"sc":"#0c8599","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":910686,"rd":1,"pts":[[0,0.0],[739,0.0]],"sa":null,"ea":null},{"t":"text","x":1328,"y":184.5,"w":388,"h":21,"sc":"#0c8599","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":918605,"rd":0,"tx":"③ 中国发展演进 × 心理建设三层次金字塔（第2课PPT）","fs":15,"lh":1.35},{"t":"text","x":1328,"y":220.6,"w":440,"h":90,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":926524,"rd":0,"tx":"• 中国演进：\n  1. 50年代末引进苏联鲁吉克、车尼克娃教材，体育院系开课；\n  2. 1979–80 马启伟牵头成立学会，开启选材与奥运驻队攻关；\n  3. 2000 年后扩展至学校体育与大众健身，形成本土研究体系。\n• 本土研究：姒刚彦(逆境应对) · 张力为(心理疲劳) · 张凯(建设系统)","fs":13,"lh":1.38},{"t":"line","x":1490,"y":321.6,"w":280,"h":140.0,"sc":"#0c8599","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":934443,"rd":1,"pts":[[0,0.0],[-140,140.0],[140,140.0],[0,0.0]],"sa":null,"ea":null},{"t":"line","x":1442,"y":369.6,"w":96,"h":1,"sc":"#0c8599","bg":"transparent","sw":1.5,"ss":"dashed","r":1,"sd":942362,"rd":1,"pts":[[0,0.0],[96,0.0]],"sa":null,"ea":null},{"t":"line","x":1395,"y":416.6,"w":190,"h":1,"sc":"#0c8599","bg":"transparent","sw":1.5,"ss":"dashed","r":1,"sd":950281,"rd":1,"pts":[[0,0.0],[190,0.0]],"sa":null,"ea":null},{"t":"text","x":1467,"y":349.6,"w":48,"h":16,"sc":"#0c8599","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":958200,"rd":0,"tx":"文化教育","fs":11.5,"lh":1.35},{"t":"text","x":1438,"y":387.6,"w":96,"h":16,"sc":"#0c8599","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":966119,"rd":0,"tx":"运动心理知识教育","fs":11.5,"lh":1.35},{"t":"text","x":1454,"y":433.6,"w":72,"h":16,"sc":"#0c8599","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":974038,"rd":0,"tx":"心理技能训练","fs":11.5,"lh":1.35},{"t":"text","x":1660,"y":333.6,"w":254,"h":18,"sc":"#0c8599","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":981957,"rd":0,"tx":"【张凯、张力为(2011) 心理建设三层次】","fs":13,"lh":1.35},{"t":"text","x":1660,"y":359.6,"w":287,"h":17,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":989876,"rd":0,"tx":"▲ 文化教育（境界定向）：哲学、历史、文学艺术","fs":12.5,"lh":1.35},{"t":"text","x":1660,"y":387.6,"w":300,"h":17,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":997795,"rd":0,"tx":"◆ 知识教育（知识定向）：认知、情绪、动机、人格","fs":12.5,"lh":1.35},{"t":"text","x":1660,"y":415.6,"w":326,"h":17,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1005714,"rd":0,"tx":"■ 技能训练（技能定向）：目标、放松、表象、生物反馈","fs":12.5,"lh":1.35},{"t":"arrow","x":1060,"y":513.5,"w":1,"h":62.0,"sc":"#d9480f","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1037390,"rd":1,"pts":[[0,0.0],[0,62.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":910.0,"y":531.5,"w":300,"h":21,"sc":"#d9480f","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":1045309,"rd":1},{"t":"text","x":916.0,"y":534.5,"w":288,"h":15,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1053228,"rd":0,"tx":"核心追问：广义三合一与三称谓怎么分？谁因谁果？","fs":12,"lh":1.25},{"t":"rectangle","x":40,"y":575.5,"w":2055,"h":315.8,"sc":"#d9480f","bg":"#fffcf8","sw":2,"ss":"dashed","r":1,"sd":1179932,"rd":1},{"t":"rectangle","x":56,"y":561.5,"w":424,"h":31,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1187851,"rd":1},{"t":"text","x":68,"y":565.5,"w":400,"h":23,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1195770,"rd":0,"tx":"第二层：广义与狭义对照 × 四大任务、伦理与考纲","fs":17,"lh":1.3},{"t":"rectangle","x":65,"y":615.5,"w":760,"h":197.8,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1061147,"rd":1},{"t":"rectangle","x":67,"y":617.5,"w":756,"h":35.5,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":1069066,"rd":1},{"t":"line","x":73,"y":653.1,"w":744,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1076985,"rd":1,"pts":[[0,0.0],[744,0.0]],"sa":null,"ea":null},{"t":"text","x":78,"y":624.0,"w":452,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1084904,"rd":0,"tx":"④ 广义「三合一」(三大领域) vs 狭义并存三称谓对照（表1-4）","fs":15,"lh":1.3},{"t":"text","x":78,"y":660.2,"w":653,"h":144,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1092823,"rd":0,"tx":"• 广义「运动心理学」（三合一总称）包含三大研究领域：竞技运动心理 · 体育教育心理 · 大众锻炼心理\n• 随各自独立发展，分化出三种并存称谓；横向对比时，“运动心理学”取狭义（亦称竞技运动心理学）：\n  A.【运动心理学（狭义/竞技运动心理学）】｜对象：运动员、教练员｜原因研究模式：心理是因➔成绩是果\n    ▸ 关注成就动机、竞赛焦虑控制、心理选材评定、心理训练，及高水平技能与群体凝聚力\n  B.【体育心理学（对应体育教育领域）】｜对象：学生、体育教师｜提高体育教学教与学的效果\n    ▸ 掌握基础技能＋三大心理建设功能：诱发兴趣习惯、欣赏体育文化、发展健康人格\n  C.【锻炼心理学（对应大众健身领域）】｜对象：普通锻炼大众｜结果研究模式：锻炼是因➔健康是果\n    ▸ 研究锻炼动机与坚持性、锻炼缓解焦虑抑郁、带来「锻炼愉快感」及改善身体自我","fs":13,"lh":1.38},{"t":"rectangle","x":855,"y":615.5,"w":645,"h":215.8,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1100742,"rd":1},{"t":"rectangle","x":857,"y":617.5,"w":641,"h":35.5,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1108661,"rd":1},{"t":"line","x":863,"y":653.1,"w":629,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1116580,"rd":1,"pts":[[0,0.0],[629,0.0]],"sa":null,"ea":null},{"t":"text","x":868,"y":624.0,"w":380,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1124499,"rd":0,"tx":"⑤ 四大主要任务 · 项目特征三因素 · 竞技应用工作链","fs":15,"lh":1.3},{"t":"text","x":868,"y":660.2,"w":470,"h":162,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1132418,"rd":0,"tx":"• 四大主要任务（把双向逻辑拆成具体工作）：\n  1. 研究运动中心理过程特点规律，及个性差异与运动的关系；\n  2. 研究体育活动对心理过程和个性的短期效应与长期影响；\n  3. 研究掌握运动知识、形成技能、进行训练的规律（高原现象与迁移）；\n  4. 研究运动竞赛中人的心理状态问题（最佳唤醒、竞赛焦虑、疲劳评定）。\n• 为何文献偏爱射击、射箭、乒乓球与球类？（课本 p.15 三因素）：\n  ① 项目普及度高易找被试；② 技能主导项比体能项更吃心态；\n  ③ 静态项目（如射击）比剧烈跑跳更易在实验室做实验控制。\n• 竞技应用链：心理评定 ➔ 心理选材(找遗传稳定指标) ➔ 心理训练与咨询","fs":13,"lh":1.38},{"t":"rectangle","x":1530,"y":615.5,"w":540,"h":251.8,"sc":"#e67700","bg":"#fff9db","sw":2,"ss":"solid","r":1,"sd":1140337,"rd":1},{"t":"rectangle","x":1532,"y":617.5,"w":536,"h":35.5,"sc":"transparent","bg":"#ffec99","sw":1,"ss":"solid","r":0,"sd":1148256,"rd":1},{"t":"line","x":1538,"y":653.1,"w":524,"h":1,"sc":"#e67700","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1156175,"rd":1,"pts":[[0,0.0],[524,0.0]],"sa":null,"ea":null},{"t":"text","x":1543,"y":624.0,"w":344,"h":20,"sc":"#e67700","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1164094,"rd":0,"tx":"📎 出处核验 · AAASP 职业伦理 · 课程考核备忘","fs":15,"lh":1.3},{"t":"text","x":1543,"y":660.2,"w":475,"h":198,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1172013,"rd":0,"tx":"• AAASP 6 项职业道德（核心铁律）：\n  能力 · 正直 · 科学责任 · 尊重尊严隐私 · 关心幸福 · 社会责任\n  ➔ 运动员的身心健康与幸福永远高于比赛胜负，严守隐私保密！\n• 历史细节与数据核验（课本/课堂补充）：\n  1. 最早文献：1897 特里普利特自行车社会促进实验（1913 顾拜旦倡议）；\n  2. 1925 格里菲斯实验室：APA 记为「美国首个」；1970 ISSP 创刊；\n  3. 2008 北京奥运 20 名学者服务 16 队获 47/51 金（84/100 奖牌）：\n     展示应用广度，但无对照分组，不可简单当作唯一因果实验；\n  4. 中国早期：1926 马约翰《运动的迁移价值》；1942 吴文忠首译。\n• 📌 本课考核：出勤10%+讨论20%+作业30%+闭卷期末40%；\n  第17周周二交 A4 纸质论文《运动对心理健康的作用》（禁AI）","fs":13,"lh":1.38}];
+
+    let scale = 0.48, ox = 16, oy = 12, drag = false, lx = 0, ly = 0;
+    const vp = document.getElementById('vp'), cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+    const MAX_X = 2135, MAX_Y = 932;
+
+    function jit(v, s, a) { const h = Math.sin(s * 12.9898) * 43758.5453; return v + ((h - Math.floor(h)) - 0.5) * a; }
+    function rrect(x, y, w, h, r) {
+      const d = Math.min(r, w/2, h/2);
+      ctx.beginPath(); ctx.moveTo(x+d, y); ctx.arcTo(x+w, y, x+w, y+h, d); ctx.arcTo(x+w, y+h, x, y+h, d); ctx.arcTo(x, y+h, x, y, d); ctx.arcTo(x, y, x+w, y, d); ctx.closePath();
+    }
+    function fitView() {
+      const r = vp.getBoundingClientRect();
+      scale = Math.min((r.width - 24) / MAX_X, (r.height - 24) / MAX_Y);
+      ox = (r.width - MAX_X * scale) / 2;
+      oy = Math.max(8, (r.height - MAX_Y * scale) / 2);
+      draw();
+    }
+    function focusZone(zx, zy, zw, zh) {
+      const r = vp.getBoundingClientRect();
+      scale = Math.min(1.4, Math.min((r.width - 40) / zw, (r.height - 40) / zh));
+      ox = (r.width - zw * scale) / 2 - zx * scale;
+      oy = (r.height - zh * scale) / 2 - zy * scale;
+      draw();
+    }
+    function zoomBy(f, cx, cy) {
+      const r = vp.getBoundingClientRect();
+      const px = cx !== undefined ? cx : r.width / 2;
+      const py = cy !== undefined ? cy : r.height / 2;
+      const ns = Math.min(2.6, Math.max(0.25, scale * f));
+      ox = px - (px - ox) * (ns / scale);
+      oy = py - (py - oy) * (ns / scale);
+      scale = ns;
+      draw();
+    }
+    function draw() {
+      const r = vp.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+      cv.width = r.width * dpr; cv.height = r.height * dpr;
+      cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
+      document.getElementById('zl').textContent = Math.round(scale * 100) + '%';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, r.width, r.height);
+      ctx.save(); ctx.translate(ox, oy); ctx.scale(scale, scale);
+      ctx.fillStyle = '#e9ecef';
+      for (let gx = 0; gx < MAX_X; gx += 24) for (let gy = 0; gy < MAX_Y; gy += 24) ctx.fillRect(gx-0.8, gy-0.8, 1.6, 1.6);
+      for (const el of ELS) {
+        ctx.save();
+        if (el.t === 'rectangle') {
+          const rad = el.rd ? Math.min(10, Math.min(el.w, el.h)*0.15) : 0;
+          if (el.bg && el.bg !== 'transparent') { ctx.fillStyle = el.bg; rrect(el.x, el.y, el.w, el.h, rad); ctx.fill(); }
+          if (el.sc && el.sc !== 'transparent') {
+            ctx.strokeStyle = el.sc; ctx.lineWidth = el.sw; ctx.setLineDash(el.ss === 'dashed' ? [8,6] : []);
+            rrect(el.x, el.y, el.w, el.h, rad); ctx.stroke();
+            if (el.r > 0 && el.ss === 'solid') { ctx.globalAlpha = 0.5; ctx.lineWidth = el.sw*0.65; rrect(jit(el.x,el.sd,1.2), jit(el.y,el.sd+1,1.2), jit(el.w,el.sd+2,1.2), jit(el.h,el.sd+3,1.2), rad); ctx.stroke(); }
+          }
+        } else if (el.t === 'line' || el.t === 'arrow') {
+          ctx.strokeStyle = el.sc; ctx.lineWidth = el.sw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.setLineDash(el.ss === 'dashed' ? [7,5] : []);
+          ctx.beginPath(); ctx.moveTo(el.x+el.pts[0][0], el.y+el.pts[0][1]);
+          for (let i=1; i<el.pts.length; i++) ctx.lineTo(el.x+el.pts[i][0], el.y+el.pts[i][1]);
+          ctx.stroke();
+          if (el.t === 'arrow' && el.ea === 'arrow') {
+            const n = el.pts.length, x1 = el.x+el.pts[n-2][0], y1 = el.y+el.pts[n-2][1], x2 = el.x+e_pts(el,n-1,0), y2 = el.y+e_pts(el,n-1,1);
+            const a = Math.atan2(y2-y1, x2-x1); ctx.setLineDash([]);
+            ctx.beginPath(); ctx.moveTo(x2-11*Math.cos(a-0.48), y2-11*Math.sin(a-0.48)); ctx.lineTo(x2, y2); ctx.lineTo(x2-11*Math.cos(a+0.48), y2-11*Math.sin(a+0.48)); ctx.stroke();
+          }
+        } else if (el.t === 'text') {
+          ctx.fillStyle = el.sc; ctx.font = `500 ${el.fs}px "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif`; ctx.textBaseline = 'top';
+          const ls = el.tx.split('\n'), st = el.fs * (el.lh || 1.35);
+          for (let i=0; i<ls.length; i++) ctx.fillText(ls[i], el.x, el.y + i*st + 1);
+        }
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+    function e_pts(el,i,j){ return el.pts[i][j]; }
+    function exportEx() {
+      const els = ELS.map((e, i) => {
+        const b = { id:`el_${i+100}`, type:e.t, x:e.x, y:e.y, width:e.w, height:e.h, angle:0, strokeColor:e.sc, backgroundColor:e.bg, fillStyle:"solid", strokeWidth:e.sw, strokeStyle:e.ss, roughness:e.r, opacity:100, groupIds:[], frameId:null, roundness:e.rd?{type:e.t==='rectangle'?3:2}:null, seed:e.sd, version:1, versionNonce:e.sd+17, isDeleted:false, boundElements:[], updated:1763313600000, link:null, locked:false };
+        if (e.t==='text') Object.assign(b, { text:e.tx, fontSize:e.fs, fontFamily:1, textAlign:"left", verticalAlign:"top", containerId:null, originalText:e.tx, lineHeight:e.lh||1.35 });
+        else if (e.t==='line'||e.t==='arrow') Object.assign(b, { points:e.pts, lastCommittedPoint:null, startBinding:null, endBinding:null, startArrowhead:e.sa||null, endArrowhead:e.ea||null });
+        return b;
+      });
+      const blob = new Blob([JSON.stringify({ type:"excalidraw", version:2, source:"https://excalidraw.com", elements:els, appState:{gridSize:null,viewBackgroundColor:"#ffffff"}, files:{} }, null, 2)], {type:"application/json"});
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "运动心理学-第1章简史与任务-全图总览.excalidraw"; a.click();
+    }
+    vp.addEventListener('mousedown', e => { drag=true; lx=e.clientX; ly=e.clientY; });
+    window.addEventListener('mousemove', e => { if(!drag) return; ox+=e.clientX-lx; oy+=e.clientY-ly; lx=e.clientX; ly=e.clientY; draw(); });
+    window.addEventListener('mouseup', () => drag=false);
+    vp.addEventListener('wheel', e => { e.preventDefault(); const r=vp.getBoundingClientRect(); zoomBy(e.deltaY<0?1.12:1/1.12, e.clientX-r.left, e.clientY-r.top); }, {passive:false});
+    window.addEventListener('resize', fitView);
+    window.addEventListener('themechange', draw);
+    setTimeout(fitView, 30);
+  
+    // Touch pan, two-finger pinch-zoom & ?zone=N / ?style=s1|s2 URL deep-linking
+    (function(){
+      const el = document.getElementById('vp') || document.getElementById('viewport');
+      if (el) {
+        let tMode = 0, tx = 0, ty = 0, startDist = 0;
+        function dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+        function mid(t, r) { return [(t[0].clientX + t[1].clientX)/2 - r.left, (t[0].clientY + t[1].clientY)/2 - r.top]; }
+        el.addEventListener('touchstart', e => {
+          if (e.touches.length === 1) { tMode = 1; tx = e.touches[0].clientX; ty = e.touches[0].clientY; }
+          else if (e.touches.length === 2) { tMode = 2; startDist = dist(e.touches); }
+        }, {passive: false});
+        el.addEventListener('touchmove', e => {
+          e.preventDefault();
+          if (tMode === 1 && e.touches.length === 1) {
+            const dx = e.touches[0].clientX - tx, dy = e.touches[0].clientY - ty;
+            tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+            ox += dx; oy += dy; draw();
+          } else if (tMode === 2 && e.touches.length === 2) {
+            const nd = dist(e.touches);
+            if (startDist > 5) {
+              const f = nd / startDist; startDist = nd;
+              const r = el.getBoundingClientRect(), [cx, cy] = mid(e.touches, r);
+              if (typeof zoomBy === 'function') { zoomBy(f, cx, cy); }
+              else if (typeof sc !== 'undefined') {
+                const ns = Math.min(2.8, Math.max(0.25, sc * f));
+                ox = cx - (cx - ox) * (ns / sc); oy = cy - (cy - oy) * (ns / sc); sc = ns; draw();
+              }
+            }
+          }
+        }, {passive: false});
+        el.addEventListener('touchend', () => { tMode = 0; });
+      }
+      // Auto-focus target zone or style from URL query (?zone=1 or ?style=s2)
+      setTimeout(() => {
+        const params = new URLSearchParams(location.search);
+        const st = params.get('style');
+        if (st && typeof sw === 'function') sw(st);
+        const zn = params.get('zone');
+        if (zn !== null) {
+          const zBtns = Array.from(document.querySelectorAll('button[onclick^="focusZone"]'));
+          const idx = parseInt(zn, 10) - 1;
+          if (zBtns[idx]) {
+            zBtns.forEach(b => b.classList.remove('active-zone'));
+            zBtns[idx].classList.add('active-zone');
+            zBtns[idx].click();
+          }
+        } else if (window.innerWidth < 640) {
+          // On narrow mobile portrait screens, default focus first layer so text is immediately legible!
+          const zBtns = Array.from(document.querySelectorAll('button[onclick^="focusZone"]'));
+          if (zBtns[0] && !params.has('overview')) { zBtns[0].click(); }
+        }
+      }, 60);
+    })();
+
+  </script>
+</body>
+</html>

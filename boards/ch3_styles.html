@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style>
+    :root {
+      --background: #f8fafc; --foreground: #0f172a; --card: #ffffff;
+      --card-border: #e2e8f0; --border: #cbd5e1; --muted-foreground: #64748b;
+      --primary: #2563eb; --primary-foreground: #ffffff;
+      --secondary: #eff6ff; --secondary-foreground: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: var(--background); color: var(--foreground);
+      -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none;
+    }
+    body { padding: 8px; display: flex; flex-direction: column; }
+    body > div { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; height: 100%; }
+    body > div > div:first-child {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px 10px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 6px; font-size: 12px; flex-shrink: 0;
+    }
+    body > div > div:first-child > div {
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    }
+    button {
+      font-family: inherit; font-size: 12px; line-height: 1.25; white-space: nowrap;
+      padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--card); color: var(--foreground); cursor: pointer; font-weight: 500;
+    }
+    button:hover { background: #f1f5f9; }
+    button.bg-\[var\(--primary\)\], button.active-zone {
+      background: var(--primary) !important; color: var(--primary-foreground) !important;
+      border-color: var(--primary) !important; font-weight: 600;
+    }
+    button.bg-\[var\(--secondary\)\] {
+      background: var(--secondary) !important; color: var(--secondary-foreground) !important;
+      border-color: #bfdbfe !important; font-weight: 600;
+    }
+    #vp, #viewport {
+      position: relative; width: 100%; flex: 1; min-height: 0; height: auto !important;
+      border-radius: 10px; border: 1px solid var(--border); background: #ffffff;
+      overflow: hidden; cursor: grab; touch-action: none;
+    }
+    #vp:active, #viewport:active { cursor: grabbing; }
+    #vp > div, #viewport > div {
+      position: absolute; bottom: 8px; left: 8px; right: 8px; width: fit-content; max-width: calc(100% - 16px);
+      padding: 4px 9px; border-radius: 7px; background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border); font-size: 11px; color: var(--muted-foreground);
+      pointer-events: none;
+    }
+    #zl, #zoom-label { font-family: ui-monospace, monospace; min-width: 40px; text-align: center; color: var(--muted-foreground); }
+    @media (max-width: 680px) {
+      body { padding: 5px; }
+      body > div { gap: 5px; }
+      body > div > div:first-child {
+        flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        padding: 5px 8px; justify-content: flex-start; scrollbar-width: none;
+      }
+      body > div > div:first-child::-webkit-scrollbar { display: none; }
+      body > div > div:first-child > div { flex-wrap: nowrap; flex-shrink: 0; }
+      button { padding: 4px 8px; font-size: 11.5px; }
+      #vp > div, #viewport > div { font-size: 10.5px; padding: 3px 7px; }
+    }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0 select-none">
+  <div class="py-1.5 space-y-2">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[var(--card-border)] text-xs">
+      <div class="flex items-center gap-1.5">
+        <button id="b-s1" onclick="sw('s1')" class="px-2.5 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+          画风 1：单点深挖风（多维焦虑必背图 4-9 × 靶向调控）
+        </button>
+        <button id="b-s2" onclick="sw('s2')" class="px-2.5 py-1 rounded-md font-semibold border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          画风 2：全章一图风（四步追问推导图）
+        </button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="fit()" class="px-2 py-0.5 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">适配</button>
+        <button onclick="dl()" class="px-2.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium hover:opacity-90">⬇ 导出 .excalidraw</button>
+      </div>
+    </div>
+    <div id="vp" class="w-full h-[375px] rounded-lg border border-[var(--card-border)] overflow-hidden cursor-grab active:cursor-grabbing">
+      <canvas id="cv"></canvas>
+    </div>
+  </div>
+  <script>
+    const DATA = {
+      s1: {"w":1800,"h":507,"name":"第3章应激唤醒焦虑_画风1_多维焦虑理论与靶向调控卡.excalidraw","els":[{"t":"text","x":50,"y":28,"w":701,"h":30,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":791901,"rd":0,"tx":"为什么焦虑不能混成一团看？—— 马腾斯「多维焦虑理论」与靶向调控","fs":22,"lh":1.35},{"t":"text","x":50,"y":60,"w":636,"h":18,"sc":"#6c757d","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":799820,"rd":0,"tx":"一句话抓核心：把赛前状态拆成认知焦虑、状态自信心、躯体焦虑三维度，对应三条截然不同的成绩预测线","fs":13,"lh":1.35},{"t":"rectangle","x":50,"y":102,"w":440,"h":125.8,"sc":"#5f3dc4","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":807739,"rd":1},{"t":"rectangle","x":52,"y":104,"w":436,"h":35.5,"sc":"transparent","bg":"#f3f0ff","sw":1,"ss":"solid","r":0,"sd":815658,"rd":1},{"t":"line","x":58,"y":139.6,"w":424,"h":1,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":823577,"rd":1,"pts":[[0,0.0],[424,0.0]],"sa":null,"ea":null},{"t":"text","x":63,"y":110.5,"w":236,"h":20,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":831496,"rd":0,"tx":"① 为什么要把焦虑拆成三个维度？","fs":15,"lh":1.3},{"t":"text","x":63,"y":146.7,"w":402,"h":72,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":839415,"rd":0,"tx":"• 早期理论只看笼统唤醒，分不清“身紧”与“心怕”\n• 马腾斯拆出 3 个维度（配套 CSAI-2 量表）：\n  认知状态焦虑（怕事发生的担忧） · 躯体状态焦虑（生理激活）\n  · 状态自信心（相信自己能成功的信念）","fs":13,"lh":1.38},{"t":"rectangle","x":50,"y":306,"w":440,"h":125.8,"sc":"#2f9e44","bg":"#fffcf8","sw":2,"ss":"solid","r":1,"sd":847334,"rd":1},{"t":"rectangle","x":52,"y":308,"w":436,"h":35.5,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":855253,"rd":1},{"t":"line","x":58,"y":343.6,"w":424,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":863172,"rd":1,"pts":[[0,0.0],[424,0.0]],"sa":null,"ea":null},{"t":"text","x":63,"y":314.4,"w":323,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":871091,"rd":0,"tx":"③ 赛前怎么对症干预？（联动第 2 章提自信）","fs":15,"lh":1.3},{"t":"text","x":63,"y":350.7,"w":353,"h":72,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":879010,"rd":0,"tx":"• 降认知焦虑：专注当下技术战术，莫怕强敌未战先怯\n• 调躯体焦虑：过高就呼吸放松降压，过低就拍打动员\n• 提自信心（自我效能4法）：降横杆积累直接成功经验、\n  看同伴成功示范（替代经验）、言语鼓励、平复紧张唤醒","fs":13,"lh":1.38},{"t":"rectangle","x":585,"y":102,"w":655,"h":365,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":886929,"rd":1},{"t":"rectangle","x":587,"y":104,"w":651,"h":34,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":894848,"rd":1},{"t":"line","x":593,"y":138,"w":639,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":902767,"rd":1,"pts":[[0,0],[639,0]],"sa":null,"ea":null},{"t":"text","x":599,"y":110,"w":457,"h":21,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":910686,"rd":0,"tx":"② 必背核心图：三维度与操作成绩的不同预测关系（课本图 4-9）","fs":15,"lh":1.35},{"t":"arrow","x":629,"y":326,"w":1,"h":166,"sc":"#495057","bg":"transparent","sw":1.6,"ss":"solid","r":1,"sd":918605,"rd":1,"pts":[[0,0],[0,-166]],"sa":null,"ea":"arrow"},{"t":"arrow","x":629,"y":326,"w":156,"h":1,"sc":"#495057","bg":"transparent","sw":1.6,"ss":"solid","r":1,"sd":926524,"rd":1,"pts":[[0,0],[156,0]],"sa":null,"ea":"arrow"},{"t":"text","x":601,"y":160,"w":23,"h":28,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":934443,"rd":0,"tx":"操作\n成绩","fs":11,"lh":1.25},{"t":"line","x":643,"y":178,"w":122,"h":110,"sc":"#c92a2a","bg":"transparent","sw":3.5,"ss":"solid","r":1,"sd":942362,"rd":1,"pts":[[0,0],[122,110]],"sa":null,"ea":null},{"t":"text","x":635,"y":334,"w":144,"h":32,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":950281,"rd":0,"tx":"(A) 认知焦虑：负线性 ↓\n越怕对手越差（战略藐视）","fs":11.5,"lh":1.35},{"t":"arrow","x":833,"y":326,"w":1,"h":166,"sc":"#495057","bg":"transparent","sw":1.6,"ss":"solid","r":1,"sd":958200,"rd":1,"pts":[[0,0],[0,-166]],"sa":null,"ea":"arrow"},{"t":"arrow","x":833,"y":326,"w":156,"h":1,"sc":"#495057","bg":"transparent","sw":1.6,"ss":"solid","r":1,"sd":966119,"rd":1,"pts":[[0,0],[156,0]],"sa":null,"ea":"arrow"},{"t":"text","x":805,"y":160,"w":23,"h":28,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":974038,"rd":0,"tx":"操作\n成绩","fs":11,"lh":1.25},{"t":"line","x":847,"y":288,"w":122,"h":110,"sc":"#2f9e44","bg":"transparent","sw":3.5,"ss":"solid","r":1,"sd":981957,"rd":1,"pts":[[0,0],[122,-110]],"sa":null,"ea":null},{"t":"text","x":839,"y":334,"w":147,"h":32,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":989876,"rd":0,"tx":"(B) 状态自信心：正线性 ↑\n越相信能赢，成绩越好","fs":11.5,"lh":1.35},{"t":"arrow","x":1037,"y":326,"w":1,"h":166,"sc":"#495057","bg":"transparent","sw":1.6,"ss":"solid","r":1,"sd":997795,"rd":1,"pts":[[0,0],[0,-166]],"sa":null,"ea":"arrow"},{"t":"arrow","x":1037,"y":326,"w":156,"h":1,"sc":"#495057","bg":"transparent","sw":1.6,"ss":"solid","r":1,"sd":1005714,"rd":1,"pts":[[0,0],[156,0]],"sa":null,"ea":"arrow"},{"t":"text","x":1009,"y":160,"w":23,"h":28,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1013633,"rd":0,"tx":"操作\n成绩","fs":11,"lh":1.25},{"t":"line","x":1049,"y":288,"w":128,"h":112,"sc":"#1971c2","bg":"transparent","sw":3.5,"ss":"solid","r":1,"sd":1021552,"rd":1,"pts":[[0,0],[20,-62],[42,-98],[64,-112],[86,-98],[108,-62],[128,0]],"sa":null,"ea":null},{"t":"text","x":1043,"y":334,"w":142,"h":32,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1029471,"rd":0,"tx":"(C) 躯体焦虑：倒 U 形 ∩\n生理唤醒适中时成绩最好","fs":11.5,"lh":1.35},{"t":"text","x":603,"y":408,"w":425,"h":34,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1037390,"rd":0,"tx":"看图抓规律：认知焦虑在任何情况下都应尽量降低，状态自信心应尽量提高；\n而以生理激活为主的躯体焦虑，则调到适中水平时发挥最好。","fs":12,"lh":1.4},{"t":"rectangle","x":1320,"y":188,"w":440,"h":128.4,"sc":"#c92a2a","bg":"#fff5f5","sw":2,"ss":"solid","r":1,"sd":1045309,"rd":1},{"t":"rectangle","x":1322,"y":190,"w":436,"h":36.9,"sc":"transparent","bg":"#ffc9c9","sw":1,"ss":"solid","r":0,"sd":1053228,"rd":1},{"t":"line","x":1328,"y":226.9,"w":424,"h":1,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1061147,"rd":1,"pts":[[0,0.0],[424,0.0]],"sa":null,"ea":null},{"t":"text","x":1334,"y":197.1,"w":56,"h":20,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1069066,"rd":0,"tx":"📝 备注","fs":15,"lh":1.3},{"t":"text","x":1334,"y":234.6,"w":366,"h":72,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1076985,"rd":0,"tx":"躯体焦虑主要影响开赛最初阶段，比赛打响后往往自然回落；\n真正全程左右发挥的是认知焦虑与自信心。另外注意课本书末\n《名词解释》(p.393)误把认知焦虑与自信心的正负印反，\n复习答题一律以正文 p.67 图 4-9 的这三条预测线为准。","fs":13,"lh":1.38},{"t":"arrow","x":490,"y":164.9,"w":95,"h":1,"sc":"#1971c2","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1084904,"rd":1,"pts":[[0,0.0],[95,0.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":494.0,"y":143.9,"w":87,"h":21,"sc":"#1971c2","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":1092823,"rd":1},{"t":"text","x":500.0,"y":146.9,"w":75,"h":15,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1100742,"rd":0,"tx":"拆出三条曲线","fs":12,"lh":1.25},{"t":"arrow","x":585,"y":368.9,"w":95,"h":1,"sc":"#2f9e44","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1108661,"rd":1,"pts":[[0,0.0],[-95,0.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":494.0,"y":347.9,"w":87,"h":21,"sc":"#2f9e44","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":1116580,"rd":1},{"t":"text","x":500.0,"y":350.9,"w":75,"h":15,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1124499,"rd":0,"tx":"指导赛前干预","fs":12,"lh":1.25},{"t":"arrow","x":1240,"y":252.2,"w":80,"h":1,"sc":"#c92a2a","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1132418,"rd":1,"pts":[[0,0.0],[80,0.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":1261.5,"y":231.2,"w":37,"h":21,"sc":"#c92a2a","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":1140337,"rd":1},{"t":"text","x":1267.5,"y":234.2,"w":25,"h":15,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1148256,"rd":0,"tx":"备注","fs":12,"lh":1.25}]},
+      s2: {"w":1730,"h":532,"name":"第3章应激唤醒焦虑_画风2_全章四问推导图.excalidraw","els":[{"t":"text","x":50,"y":26,"w":518,"h":30,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":791901,"rd":0,"tx":"第三章《应激、唤醒及焦虑》—— 四步追问推导全图","fs":22,"lh":1.35},{"t":"rectangle","x":50,"y":76,"w":760,"h":105.2,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":799820,"rd":1},{"t":"rectangle","x":52,"y":78,"w":756,"h":34.2,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":807739,"rd":1},{"t":"line","x":58,"y":112.2,"w":744,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":815658,"rd":1,"pts":[[0,0.0],[744,0.0]],"sa":null,"ea":null},{"t":"text","x":62,"y":83.8,"w":497,"h":20,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":823577,"rd":0,"tx":"第 1 问：站在 9:10 的决胜局里，压力（应激）是怎么一步步发生的？","fs":15,"lh":1.3},{"t":"text","x":62,"y":118.8,"w":666,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":831496,"rd":0,"tx":"• 整体主线：应激刺激事件(疾病/失利/日常困扰/SRRS好事坏事打破平衡皆致应激) ➔ 认知评价 ➔ 应激反应\n• 两级评价：第一评价看利害严重性，第二评价盘点能力与社会支持（决定兴奋还是恐慌）\n• 两类应激反应：生理反应(紧急反应 + 薛利GAS三阶段) ；心理反应分三子类(行为 · 情绪 · 认知注意窄化)","fs":13,"lh":1.38},{"t":"rectangle","x":930,"y":76,"w":760,"h":105.2,"sc":"#5f3dc4","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":839415,"rd":1},{"t":"rectangle","x":932,"y":78,"w":756,"h":34.2,"sc":"transparent","bg":"#f3f0ff","sw":1,"ss":"solid","r":0,"sd":847334,"rd":1},{"t":"line","x":938,"y":112.2,"w":744,"h":1,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":855253,"rd":1,"pts":[[0,0.0],[744,0.0]],"sa":null,"ea":null},{"t":"text","x":942,"y":83.8,"w":478,"h":20,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":863172,"rd":0,"tx":"第 2 问：应激带出的「唤醒」与「焦虑」有何关系？焦虑分哪几类？","fs":15,"lh":1.3},{"t":"text","x":942,"y":118.8,"w":594,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":871091,"rd":0,"tx":"• 核心生理—心理反应对：唤醒偏生理激活(脑电/行为/植物性)；焦虑偏结果不确定下的紧张担忧\n• STAI 稳定性分类：状态焦虑（具体事件带来的短暂波动） vs 特质焦虑（长期稳定的焦虑倾向）\n• 表现内容分类：躯体焦虑（心跳出汗肌紧≈唤醒） vs 认知焦虑（你认为有多害怕这件事发生）","fs":13,"lh":1.38},{"t":"arrow","x":810,"y":128.6,"w":120,"h":1,"sc":"#5f3dc4","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":879010,"rd":1,"pts":[[0,0.0],[120,0.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":826.5,"y":101.6,"w":87,"h":21,"sc":"#5f3dc4","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":886929,"rd":1},{"t":"text","x":832.5,"y":104.6,"w":75,"h":15,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":894848,"rd":0,"tx":"引出核心反应","fs":12,"lh":1.25},{"t":"arrow","x":870,"y":181.2,"w":1,"h":46.0,"sc":"#d9480f","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":902767,"rd":1,"pts":[[0,0.0],[0,46.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":641.5,"y":190.2,"w":457,"h":21,"sc":"#d9480f","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":910686,"rd":1},{"t":"text","x":647.5,"y":193.2,"w":445,"h":15,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":918605,"rd":0,"tx":"第 3 问：应激反应（唤醒与焦虑）如何进一步影响表现？（情绪与表现的关系）","fs":12,"lh":1.25},{"t":"rectangle","x":50,"y":231.2,"w":495,"h":105.2,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":926524,"rd":1},{"t":"rectangle","x":52,"y":233.2,"w":491,"h":34.2,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":934443,"rd":1},{"t":"line","x":58,"y":267.4,"w":479,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":942362,"rd":1,"pts":[[0,0.0],[479,0.0]],"sa":null,"ea":null},{"t":"text","x":62,"y":239.0,"w":334,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":950281,"rd":0,"tx":"① 倒 U 形假说 & ② 内驱力理论（先驱性理论）","fs":15,"lh":1.3},{"t":"text","x":62,"y":274.0,"w":387,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":958200,"rd":0,"tx":"• 倒U形重点：中等最佳；精细动作宜偏低唤醒，体能项目宜偏高\n• 内驱力(P=D×H)：D=内驱力/唤醒，H=你的技术水平(习惯强度)\n• 共同缺点：曲线未必对称、习惯正误难定，且无法个性化","fs":13,"lh":1.38},{"t":"rectangle","x":625,"y":231.2,"w":495,"h":105.2,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":966119,"rd":1},{"t":"rectangle","x":627,"y":233.2,"w":491,"h":34.2,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":974038,"rd":1},{"t":"line","x":633,"y":267.4,"w":479,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":981957,"rd":1,"pts":[[0,0.0],[479,0.0]],"sa":null,"ea":null},{"t":"text","x":637,"y":239.0,"w":220,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":989876,"rd":0,"tx":"③ 个人最佳功能区理论（汉宁）","fs":15,"lh":1.3},{"t":"text","x":637,"y":274.0,"w":390,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":997795,"rd":0,"tx":"• 核心主张：每人有专属最佳焦虑/唤醒区段，落入区内即最佳\n• 测量实例：射箭赛追踪每箭实时心率(X)×环数(Y)描点锁定区间\n• 三大优点：个人化 · 定量化 · 生态学效度较好（好落地）","fs":13,"lh":1.38},{"t":"rectangle","x":1200,"y":231.2,"w":490,"h":105.2,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1005714,"rd":1},{"t":"rectangle","x":1202,"y":233.2,"w":486,"h":34.2,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":1013633,"rd":1},{"t":"line","x":1208,"y":267.4,"w":474,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1021552,"rd":1,"pts":[[0,0.0],[474,0.0]],"sa":null,"ea":null},{"t":"text","x":1212,"y":239.0,"w":285,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1029471,"rd":0,"tx":"④ 多维焦虑理论（马腾斯，必背图 4-9）","fs":15,"lh":1.3},{"t":"text","x":1212,"y":274.0,"w":389,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1037390,"rd":0,"tx":"• 认知状态焦虑 ➔ 负线性直线（越担忧越差，“战略藐视敌人”）\n• 状态自信心 ➔ 正线性直线（越相信能赢，比赛成绩越好）\n• 躯体状态焦虑 ➔ 倒 U 形曲线（生理唤醒适中时成绩最好）","fs":13,"lh":1.38},{"t":"arrow","x":545,"y":283.8,"w":80,"h":1,"sc":"#d9480f","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1045309,"rd":1,"pts":[[0,0.0],[80,0.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":547.5,"y":256.8,"w":75,"h":21,"sc":"#d9480f","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":1053228,"rd":1},{"t":"text","x":553.5,"y":259.8,"w":63,"h":15,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1061147,"rd":0,"tx":"补齐个性化","fs":12,"lh":1.25},{"t":"arrow","x":1120,"y":283.8,"w":80,"h":1,"sc":"#d9480f","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1069066,"rd":1,"pts":[[0,0.0],[80,0.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":1122.5,"y":256.8,"w":75,"h":21,"sc":"#d9480f","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":1076985,"rd":1},{"t":"text","x":1128.5,"y":259.8,"w":63,"h":15,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1084904,"rd":0,"tx":"拆细三维度","fs":12,"lh":1.25},{"t":"arrow","x":870,"y":336.4,"w":1,"h":46.0,"sc":"#2f9e44","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1092823,"rd":1,"pts":[[0,0.0],[0,46.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":704.0,"y":345.4,"w":332,"h":21,"sc":"#2f9e44","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1100742,"rd":1},{"t":"text","x":710.0,"y":348.4,"w":320,"h":15,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1108661,"rd":0,"tx":"第 4 问：摸清规律后，赛前和赛中怎么对症应对与干预？","fs":12,"lh":1.25},{"t":"rectangle","x":50,"y":386.4,"w":795,"h":105.2,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1116580,"rd":1},{"t":"rectangle","x":52,"y":388.4,"w":791,"h":34.2,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1124499,"rd":1},{"t":"line","x":58,"y":422.6,"w":779,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1132418,"rd":1,"pts":[[0,0.0],[779,0.0]],"sa":null,"ea":null},{"t":"text","x":62,"y":394.2,"w":315,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1140337,"rd":0,"tx":"🎯 源头应激应对 & 按个人最佳功能区调唤醒","fs":15,"lh":1.3},{"t":"text","x":62,"y":429.2,"w":646,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1148256,"rd":0,"tx":"• 源头应对：可控问题用【问题定向】(练技术改刺激)；难控压力用【情绪定向】(换球衣/深呼吸平复感受)\n• 社会支持三大形式：感情性支持（关心尊重） · 信息性支持（建议反馈） · 物质性支持\n• 对照个人最佳功能区：高于最佳区安抚降压，低于最佳区激活，已在区内则绝不瞎打扰","fs":13,"lh":1.38},{"t":"rectangle","x":895,"y":386.4,"w":795,"h":105.2,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1156175,"rd":1},{"t":"rectangle","x":897,"y":388.4,"w":791,"h":34.2,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1164094,"rd":1},{"t":"line","x":903,"y":422.6,"w":779,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1172013,"rd":1,"pts":[[0,0.0],[779,0.0]],"sa":null,"ea":null},{"t":"text","x":907,"y":394.2,"w":418,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1179932,"rd":0,"tx":"🔗 按多维焦虑分治 & 跨章联动「自我效能 4 途径」提自信","fs":15,"lh":1.3},{"t":"text","x":907,"y":429.2,"w":650,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1187851,"rd":0,"tx":"• 分维施策：躯体焦虑高用放松/生物反馈降生理唤醒；认知焦虑高则聚焦当下战术动作、切忌未战先怯\n• 跨章提自信（班杜拉自我效能 4 途径）：① 行为成就（最有力：如 2 米跳不过先降到 1.4 米连跳成功）\n  · ② 替代经验（看能力相近队友成功） · ③ 言语劝说（教练同伴鼓励） · ④ 情绪唤醒调节（平复心慌）","fs":13,"lh":1.38}]}
+    };
+    let cur='s1',sc=0.6,ox=8,oy=8,drag=false,lx=0,ly=0;
+    const vp=document.getElementById('vp'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+    function jit(v,s,a){const h=Math.sin(s*12.9898)*43758.5453;return v+((h-Math.floor(h))-0.5)*a;}
+    function rr(x,y,w,h,r){const d=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+d,y);ctx.arcTo(x+w,y,x+w,y+h,d);ctx.arcTo(x+w,y+h,x,y+h,d);ctx.arcTo(x,y+h,x,y,d);ctx.arcTo(x,y,x+w,y,d);ctx.closePath();}
+    function sw(k){cur=k;const act="px-2.5 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]",idl="px-2.5 py-1 rounded-md font-semibold border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]";document.getElementById('b-s1').className=k==='s1'?act:idl;document.getElementById('b-s2').className=k==='s2'?act:idl;fit();}
+    function fit(){const r=vp.getBoundingClientRect(),d=DATA[cur];sc=Math.min((r.width-16)/d.w,(r.height-16)/d.h);ox=(r.width-d.w*sc)/2;oy=Math.max(6,(r.height-d.h*sc)/2);draw();}
+    function draw(){const r=vp.getBoundingClientRect(),dpr=window.devicePixelRatio||1,d=DATA[cur];cv.width=r.width*dpr;cv.height=r.height*dpr;cv.style.width=r.width+'px';cv.style.height=r.height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#ffffff';ctx.fillRect(0,0,r.width,r.height);ctx.save();ctx.translate(ox,oy);ctx.scale(sc,sc);ctx.fillStyle='#e9ecef';for(let x=0;x<d.w;x+=24)for(let y=0;y<d.h;y+=24)ctx.fillRect(x-0.7,y-0.7,1.4,1.4);for(const e of d.els){ctx.save();if(e.t==='rectangle'){const rad=e.rd?8:0;if(e.bg&&e.bg!=='transparent'){ctx.fillStyle=e.bg;rr(e.x,e.y,e.w,e.h,rad);ctx.fill();}if(e.sc&&e.sc!=='transparent'){ctx.strokeStyle=e.sc;ctx.lineWidth=e.sw;ctx.setLineDash(e.ss==='dashed'?[7,5]:[]);rr(e.x,e.y,e.w,e.h,rad);ctx.stroke();if(e.r>0&&e.ss==='solid'){ctx.globalAlpha=0.5;ctx.lineWidth=e.sw*0.65;rr(jit(e.x,e.sd,1.1),jit(e.y,e.sd+1,1.1),jit(e.w,e.sd+2,1.1),jit(e.h,e.sd+3,1.1),rad);ctx.stroke();}}}else if(e.t==='line'||e.t==='arrow'){ctx.strokeStyle=e.sc;ctx.lineWidth=e.sw;ctx.lineCap='round';ctx.setLineDash(e.ss==='dashed'?[6,5]:[]);ctx.beginPath();ctx.moveTo(e.x+e.pts[0][0],e.y+e.pts[0][1]);for(let i=1;i<e.pts.length;i++)ctx.lineTo(e.x+e.pts[i][0],e.y+e.pts[i][1]);ctx.stroke();if(e.t==='arrow'&&e.ea==='arrow'){const n=e.pts.length,x1=e.x+e.pts[n-2][0],y1=e.y+e.pts[n-2][1],x2=e.x+e.pts[n-1][0],y2=e.y+e.pts[n-1][1],a=Math.atan2(y2-y1,x2-x1);ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(x2-10*Math.cos(a-0.48),y2-10*Math.sin(a-0.48));ctx.lineTo(x2,y2);ctx.lineTo(x2-10*Math.cos(a+0.48),y2-10*Math.sin(a+0.48));ctx.stroke();}}else if(e.t==='text'){ctx.fillStyle=e.sc;ctx.font=`500 ${e.fs}px "PingFang SC", system-ui, sans-serif`;ctx.textBaseline='top';const ls=e.tx.split('\n'),st=e.fs*(e.lh||1.35);for(let i=0;i<ls.length;i++)ctx.fillText(ls[i],e.x,e.y+i*st+1);}ctx.restore();}ctx.restore();}
+    function dl(){const d=DATA[cur];const els=d.els.map((e,i)=>{const b={id:`g_${i}`,type:e.t,x:e.x,y:e.y,width:e.w,height:e.h,angle:0,strokeColor:e.sc,backgroundColor:e.bg,fillStyle:"solid",strokeWidth:e.sw,strokeStyle:e.ss,roughness:e.r,opacity:100,groupIds:[],frameId:null,roundness:e.rd?{type:3}:null,seed:e.sd,version:1,versionNonce:e.sd+9,isDeleted:false,boundElements:[],updated:1763313600000,link:null,locked:false};if(e.t==='text')Object.assign(b,{text:e.tx,fontSize:e.fs,fontFamily:1,textAlign:"left",verticalAlign:"top",containerId:null,originalText:e.tx,lineHeight:e.lh});else if(e.pts)Object.assign(b,{points:e.pts,lastCommittedPoint:null,startBinding:null,endBinding:null,startArrowhead:null,endArrowhead:e.ea||null});return b;});const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({type:"excalidraw",version:2,source:"https://excalidraw.com",elements:els,appState:{gridSize:null,viewBackgroundColor:"#ffffff"},files:{}},null,2)],{type:"application/json"}));a.download=d.name;a.click();}
+    vp.addEventListener('mousedown',e=>{drag=true;lx=e.clientX;ly=e.clientY;});window.addEventListener('mousemove',e=>{if(!drag)return;ox+=e.clientX-lx;oy+=e.clientY-ly;lx=e.clientX;ly=e.clientY;draw();});window.addEventListener('mouseup',()=>drag=false);
+    vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top,ns=Math.min(2.2,Math.max(0.35,sc*(e.deltaY<0?1.12:0.89)));ox=cx-(cx-ox)*(ns/sc);oy=cy-(cy-oy)*(ns/sc);sc=ns;draw();},{passive:false});
+    window.addEventListener('resize',fit);window.addEventListener('themechange',draw);setTimeout(fit,25);
+  
+    // Touch pan, two-finger pinch-zoom & ?zone=N / ?style=s1|s2 URL deep-linking
+    (function(){
+      const el = document.getElementById('vp') || document.getElementById('viewport');
+      if (el) {
+        let tMode = 0, tx = 0, ty = 0, startDist = 0;
+        function dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+        function mid(t, r) { return [(t[0].clientX + t[1].clientX)/2 - r.left, (t[0].clientY + t[1].clientY)/2 - r.top]; }
+        el.addEventListener('touchstart', e => {
+          if (e.touches.length === 1) { tMode = 1; tx = e.touches[0].clientX; ty = e.touches[0].clientY; }
+          else if (e.touches.length === 2) { tMode = 2; startDist = dist(e.touches); }
+        }, {passive: false});
+        el.addEventListener('touchmove', e => {
+          e.preventDefault();
+          if (tMode === 1 && e.touches.length === 1) {
+            const dx = e.touches[0].clientX - tx, dy = e.touches[0].clientY - ty;
+            tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+            ox += dx; oy += dy; draw();
+          } else if (tMode === 2 && e.touches.length === 2) {
+            const nd = dist(e.touches);
+            if (startDist > 5) {
+              const f = nd / startDist; startDist = nd;
+              const r = el.getBoundingClientRect(), [cx, cy] = mid(e.touches, r);
+              if (typeof zoomBy === 'function') { zoomBy(f, cx, cy); }
+              else if (typeof sc !== 'undefined') {
+                const ns = Math.min(2.8, Math.max(0.25, sc * f));
+                ox = cx - (cx - ox) * (ns / sc); oy = cy - (cy - oy) * (ns / sc); sc = ns; draw();
+              }
+            }
+          }
+        }, {passive: false});
+        el.addEventListener('touchend', () => { tMode = 0; });
+      }
+      // Auto-focus target zone or style from URL query (?zone=1 or ?style=s2)
+      setTimeout(() => {
+        const params = new URLSearchParams(location.search);
+        const st = params.get('style');
+        if (st && typeof sw === 'function') sw(st);
+        const zn = params.get('zone');
+        if (zn !== null) {
+          const zBtns = Array.from(document.querySelectorAll('button[onclick^="focusZone"]'));
+          const idx = parseInt(zn, 10) - 1;
+          if (zBtns[idx]) {
+            zBtns.forEach(b => b.classList.remove('active-zone'));
+            zBtns[idx].classList.add('active-zone');
+            zBtns[idx].click();
+          }
+        } else if (window.innerWidth < 640) {
+          // On narrow mobile portrait screens, default focus first layer so text is immediately legible!
+          const zBtns = Array.from(document.querySelectorAll('button[onclick^="focusZone"]'));
+          if (zBtns[0] && !params.has('overview')) { zBtns[0].click(); }
+        }
+      }, 60);
+    })();
+
+  </script>
+</body>
+</html>

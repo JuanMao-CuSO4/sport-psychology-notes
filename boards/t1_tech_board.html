@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>专题一《运动心理研究与调控新技术》全图总览</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style>
+    :root {
+      --background: #f8fafc; --foreground: #0f172a; --card: #ffffff;
+      --card-border: #e2e8f0; --border: #cbd5e1; --muted-foreground: #64748b;
+      --primary: #2563eb; --primary-foreground: #ffffff;
+      --secondary: #eff6ff; --secondary-foreground: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: var(--background); color: var(--foreground);
+      -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none;
+    }
+    body { padding: 8px; display: flex; flex-direction: column; }
+    body > div { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; height: 100%; }
+    body > div > div:first-child {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px 10px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 6px; font-size: 12px; flex-shrink: 0;
+    }
+    body > div > div:first-child > div {
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    }
+    button {
+      font-family: inherit; font-size: 12px; line-height: 1.25; white-space: nowrap;
+      padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--card); color: var(--foreground); cursor: pointer; font-weight: 500;
+    }
+    button:hover { background: #f1f5f9; }
+    button.bg-\[var\(--primary\)\], button.active-zone {
+      background: var(--primary) !important; color: var(--primary-foreground) !important;
+      border-color: var(--primary) !important; font-weight: 600;
+    }
+    button.bg-\[var\(--secondary\)\] {
+      background: var(--secondary) !important; color: var(--secondary-foreground) !important;
+      border-color: #bfdbfe !important; font-weight: 600;
+    }
+    #vp, #viewport {
+      position: relative; width: 100%; flex: 1; min-height: 0; height: auto !important;
+      border-radius: 10px; border: 1px solid var(--border); background: #ffffff;
+      overflow: hidden; cursor: grab; touch-action: none;
+    }
+    #vp:active, #viewport:active { cursor: grabbing; }
+    #vp > div, #viewport > div {
+      position: absolute; bottom: 8px; left: 8px; right: 8px; width: fit-content; max-width: calc(100% - 16px);
+      padding: 4px 9px; border-radius: 7px; background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border); font-size: 11px; color: var(--muted-foreground);
+      pointer-events: none;
+    }
+    #zl, #zoom-label { font-family: ui-monospace, monospace; min-width: 40px; text-align: center; color: var(--muted-foreground); }
+    @media (max-width: 680px) {
+      body { padding: 5px; }
+      body > div { gap: 5px; }
+      body > div > div:first-child {
+        flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        padding: 5px 8px; justify-content: flex-start; scrollbar-width: none;
+      }
+      body > div > div:first-child::-webkit-scrollbar { display: none; }
+      body > div > div:first-child > div { flex-wrap: nowrap; flex-shrink: 0; }
+      button { padding: 4px 8px; font-size: 11.5px; }
+      #vp > div, #viewport > div { font-size: 10.5px; padding: 3px 7px; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 select-none">
+  <div class="flex flex-col gap-2.5">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span class="font-semibold text-[var(--muted-foreground)] mr-1">快速定位：</span>
+        <button onclick="fitView()" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-80">全图总览</button>
+        <button onclick="focusZone(40, 120, 2000, 320)" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-80">① 传统痛点与脑成像/眼动/刺激选型</button>
+        <button onclick="focusZone(50, 460, 985, 310)" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-80">② 生物反馈×课本放松表象原理</button>
+        <button onclick="focusZone(1040, 460, 990, 260)" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-80">③ VR适应模拟与乒乓关键分案例</button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="zoomBy(1.2)" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)]">＋</button>
+        <span id="zl" class="font-mono tabular-nums text-[var(--muted-foreground)] min-w-[44px] text-center">100%</span>
+        <button onclick="zoomBy(1/1.2)" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)]">－</button>
+        <button onclick="exportEx()" class="px-3 py-1 rounded-lg font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">⬇ 导出 .excalidraw</button>
+      </div>
+    </div>
+    <div id="vp" class="relative w-full h-[700px] rounded-xl border border-[var(--border)] overflow-hidden cursor-grab active:cursor-grabbing">
+      <canvas id="cv"></canvas>
+      <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-[var(--card)]/90 border border-[var(--border)] text-xs text-[var(--muted-foreground)] pointer-events-none">
+        💡 单指/鼠标拖拽 · 双指/滚轮缩放 · 顶部按钮一键跳模块
+      </div>
+    </div>
+  </div>
+  <script>
+    const ELS = [{"t":"rectangle","x":40,"y":28,"w":2000,"h":84,"sc":"#1e1e1e","bg":"#fff9db","sw":2,"ss":"solid","r":1,"sd":791901,"rd":1},{"t":"text","x":68,"y":40,"w":1106,"h":33,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":799820,"rd":0,"tx":"专题一《运动心理研究与调控新技术》全图总览（第09–10课 × Zotero课本第1/10/13章锚定提纯）","fs":24,"lh":1.35},{"t":"text","x":68,"y":78,"w":907,"h":18,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":807739,"rd":0,"tx":"提纯说明：剔除研究生课件未验证示意数字与冗余铺垫，紧密锚定课本「动态实验控制难点、眼动预判、放松/表象/生物反馈与模拟训练」推定核心考点","fs":13,"lh":1.35},{"t":"rectangle","x":40,"y":136,"w":2000,"h":297.8,"sc":"#1971c2","bg":"#f8fbff","sw":2,"ss":"dashed","r":1,"sd":894848,"rd":1},{"t":"rectangle","x":56,"y":122,"w":703,"h":31,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":902767,"rd":1},{"t":"text","x":68,"y":126,"w":679,"h":23,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":910686,"rd":0,"tx":"第一层（观测与因果工具箱）：传统方法痛点 ➔ 脑成像/眼动/MoBI/脑刺激选型与边界","fs":17,"lh":1.3},{"t":"rectangle","x":65,"y":176,"w":610,"h":197.8,"sc":"#5f3dc4","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":815658,"rd":1},{"t":"rectangle","x":67,"y":178,"w":606,"h":35.5,"sc":"transparent","bg":"#f3f0ff","sw":1,"ss":"solid","r":0,"sd":823577,"rd":1},{"t":"line","x":73,"y":213.6,"w":594,"h":1,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":831496,"rd":1,"pts":[[0,0.0],[594,0.0]],"sa":null,"ea":null},{"t":"text","x":78,"y":184.4,"w":464,"h":20,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":839415,"rd":0,"tx":"① 为什么需要研究新技术？（传统四法局限 × 课本动态控制痛点）","fs":15,"lh":1.3},{"t":"text","x":78,"y":220.7,"w":585,"h":144,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":847334,"rd":0,"tx":"• 竞技表现多因素交互：身体能力 × 技战术 × 心理认知调节 × 比赛情境（同水平胜负常决于后\n   两者）。\n• 传统研究四法：问卷量表(测焦虑/动机/人格) · 行为实验(反应时/正确率/课本p.401双重任务\n   范式测注意容量) · 观察与访谈 · 心理技能干预。\n• 两大局限与课本锚点：\n   1. 主观量表易受社会赞许与回忆偏差影响；外显反应时看不见大脑内部毫秒级认知加工过程；\n   2. 课本第1章 p.15 指出：运动多为动态过程，早期仪器抗伪迹差，迫使研究扎堆射击等“静\n   态项目” ➔ 现代便携与移动成像技术正是为突破「动态自然运动观测」而生！","fs":13,"lh":1.38},{"t":"rectangle","x":705,"y":176,"w":1310,"h":233.8,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":855253,"rd":1},{"t":"rectangle","x":707,"y":178,"w":1306,"h":35.5,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":863172,"rd":1},{"t":"line","x":713,"y":213.6,"w":1294,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":871091,"rd":1,"pts":[[0,0.0],[1294,0.0]],"sa":null,"ea":null},{"t":"text","x":718,"y":184.4,"w":682,"h":20,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":879010,"rd":0,"tx":"② 脑观测与无创脑刺激技术全对比表（核心考点：给定研究问题选技术 + 说出各自优势与局限！）","fs":15,"lh":1.3},{"t":"text","x":718,"y":220.7,"w":1278,"h":180,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":886929,"rd":0,"tx":"• 先分大类：【结构成像】(MRI测灰质体积/皮层厚度；DTI扩散张量成像测白质纤维微结构)  vs  【功能成像】(电磁信号直接测量：EEG/MEG；血流动力学间接测量：fMRI/fNIRS)。\n• 1.【EEG 脑电图 / ERP】：头皮记录皮层突触后电位叠加 ➔ ★优势：毫秒级时间分辨率！查预判启动与认知时程（P300注意资源分配 · N200冲突监测与抑制控制 · ERN失误即时监测；Alpha注意 · Mu动作观察\n   与运动表象 · Theta认知控制）｜ 局限：空间定位差，极易受眼动、眨眼、肌电和身体运动伪迹干扰。\n• 2.【MEG 脑磁图】：测神经元电流微弱磁场 ➔ ★优势：毫秒级时间分辨率、信号失真小 ｜ 局限：设备极昂贵、需磁屏蔽室、大幅全身运动受限。\n• 3.【fMRI 功能磁共振】：测血氧水平依赖信号(BOLD) ➔ ★优势：全脑覆盖(含基底节/小脑等深部结构)、高空间分辨率！适合查任务脑网络与专家-新手差异 ｜ 局限：间接反映神经活动、秒级时间分辨率低、磁\n   体环境限制自然运动（⚠️图中红蓝伪彩取决于任务与基线统计对比，绝不能单凭颜色断定某脑区“更好/更差”！）。\n• 4.【fNIRS 功能近红外光谱】：测浅表皮层氧合/脱氧血红蛋白 ➔ ★优势：允许一定自然运动，适合动态运动认知负荷与双任务研究 ｜ 局限：仅覆盖浅表皮层，受头发皮肤影响。\n• 5.【眼动追踪 & MoBI 移动脑/体成像】：课本 p.159 巴德冰球守门员眼动实验揭示【高手看球杆动作线索提前预判，初学者死盯冰球反应滞后】；MoBI 同步整合移动EEG+眼动+肌电EMG+动作捕捉+IMU研究真实\n   运动神经控制（难点：运动伪迹消除与多源毫秒级同步）。\n• 6.【无创脑刺激 TMS & tDCS】(探因果)：TMS利用快变磁场感应电场测运动皮层兴奋性(MEP)；tDCS用微弱直流电调皮层兴奋性（⚠️个体差异大，需严格对照，不等于刺激一下必提比赛成绩！）。","fs":13,"lh":1.38},{"t":"arrow","x":1020,"y":409.8,"w":1,"h":68.0,"sc":"#2f9e44","bg":"transparent","sw":2.5,"ss":"solid","r":1,"sd":918605,"rd":1,"pts":[[0,0.0],[0,68.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":776.0,"y":426.8,"w":488,"h":21,"sc":"#2f9e44","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":926524,"rd":1},{"t":"text","x":782.0,"y":429.8,"w":476,"h":15,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":934443,"rd":0,"tx":"落地追问：测出信号后怎么训练运动员自我调控？如何对标课本第13章心理技能训练？","fs":12,"lh":1.25},{"t":"rectangle","x":40,"y":477.8,"w":2000,"h":297.8,"sc":"#2f9e44","bg":"#f6fef8","sw":2,"ss":"dashed","r":1,"sd":1021552,"rd":1},{"t":"rectangle","x":56,"y":463.8,"w":888,"h":31,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1029471,"rd":1},{"t":"text","x":68,"y":467.8,"w":864,"h":23,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1037390,"rd":0,"tx":"第二层（干预闭环与实战案例）：生物反馈×课本放松表象原理 · VR适应模拟 · 乒乓球关键分多技术联合方案","fs":17,"lh":1.3},{"t":"rectangle","x":65,"y":517.8,"w":960,"h":233.8,"sc":"#0c8599","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":942362,"rd":1},{"t":"rectangle","x":67,"y":519.8,"w":956,"h":35.5,"sc":"transparent","bg":"#e3fafc","sw":1,"ss":"solid","r":0,"sd":950281,"rd":1},{"t":"line","x":73,"y":555.3,"w":944,"h":1,"sc":"#0c8599","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":958200,"rd":1,"pts":[[0,0.0],[944,0.0]],"sa":null,"ea":null},{"t":"text","x":78,"y":526.2,"w":609,"h":20,"sc":"#0c8599","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":966119,"rd":0,"tx":"③ 生物反馈闭环训练 × 课本第13章「放松训练 / 表象训练」深度融合 [高频必考辨析]","fs":15,"lh":1.3},{"t":"text","x":78,"y":562.5,"w":934,"h":180,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":974038,"rd":0,"tx":"• 核心定义与辨析：生理监测只提供数据；【生物反馈训练】(课本 p.8/54/234)是仪器记录生理信号并实时转化为可视听反馈，个体据此配合暗示语与呼吸\n   放松【主动学习调节自身内脏与神经肌肉状态】的完整闭环。\n• 四大生物反馈类型精准配对：\n   ① HRV反馈(心率变异性) ➔ 慢呼吸调节、自主神经平衡与赛前压力管理     ② EMG反馈(肌电) ➔ 消除不必要肌肉紧张、动作放松控制与康复\n   ③ EEG反馈(脑电) ➔ 注意力维持、情绪平稳与认知训练                 ④ EDA反馈(皮肤电导) ➔ 觉察交感神经唤醒波动与应激管理\n• 衔接课本第13章三大经典生理/认知心理技能原理：\n   - 放松训练双向原理(大脑⇄骨骼肌双向传冲动)：雅克布森【渐进放松】(先紧握体会紧张5秒再彻底放松) vs 舒尔兹【自生放松】(暗示沉重感与温暖感\n   )；若赛前做放松，上场前须加「活化动员」！\n   - 表象训练两大理论(p.227)：【心理神经肌肉理论/念动现象】(表象动作引发微弱特定肌电EMG) vs 【符号学习理论】(大脑认知编码动作图式，对认\n   知成分多任务更佳)；应从视觉表象逐步过渡到动觉表象。","fs":13,"lh":1.38},{"t":"rectangle","x":1055,"y":517.8,"w":960,"h":179.8,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":981957,"rd":1},{"t":"rectangle","x":1057,"y":519.8,"w":956,"h":35.5,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":989876,"rd":1},{"t":"line","x":1063,"y":555.3,"w":944,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":997795,"rd":1,"pts":[[0,0.0],[944,0.0]],"sa":null,"ea":null},{"t":"text","x":1068,"y":526.2,"w":656,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1005714,"rd":0,"tx":"④ VR/AR 虚拟模拟训练（课本第13章7节「模拟训练」适应原理）+ 乒乓球关键分综合诊断案例","fs":15,"lh":1.3},{"t":"text","x":1068,"y":562.5,"w":934,"h":126,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1013633,"rd":0,"tx":"• 模拟训练核心思想 ——【适应 Adaptation】(课本 p.236)：分为实景模拟(对手风格/落后或7:8关键分起点/裁判误判/观众倒彩)与语言图像模拟，旨在\n   建立稳固动力定型，防实战超强刺激导致动作自动化中断。VR/AR 将其升级为高可控、可重复的沉浸式模拟、焦虑管理与伤后互动康复空间。\n• 智能穿戴与多源数据预测：整合生理、训练、视频数据做状态监测与伤病预警（注：须保留具体生理心理指标含义，不可脱离验证效度盲信示意百分比）。\n• 🏆 综合应用大题标准模板 ——「运动员平时训练稳定，一到关键比赛接发球频频判断失误，如何用多技术诊断与训练？」：\n   1. 视觉信息搜索策略 ➔【眼动追踪】(查是否盯拍面手腕线索)       2. 接发球几百毫秒神经预判与抑制 ➔【EEG/ERP】+ 行为反应时实验\n   3. 关键分决策脑网络激活 ➔【fMRI】                             4. 临场心率飙升与手臂僵硬调控 ➔【HRV + EMG 生物反馈】+ 渐进放松\n   5. 关键分高压比赛情境适应 ➔【VR模拟训练】+ 关键比分实景模拟   6. 日常训练负荷与疲劳追踪 ➔【智能穿戴设备 + 心理量表个人基线】","fs":13,"lh":1.38}];
+
+    let scale = 0.5, ox = 16, oy = 12, drag = false, lx = 0, ly = 0;
+    const vp = document.getElementById('vp'), cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+    const MAX_X = 2080, MAX_Y = 816;
+
+    function jit(v, s, a) { const h = Math.sin(s * 12.9898) * 43758.5453; return v + ((h - Math.floor(h)) - 0.5) * a; }
+    function rrect(x, y, w, h, r) {
+      const d = Math.min(r, w/2, h/2);
+      ctx.beginPath(); ctx.moveTo(x+d, y); ctx.arcTo(x+w, y, x+w, y+h, d); ctx.arcTo(x+w, y+h, x, y+h, d); ctx.arcTo(x, y+h, x, y, d); ctx.arcTo(x, y, x+w, y, d); ctx.closePath();
+    }
+    function fitView() {
+      const r = vp.getBoundingClientRect();
+      scale = Math.min((r.width - 24) / MAX_X, (r.height - 24) / MAX_Y);
+      ox = (r.width - MAX_X * scale) / 2;
+      oy = Math.max(8, (r.height - MAX_Y * scale) / 2);
+      draw();
+    }
+    function focusZone(zx, zy, zw, zh) {
+      const r = vp.getBoundingClientRect();
+      scale = Math.min(1.4, Math.min((r.width - 40) / zw, (r.height - 40) / zh));
+      ox = (r.width - zw * scale) / 2 - zx * scale;
+      oy = (r.height - zh * scale) / 2 - zy * scale;
+      draw();
+    }
+    function zoomBy(f, cx, cy) {
+      const r = vp.getBoundingClientRect();
+      const px = cx !== undefined ? cx : r.width / 2;
+      const py = cy !== undefined ? cy : r.height / 2;
+      const ns = Math.min(2.6, Math.max(0.25, scale * f));
+      ox = px - (px - ox) * (ns / scale);
+      oy = py - (py - oy) * (ns / scale);
+      scale = ns;
+      draw();
+    }
+    function draw() {
+      const r = vp.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+      cv.width = r.width * dpr; cv.height = r.height * dpr;
+      cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
+      document.getElementById('zl').textContent = Math.round(scale * 100) + '%';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, r.width, r.height);
+      ctx.save(); ctx.translate(ox, oy); ctx.scale(scale, scale);
+      ctx.fillStyle = '#e9ecef';
+      for (let gx = 0; gx < MAX_X; gx += 24) for (let gy = 0; gy < MAX_Y; gy += 24) ctx.fillRect(gx-0.8, gy-0.8, 1.6, 1.6);
+      for (const el of ELS) {
+        ctx.save();
+        if (el.t === 'rectangle') {
+          const rad = el.rd ? Math.min(10, Math.min(el.w, el.h)*0.15) : 0;
+          if (el.bg && el.bg !== 'transparent') { ctx.fillStyle = el.bg; rrect(el.x, el.y, el.w, el.h, rad); ctx.fill(); }
+          if (el.sc && el.sc !== 'transparent') {
+            ctx.strokeStyle = el.sc; ctx.lineWidth = el.sw; ctx.setLineDash(el.ss === 'dashed' ? [8,6] : []);
+            rrect(el.x, el.y, el.w, el.h, rad); ctx.stroke();
+            if (el.r > 0 && el.ss === 'solid') { ctx.globalAlpha = 0.5; ctx.lineWidth = el.sw*0.65; rrect(jit(el.x,el.sd,1.2), jit(el.y,el.sd+1,1.2), jit(el.w,el.sd+2,1.2), jit(el.h,el.sd+3,1.2), rad); ctx.stroke(); }
+          }
+        } else if (el.t === 'line' || el.t === 'arrow') {
+          ctx.strokeStyle = el.sc; ctx.lineWidth = el.sw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.setLineDash(el.ss === 'dashed' ? [7,5] : []);
+          ctx.beginPath(); ctx.moveTo(el.x+el.pts[0][0], el.y+el.pts[0][1]);
+          for (let i=1; i<el.pts.length; i++) ctx.lineTo(el.x+el.pts[i][0], el.y+el.pts[i][1]);
+          ctx.stroke();
+          if (el.t === 'arrow' && el.ea === 'arrow') {
+            const n = el.pts.length, x1 = el.x+el.pts[n-2][0], y1 = el.y+el.pts[n-2][1], x2 = el.x+el.pts[n-1][0], y2 = el.y+el.pts[n-1][1];
+            const a = Math.atan2(y2-y1, x2-x1); ctx.setLineDash([]);
+            ctx.beginPath(); ctx.moveTo(x2-11*Math.cos(a-0.48), y2-11*Math.sin(a-0.48)); ctx.lineTo(x2, y2); ctx.lineTo(x2-11*Math.cos(a+0.48), y2-11*Math.sin(a+0.48)); ctx.stroke();
+          }
+        } else if (el.t === 'text') {
+          ctx.fillStyle = el.sc; ctx.font = `500 ${el.fs}px "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif`; ctx.textBaseline = 'top';
+          const ls = el.tx.split('\n'), st = el.fs * (el.lh || 1.35);
+          for (let i=0; i<ls.length; i++) ctx.fillText(ls[i], el.x, el.y + i*st + 1);
+        }
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+    function exportEx() {
+      const els = ELS.map((e, i) => {
+        const b = { id:`el_${i+100}`, type:e.t, x:e.x, y:e.y, width:e.w, height:e.h, angle:0, strokeColor:e.sc, backgroundColor:e.bg, fillStyle:"solid", strokeWidth:e.sw, strokeStyle:e.ss, roughness:e.r, opacity:100, groupIds:[], frameId:null, roundness:e.rd?{type:e.t==='rectangle'?3:2}:null, seed:e.sd, version:1, versionNonce:e.sd+17, isDeleted:false, boundElements:[], updated:1763313600000, link:null, locked:false };
+        if (e.t==='text') Object.assign(b, { text:e.tx, fontSize:e.fs, fontFamily:1, textAlign:"left", verticalAlign:"top", containerId:null, originalText:e.tx, lineHeight:e.lh||1.35 });
+        else if (e.t==='line'||e.t==='arrow') Object.assign(b, { points:e.pts, lastCommittedPoint:null, startBinding:null, endBinding:null, startArrowhead:e.sa||null, endArrowhead:e.ea||null });
+        return b;
+      });
+      const blob = new Blob([JSON.stringify({ type:"excalidraw", version:2, source:"https://excalidraw.com", elements:els, appState:{gridSize:null,viewBackgroundColor:"#ffffff"}, files:{} }, null, 2)], {type:"application/json"});
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "运动心理学-专题1研究与调控技术-全图总览.excalidraw"; a.click();
+    }
+    vp.addEventListener('mousedown', e => { drag=true; lx=e.clientX; ly=e.clientY; });
+    window.addEventListener('mousemove', e => { if(!drag) return; ox+=e.clientX-lx; oy+=e.clientY-ly; lx=e.clientX; ly=e.clientY; draw(); });
+    window.addEventListener('mouseup', () => drag=false);
+    vp.addEventListener('wheel', e => { e.preventDefault(); const r=vp.getBoundingClientRect(); zoomBy(e.deltaY<0?1.12:1/1.12, e.clientX-r.left, e.clientY-r.top); }, {passive:false});
+    window.addEventListener('resize', fitView);
+    window.addEventListener('themechange', draw);
+    setTimeout(fitView, 30);
+  
+    // Touch pan, two-finger pinch-zoom & ?zone=N / ?style=s1|s2 URL deep-linking
+    (function(){
+      const el = document.getElementById('vp') || document.getElementById('viewport');
+      if (el) {
+        let tMode = 0, tx = 0, ty = 0, startDist = 0;
+        function dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+        function mid(t, r) { return [(t[0].clientX + t[1].clientX)/2 - r.left, (t[0].clientY + t[1].clientY)/2 - r.top]; }
+        el.addEventListener('touchstart', e => {
+          if (e.touches.length === 1) { tMode = 1; tx = e.touches[0].clientX; ty = e.touches[0].clientY; }
+          else if (e.touches.length === 2) { tMode = 2; startDist = dist(e.touches); }
+        }, {passive: false});
+        el.addEventListener('touchmove', e => {
+          e.preventDefault();
+          if (tMode === 1 && e.touches.length === 1) {
+            const dx = e.touches[0].clientX - tx, dy = e.touches[0].clientY - ty;
+            tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+            ox += dx; oy += dy; draw();
+          } else if (tMode === 2 && e.touches.length === 2) {
+            const nd = dist(e.touches);
+            if (startDist > 5) {
+              const f = nd / startDist; startDist = nd;
+              const r = el.getBoundingClientRect(), [cx, cy] = mid(e.touches, r);
+              if (typeof zoomBy === 'function') { zoomBy(f, cx, cy); }
+              else if (typeof sc !== 'undefined') {
+                const ns = Math.min(2.8, Math.max(0.25, sc * f));
+                ox = cx - (cx - ox) * (ns / sc); oy = cy - (cy - oy) * (ns / sc); sc = ns; draw();
+              }
+            }
+          }
+        }, {passive: false});
+        el.addEventListener('touchend', () => { tMode = 0; });
+      }
+      // Auto-focus target zone or style from URL query (?zone=1 or ?style=s2)
+      setTimeout(() => {
+        const params = new URLSearchParams(location.search);
+        const st = params.get('style');
+        if (st && typeof sw === 'function') sw(st);
+        const zn = params.get('zone');
+        if (zn !== null) {
+          const zBtns = Array.from(document.querySelectorAll('button[onclick^="focusZone"]'));
+          const idx = parseInt(zn, 10) - 1;
+          if (zBtns[idx]) {
+            zBtns.forEach(b => b.classList.remove('active-zone'));
+            zBtns[idx].classList.add('active-zone');
+            zBtns[idx].click();
+          }
+        } else if (window.innerWidth < 640) {
+          // On narrow mobile portrait screens, default focus first layer so text is immediately legible!
+          const zBtns = Array.from(document.querySelectorAll('button[onclick^="focusZone"]'));
+          if (zBtns[0] && !params.has('overview')) { zBtns[0].click(); }
+        }
+      }, 60);
+    })();
+
+  </script>
+</body>
+</html>

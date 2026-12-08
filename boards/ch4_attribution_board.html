@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>第四章（课本第五章）《训练比赛的归因》全图总览</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style>
+    :root {
+      --background: #f8fafc; --foreground: #0f172a; --card: #ffffff;
+      --card-border: #e2e8f0; --border: #cbd5e1; --muted-foreground: #64748b;
+      --primary: #2563eb; --primary-foreground: #ffffff;
+      --secondary: #eff6ff; --secondary-foreground: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: var(--background); color: var(--foreground);
+      -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none;
+    }
+    body { padding: 8px; display: flex; flex-direction: column; }
+    body > div { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; height: 100%; }
+    body > div > div:first-child {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px 10px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 6px; font-size: 12px; flex-shrink: 0;
+    }
+    body > div > div:first-child > div {
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    }
+    button {
+      font-family: inherit; font-size: 12px; line-height: 1.25; white-space: nowrap;
+      padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--card); color: var(--foreground); cursor: pointer; font-weight: 500;
+    }
+    button:hover { background: #f1f5f9; }
+    button.bg-\[var\(--primary\)\], button.active-zone {
+      background: var(--primary) !important; color: var(--primary-foreground) !important;
+      border-color: var(--primary) !important; font-weight: 600;
+    }
+    button.bg-\[var\(--secondary\)\] {
+      background: var(--secondary) !important; color: var(--secondary-foreground) !important;
+      border-color: #bfdbfe !important; font-weight: 600;
+    }
+    #vp, #viewport {
+      position: relative; width: 100%; flex: 1; min-height: 0; height: auto !important;
+      border-radius: 10px; border: 1px solid var(--border); background: #ffffff;
+      overflow: hidden; cursor: grab; touch-action: none;
+    }
+    #vp:active, #viewport:active { cursor: grabbing; }
+    #vp > div, #viewport > div {
+      position: absolute; bottom: 8px; left: 8px; right: 8px; width: fit-content; max-width: calc(100% - 16px);
+      padding: 4px 9px; border-radius: 7px; background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border); font-size: 11px; color: var(--muted-foreground);
+      pointer-events: none;
+    }
+    #zl, #zoom-label { font-family: ui-monospace, monospace; min-width: 40px; text-align: center; color: var(--muted-foreground); }
+    @media (max-width: 680px) {
+      body { padding: 5px; }
+      body > div { gap: 5px; }
+      body > div > div:first-child {
+        flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        padding: 5px 8px; justify-content: flex-start; scrollbar-width: none;
+      }
+      body > div > div:first-child::-webkit-scrollbar { display: none; }
+      body > div > div:first-child > div { flex-wrap: nowrap; flex-shrink: 0; }
+      button { padding: 4px 8px; font-size: 11.5px; }
+      #vp > div, #viewport > div { font-size: 10.5px; padding: 3px 7px; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 select-none">
+  <div class="flex flex-col gap-2.5">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span class="font-semibold text-[var(--muted-foreground)] mr-1">快速定位：</span>
+        <button onclick="fitView()" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-80">全图总览</button>
+        <button onclick="focusZone(40, 116, 2080, 325)" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-80">① 4.1 3主观+凯利理性·4偏差</button>
+        <button onclick="focusZone(40, 465, 2080, 307)" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-80">② 4.2-4.3 4维度·内控易焦虑·无助</button>
+        <button onclick="focusZone(40, 797, 2080, 255)" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-80">③ 4.4 归因指导8法·真题备注</button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="zoomBy(1.2)" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)]">＋</button>
+        <span id="zl" class="font-mono tabular-nums text-[var(--muted-foreground)] min-w-[44px] text-center">100%</span>
+        <button onclick="zoomBy(1/1.2)" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)]">－</button>
+        <button onclick="exportEx()" class="px-3 py-1 rounded-lg font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">⬇ 导出 .excalidraw</button>
+      </div>
+    </div>
+    <div id="vp" class="relative w-full h-[700px] rounded-xl border border-[var(--border)] overflow-hidden cursor-grab active:cursor-grabbing">
+      <canvas id="cv"></canvas>
+      <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-[var(--card)]/90 border border-[var(--border)] text-xs text-[var(--muted-foreground)] pointer-events-none">
+        💡 单指/鼠标拖拽 · 双指/滚轮缩放 · 顶部按钮一键跳模块
+      </div>
+    </div>
+  </div>
+  <script>
+    const ELS = [{"t":"rectangle","x":40,"y":28,"w":2080,"h":84,"sc":"#1e1e1e","bg":"#fff9db","sw":2,"ss":"solid","r":1,"sd":791901,"rd":1},{"t":"text","x":68,"y":40,"w":598,"h":34,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":799820,"rd":0,"tx":"第四章（课本第五章）《训练比赛的归因》全图总览","fs":25,"lh":1.35},{"t":"text","x":68,"y":78,"w":929,"h":18,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":807739,"rd":0,"tx":"核心主线（PPT 4.1 ➔ 4.4）：原因→行为→结果，积累经验并影响情绪｜3主观理论 vs 凯利理性归因 ➔ 先4维度再控制点 ➔ 习得性无助 ➔ 8条指导与真题","fs":13,"lh":1.35},{"t":"rectangle","x":40,"y":136,"w":2080,"h":293.8,"sc":"#1971c2","bg":"#f8fbff","sw":2,"ss":"dashed","r":1,"sd":894848,"rd":1},{"t":"rectangle","x":56,"y":122,"w":894,"h":31,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":902767,"rd":1},{"t":"text","x":68,"y":126,"w":870,"h":23,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":910686,"rd":0,"tx":"第一层（4.1 理论与偏差）：3 主观理论（海德·琼斯·维纳6因） vs 凯利理性归因（批评小明情境）· 4 偏差","fs":17,"lh":1.3},{"t":"rectangle","x":65,"y":176,"w":970,"h":233.8,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":815658,"rd":1},{"t":"rectangle","x":67,"y":178,"w":966,"h":35.5,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":823577,"rd":1},{"t":"line","x":73,"y":213.6,"w":954,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":831496,"rd":1,"pts":[[0,0.0],[954,0.0]],"sa":null,"ea":null},{"t":"text","x":78,"y":184.4,"w":598,"h":20,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":839415,"rd":0,"tx":"① 4.1 导论 · 前三种主观归因理论（海德 / 琼斯相应推断 / 维纳 6 因素 3 维度）","fs":15,"lh":1.3},{"t":"text","x":78,"y":220.7,"w":632,"h":180,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":847334,"rd":0,"tx":"• 导论：归因就是找影响行为结果的原因（原因→行为→结果），为了积累经验、改变后续行为并避免\n  下一次失败；同时归因不仅影响行为，还直接左右情绪。（导入：魏征以史为鉴、赛季总结、腾竞EPC）\n• 前三个归因理论偏主观：\n  1. 海德（个人vs环境二分，能或不能→结果）：能力/努力（内） vs 任务难度/运气（外）。\n  2. 琼斯&戴维斯【相应推断理论】：盯 1 个核心内因——人格特质；推论前必须判断两点：\n     ① 行为是否发自内心（是否合意）？ ② 行为是不是自由选择的？（非外力强迫才准）。\n  3. 维纳成败归因理论（PPT 补入身心状况、外界环境成 6 大因素 × 3 维度）：\n     能力高低(稳·内·不可控) · 努力程度(不稳·内·【唯一可控】) · 任务难度(稳·外·不可控) ·\n     运气好坏(不稳·外·不可控) · 身心状况(不稳·内·不可控) · 外界环境(不稳·外·不可控)。\n     核心提示：归因到不可控因素易产生负面情绪；表 5-2 示内外定情绪、稳定定未来积极性。","fs":13,"lh":1.38},{"t":"rectangle","x":1065,"y":176,"w":1030,"h":233.8,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":855253,"rd":1},{"t":"rectangle","x":1067,"y":178,"w":1026,"h":35.5,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":863172,"rd":1},{"t":"line","x":1073,"y":213.6,"w":1014,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":871091,"rd":1,"pts":[[0,0.0],[1014,0.0]],"sa":null,"ea":null},{"t":"text","x":1078,"y":184.4,"w":401,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":879010,"rd":0,"tx":"② 凯利理性归因（篮球队批评小明三问） & 四种归因偏差","fs":15,"lh":1.3},{"t":"text","x":1078,"y":220.7,"w":667,"h":180,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":886929,"rd":0,"tx":"• 4. 凯利三维归因理论（特殊的【正确归因 / 理性归因】）：跨客观刺激物、行为者、所处环境搜集三线索：\n  【课堂真题情境——篮球训练教练点名批评小明，“我”（队友）如何推断谁的责任？】\n  - 教练是不是每天都骂小明？还是只今天骂、以前常表扬？（一贯性：一贯 vs 偶然）\n  - 教练是只骂小明，还是也骂了其他队友？（一致性：只一人 vs 大家都被骂）\n  - 小明是不是在其他训练/课上也总挨批，还是仅这一回？（区别性：是否特殊）\n  （对照课本体操差速查：低区别+低一致+高一贯→学生；高高高→教师；高低低→当时情境）\n• 5. 四种常见归因偏差：\n  - I 基本归因偏差：观察者盯着行为者本身找原因，忽视外在情境（如只怪迟到懒散忘病母买药）。\n  - II 观察者与行为者分歧：本人胜归内、败多归外；旁观者易归结为人特质。\n  - III 忽视一致性信息（少统计别人怎么做）  IV 自我服务偏差（胜揽功、败怪炸鸡排队或贬损）。","fs":13,"lh":1.38},{"t":"arrow","x":1080,"y":429.8,"w":1,"h":56.0,"sc":"#d9480f","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":918605,"rd":1,"pts":[[0,0.0],[0,56.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":824.5,"y":444.8,"w":511,"h":21,"sc":"#d9480f","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":926524,"rd":1},{"t":"text","x":830.5,"y":447.8,"w":499,"h":15,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":934443,"rd":0,"tx":"紧接第一问（4.2 ➔ 4.3）：先拆归因的「4 个维度」，再看「控制点」与「习得性无助」","fs":12,"lh":1.25},{"t":"rectangle","x":40,"y":485.8,"w":2080,"h":275.8,"sc":"#d9480f","bg":"#fffcf8","sw":2,"ss":"dashed","r":1,"sd":1061147,"rd":1},{"t":"rectangle","x":56,"y":471.8,"w":842,"h":31,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1069066,"rd":1},{"t":"text","x":68,"y":475.8,"w":818,"h":23,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1076985,"rd":0,"tx":"第二层（4.2–4.3 核心机制）：先 4 维度再控制点（内控易焦虑）· 习得性无助 4 特征 7 表现与矫正","fs":17,"lh":1.3},{"t":"rectangle","x":65,"y":523.8,"w":690,"h":215.8,"sc":"#5f3dc4","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":942362,"rd":1},{"t":"rectangle","x":67,"y":525.8,"w":686,"h":35.5,"sc":"transparent","bg":"#f3f0ff","sw":1,"ss":"solid","r":0,"sd":950281,"rd":1},{"t":"line","x":73,"y":561.3,"w":674,"h":1,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":958200,"rd":1,"pts":[[0,0.0],[674,0.0]],"sa":null,"ea":null},{"t":"text","x":78,"y":532.2,"w":460,"h":20,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":966119,"rd":0,"tx":"③ 4.2 先拎清「归因 4 个维度」 & 三维 8 格（表 5-4 / 5-5）","fs":15,"lh":1.3},{"t":"text","x":78,"y":568.5,"w":646,"h":162,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":974038,"rd":0,"tx":"• 先拎清归因的 4 个核心维度（PPT 4.2 框架）：\n  (一) 控制点（内外控）：原因由内在自己还是外在力量控制。\n  (二) 可控性：经努力能否凭主观意志改变（努力可控 vs 裁判/天气不可控）。\n  (三) 稳定性：原因是否会随时间轻易改变（能力/难度稳 vs 努力/运气不稳）。\n  (四) 整体性：原因仅影响特定情境，还是泛化到众多情境（“不是打球料”）。\n• 姒刚彦三维 8 格示例（表 5-4）与期望效应（表 5-5）：\n  - 内在稳：可控(个人能力) / 不可控(身体形态)；内在不稳：可控(努力) / 不可控(疲劳)；\n  - 外在稳：可控(训练场地) / 不可控(工作难度)；外在不稳：可控(器材) / 不可控(运气/裁判/天气)。\n  - 表 5-5：高期望下偶败归努力不够或外因，羞愧最少；低期望败归缺能力最为沮丧。","fs":13,"lh":1.38},{"t":"rectangle","x":785,"y":523.8,"w":640,"h":215.8,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":981957,"rd":1},{"t":"rectangle","x":787,"y":525.8,"w":636,"h":35.5,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":989876,"rd":1},{"t":"line","x":793,"y":561.3,"w":624,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":997795,"rd":1,"pts":[[0,0.0],[624,0.0]],"sa":null,"ea":null},{"t":"text","x":798,"y":532.2,"w":386,"h":20,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1005714,"rd":0,"tx":"④ 接续控制点专项研究：内控容易焦虑 · 高水平偏内控","fs":15,"lh":1.3},{"t":"text","x":798,"y":568.5,"w":525,"h":162,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1013633,"rd":0,"tx":"• 控制点辨析：指个体主观认为成败受内还是受外控制，与客观能否控制是两回事。\n• 五大研究线条（表 5-3 对比）：\n  - 1. 信息加工：内控者注意聚焦任务本身、自我调节与解决问题能力强；\n       外控者更关注外部不可控线索，更受他人评价与社会强化影响。\n  - 2. ★焦虑与唤醒（重点）：极端内控者常对失败抱有强烈个人责任感，\n       同时又客观上无法掌控外部因素，因此赛前反而【容易产生较高焦虑】！\n       （另一方面，现实缺乏掌控感的外控也与高焦虑相关；但内控总体策略更多）。\n  - 3. 成绩与性别/领导：高水平、常胜运动员明显偏内控（偶败归努力或对手强）；\n       外控更需教练奖赏；女性平均稍偏外控，但成败态度核心仍看自尊与成就需要。","fs":13,"lh":1.38},{"t":"rectangle","x":1455,"y":523.8,"w":640,"h":197.8,"sc":"#c92a2a","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1021552,"rd":1},{"t":"rectangle","x":1457,"y":525.8,"w":636,"h":35.5,"sc":"transparent","bg":"#fff5f5","sw":1,"ss":"solid","r":0,"sd":1029471,"rd":1},{"t":"line","x":1463,"y":561.3,"w":624,"h":1,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1037390,"rd":1,"pts":[[0,0.0],[624,0.0]],"sa":null,"ea":null},{"t":"text","x":1468,"y":532.2,"w":458,"h":20,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1045309,"rd":0,"tx":"⑤ 4.3 习得性无助：4 心理特征 · 7 表现 · 4 诱因 · 努力矫正","fs":15,"lh":1.3},{"t":"text","x":1468,"y":568.5,"w":502,"h":144,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1053228,"rd":0,"tx":"• 定义（PPT）：反复经历失败挫折后面临问题产生无能为力、丧失信心的状态，\n  导致主动性丧失（戴维克：后天习得，非遗传传染；区分于一次失利短暂失望）。\n• ★PPT 4 大心理特征：自我效能感低 · 消极思维 · 情绪失调 · 人际关系不良。\n• 7 行为表现（PPT 汇总）：坚持时间短早退出 · 败归缺能力非努力 · 自认\n  不断失败者 · 不信努力能成 · 成归运气易 · 怕冒风险 · 认命无法控制。\n• 4 大影响条件（PPT）：个人成败史 · 信息反馈方式 · 反馈频率 · 反馈来源。\n• 电击实验与矫正（马里斯76/戴维克75）：非关联失控最差；努力归因训练优于\n  单夸成功！矫正 2 原则：① 注意放可控个人努力；② 失败忌做低能力归因。","fs":13,"lh":1.38},{"t":"arrow","x":1080,"y":761.6,"w":1,"h":56.0,"sc":"#2f9e44","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1084904,"rd":1,"pts":[[0,0.0],[0,56.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":862.0,"y":776.6,"w":436,"h":21,"sc":"#2f9e44","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1092823,"rd":1},{"t":"text","x":868.0,"y":779.6,"w":424,"h":15,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1100742,"rd":0,"tx":"实践落地（4.4）：训练与比赛里的 8 条「归因指导」与 PPT 章末真题检验","fs":12,"lh":1.25},{"t":"rectangle","x":40,"y":817.6,"w":2080,"h":223.8,"sc":"#2f9e44","bg":"#f6fef8","sw":2,"ss":"dashed","r":1,"sd":1187851,"rd":1},{"t":"rectangle","x":56,"y":803.6,"w":764,"h":31,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1195770,"rd":1},{"t":"text","x":68,"y":807.6,"w":740,"h":23,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1203689,"rd":0,"tx":"第三层（4.4 归因指导与真题备注）：01–08 指导实操 · 射击可控定向 · PPT 4 道真题核对","fs":17,"lh":1.3},{"t":"rectangle","x":65,"y":855.6,"w":1210,"h":161.8,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1108661,"rd":1},{"t":"rectangle","x":67,"y":857.6,"w":1206,"h":35.5,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1116580,"rd":1},{"t":"line","x":73,"y":893.1,"w":1194,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1124499,"rd":1,"pts":[[0,0.0],[1194,0.0]],"sa":null,"ea":null},{"t":"text","x":78,"y":864.0,"w":558,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1132418,"rd":0,"tx":"⑥ 4.4 训练比赛归因指导 01–08（PPT L18_s07 + 射击队表 5-8 × 跨章联动）","fs":15,"lh":1.3},{"t":"text","x":78,"y":900.3,"w":889,"h":108,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1140337,"rd":0,"tx":"• 01 进行积极的反馈：多给行为定向积极反馈（“再抬高点手臂就能打到”）及微笑拍肩，主积极搭偶尔批评优于纯夸，忌讽刺侮辱。\n• 02 增加成功的体验（联动第 2 章自我效能）：按年龄技能体能分层分组，攒稳成功手感，立起“我能把握命运”心态。\n• 03 建立恰当成败标准（表 5-6，联动第 2 章目标定向）：除输赢外，破力量/耐力个人纪录、减波动、出勤率、带伤完赛皆算成功。\n• 04 明确因素可控性（表 5-7/5-8，联动第 3 章唤醒与注意）：射击队三句——【以我为主 · 发发从零 · 想动作少想结果】，防算环数失准。\n• 05 设置合理目标（看清设目标→努力→达目标因果链） ｜ • 06 强调个人努力（约克尔森 81 投球实验：努力定向比能力定向更拼、成绩更好）。\n• 07 谨慎比较差距（用具体注意指正代替“不如某人快”贬损） ｜ • 08 实事求是（马拉松等拼尽全力仍失利时，切忌硬灌努力，应如实认外因）。","fs":13,"lh":1.38},{"t":"rectangle","x":1305,"y":855.6,"w":790,"h":143.8,"sc":"#c92a2a","bg":"#fff5f5","sw":2,"ss":"solid","r":1,"sd":1148256,"rd":1},{"t":"rectangle","x":1307,"y":857.6,"w":786,"h":35.5,"sc":"transparent","bg":"#ffc9c9","sw":1,"ss":"solid","r":0,"sd":1156175,"rd":1},{"t":"line","x":1313,"y":893.1,"w":774,"h":1,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1164094,"rd":1,"pts":[[0,0.0],[774,0.0]],"sa":null,"ea":null},{"t":"text","x":1318,"y":864.0,"w":416,"h":20,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1172013,"rd":0,"tx":"📝 备注（PPT 章末 4 道真题答案 · 专栏 5-1 年龄特征）","fs":15,"lh":1.3},{"t":"text","x":1318,"y":900.3,"w":671,"h":90,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1179932,"rd":0,"tx":"本版已对齐第 16–18 课王老师真实 PPT（共 25 页）与课堂笔记。第 18 课 PPT 章末 4 道练习真题核对：\n① 不稳定且可控的因素是 D 个人努力（难度、裁判、运气均不可控）；② 判断“归因时观察者常把行为者本身\n看作原因而忽视外在因素”为正确（基本归因偏差）；③ 不属于维纳归因理论维度的是 A 动机（三维为稳定性、\n内外源、可控性）；④ 对不愉快事件出现或消除感到根本无能为力会产生 A 习得性无助。此外专栏 5-1 提醒\n5–6 岁儿童还分不清努力与结果，10–11 岁才懂能力对努力的限度，16–18 岁渐显性别角色差异，须因人指导。","fs":13,"lh":1.38}];
+    let scale = 0.48, ox = 16, oy = 12, drag = false, lx = 0, ly = 0;
+    const vp = document.getElementById('vp'), cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+    const MAX_X = 2160, MAX_Y = 1082;
+
+    function jit(v, s, a) { const h = Math.sin(s * 12.9898) * 43758.5453; return v + ((h - Math.floor(h)) - 0.5) * a; }
+    function rrect(x, y, w, h, r) {
+      const d = Math.min(r, w/2, h/2);
+      ctx.beginPath(); ctx.moveTo(x+d, y); ctx.arcTo(x+w, y, x+w, y+h, d); ctx.arcTo(x+w, y+h, x, y+h, d); ctx.arcTo(x, y+h, x, y, d); ctx.arcTo(x, y, x+w, y, d); ctx.closePath();
+    }
+    function fitView() {
+      const r = vp.getBoundingClientRect();
+      scale = Math.min((r.width - 24) / MAX_X, (r.height - 24) / MAX_Y);
+      ox = (r.width - MAX_X * scale) / 2;
+      oy = Math.max(8, (r.height - MAX_Y * scale) / 2);
+      draw();
+    }
+    function focusZone(zx, zy, zw, zh) {
+      const r = vp.getBoundingClientRect();
+      scale = Math.min(1.4, Math.min((r.width - 40) / zw, (r.height - 40) / zh));
+      ox = (r.width - zw * scale) / 2 - zx * scale;
+      oy = (r.height - zh * scale) / 2 - zy * scale;
+      draw();
+    }
+    function zoomBy(f, cx, cy) {
+      const r = vp.getBoundingClientRect();
+      const px = cx !== undefined ? cx : r.width / 2;
+      const py = cy !== undefined ? cy : r.height / 2;
+      const ns = Math.min(2.6, Math.max(0.25, scale * f));
+      ox = px - (px - ox) * (ns / scale);
+      oy = py - (py - oy) * (ns / scale);
+      scale = ns;
+      draw();
+    }
+    function draw() {
+      const r = vp.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+      cv.width = r.width * dpr; cv.height = r.height * dpr;
+      cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
+      document.getElementById('zl').textContent = Math.round(scale * 100) + '%';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, r.width, r.height);
+      ctx.save(); ctx.translate(ox, oy); ctx.scale(scale, scale);
+      ctx.fillStyle = '#e9ecef';
+      for (let gx = 0; gx < MAX_X; gx += 24) for (let gy = 0; gy < MAX_Y; gy += 24) ctx.fillRect(gx-0.8, gy-0.8, 1.6, 1.6);
+      for (const el of ELS) {
+        ctx.save();
+        if (el.t === 'rectangle') {
+          const rad = el.rd ? Math.min(10, Math.min(el.w, el.h)*0.15) : 0;
+          if (el.bg && el.bg !== 'transparent') { ctx.fillStyle = el.bg; rrect(el.x, el.y, el.w, el.h, rad); ctx.fill(); }
+          if (el.sc && el.sc !== 'transparent') {
+            ctx.strokeStyle = el.sc; ctx.lineWidth = el.sw; ctx.setLineDash(el.ss === 'dashed' ? [8,6] : []);
+            rrect(el.x, el.y, el.w, el.h, rad); ctx.stroke();
+            if (el.r > 0 && el.ss === 'solid') { ctx.globalAlpha = 0.5; ctx.lineWidth = el.sw*0.65; rrect(jit(el.x,el.sd,1.2), jit(el.y,el.sd+1,1.2), jit(el.w,el.sd+2,1.2), jit(el.h,el.sd+3,1.2), rad); ctx.stroke(); }
+          }
+        } else if (el.t === 'line' || el.t === 'arrow') {
+          ctx.strokeStyle = el.sc; ctx.lineWidth = el.sw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.setLineDash(el.ss === 'dashed' ? [7,5] : []);
+          ctx.beginPath(); ctx.moveTo(el.x+el.pts[0][0], el.y+el.pts[0][1]);
+          for (let i=1; i<el.pts.length; i++) ctx.lineTo(el.x+el.pts[i][0], el.y+el.pts[i][1]);
+          ctx.stroke();
+          if (el.t === 'arrow' && el.ea === 'arrow') {
+            const n = el.pts.length, x1 = el.x+el.pts[n-2][0], y1 = el.y+el.pts[n-2][1], x2 = el.x+el.pts[n-1][0], y2 = el.y+el.pts[n-1][1];
+            const a = Math.atan2(y2-y1, x2-x1); ctx.setLineDash([]);
+            ctx.beginPath(); ctx.moveTo(x2-11*Math.cos(a-0.48), y2-11*Math.sin(a-0.48)); ctx.lineTo(x2, y2); ctx.lineTo(x2-11*Math.cos(a+0.48), y2-11*Math.sin(a+0.48)); ctx.stroke();
+          }
+        } else if (el.t === 'text') {
+          ctx.fillStyle = el.sc; ctx.font = `500 ${el.fs}px "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif`; ctx.textBaseline = 'top';
+          const ls = el.tx.split('\n'), st = el.fs * (el.lh || 1.35);
+          for (let i=0; i<ls.length; i++) ctx.fillText(ls[i], el.x, el.y + i*st + 1);
+        }
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+    function exportEx() {
+      const els = ELS.map((e, i) => {
+        const b = { id:`el_${i+100}`, type:e.t, x:e.x, y:e.y, width:e.w, height:e.h, angle:0, strokeColor:e.sc, backgroundColor:e.bg, fillStyle:"solid", strokeWidth:e.sw, strokeStyle:e.ss, roughness:e.r, opacity:100, groupIds:[], frameId:null, roundness:e.rd?{type:e.t==='rectangle'?3:2}:null, seed:e.sd, version:1, versionNonce:e.sd+17, isDeleted:false, boundElements:[], updated:1763313600000, link:null, locked:false };
+        if (e.t==='text') Object.assign(b, { text:e.tx, fontSize:e.fs, fontFamily:1, textAlign:"left", verticalAlign:"top", containerId:null, originalText:e.tx, lineHeight:e.lh||1.35 });
+        else if (e.t==='line'||e.t==='arrow') Object.assign(b, { points:e.pts, lastCommittedPoint:null, startBinding:null, endBinding:null, startArrowhead:e.sa||null, endArrowhead:e.ea||null });
+        return b;
+      });
+      const blob = new Blob([JSON.stringify({ type:"excalidraw", version:2, source:"https://excalidraw.com", elements:els, appState:{gridSize:null,viewBackgroundColor:"#ffffff"}, files:{} }, null, 2)], {type:"application/json"});
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "运动心理学-第4章训练比赛的归因-全图总览.excalidraw"; a.click();
+    }
+    vp.addEventListener('mousedown', e => { drag=true; lx=e.clientX; ly=e.clientY; });
+    window.addEventListener('mousemove', e => { if(!drag) return; ox+=e.clientX-lx; oy+=e.clientY-ly; lx=e.clientX; ly=e.clientY; draw(); });
+    window.addEventListener('mouseup', () => drag=false);
+    vp.addEventListener('wheel', e => { e.preventDefault(); const r=vp.getBoundingClientRect(); zoomBy(e.deltaY<0?1.12:1/1.12, e.clientX-r.left, e.clientY-r.top); }, {passive:false});
+    window.addEventListener('resize', fitView);
+    window.addEventListener('themechange', draw);
+    setTimeout(fitView, 30);
+  
+    // Touch pan, two-finger pinch-zoom & ?zone=N / ?style=s1|s2 URL deep-linking
+    (function(){
+      const el = document.getElementById('vp') || document.getElementById('viewport');
+      if (el) {
+        let tMode = 0, tx = 0, ty = 0, startDist = 0;
+        function dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+        function mid(t, r) { return [(t[0].clientX + t[1].clientX)/2 - r.left, (t[0].clientY + t[1].clientY)/2 - r.top]; }
+        el.addEventListener('touchstart', e => {
+          if (e.touches.length === 1) { tMode = 1; tx = e.touches[0].clientX; ty = e.touches[0].clientY; }
+          else if (e.touches.length === 2) { tMode = 2; startDist = dist(e.touches); }
+        }, {passive: false});
+        el.addEventListener('touchmove', e => {
+          e.preventDefault();
+          if (tMode === 1 && e.touches.length === 1) {
+            const dx = e.touches[0].clientX - tx, dy = e.touches[0].clientY - ty;
+            tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+            ox += dx; oy += dy; draw();
+          } else if (tMode === 2 && e.touches.length === 2) {
+            const nd = dist(e.touches);
+            if (startDist > 5) {
+              const f = nd / startDist; startDist = nd;
+              const r = el.getBoundingClientRect(), [cx, cy] = mid(e.touches, r);
+              if (typeof zoomBy === 'function') { zoomBy(f, cx, cy); }
+              else if (typeof sc !== 'undefined') {
+                const ns = Math.min(2.8, Math.max(0.25, sc * f));
+                ox = cx - (cx - ox) * (ns / sc); oy = cy - (cy - oy) * (ns / sc); sc = ns; draw();
+              }
+            }
+          }
+        }, {passive: false});
+        el.addEventListener('touchend', () => { tMode = 0; });
+      }
+      // Auto-focus target zone or style from URL query (?zone=1 or ?style=s2)
+      setTimeout(() => {
+        const params = new URLSearchParams(location.search);
+        const st = params.get('style');
+        if (st && typeof sw === 'function') sw(st);
+        const zn = params.get('zone');
+        if (zn !== null) {
+          const zBtns = Array.from(document.querySelectorAll('button[onclick^="focusZone"]'));
+          const idx = parseInt(zn, 10) - 1;
+          if (zBtns[idx]) {
+            zBtns.forEach(b => b.classList.remove('active-zone'));
+            zBtns[idx].classList.add('active-zone');
+            zBtns[idx].click();
+          }
+        } else if (window.innerWidth < 640) {
+          // On narrow mobile portrait screens, default focus first layer so text is immediately legible!
+          const zBtns = Array.from(document.querySelectorAll('button[onclick^="focusZone"]'));
+          if (zBtns[0] && !params.has('overview')) { zBtns[0].click(); }
+        }
+      }, 60);
+    })();
+
+  </script>
+</body>
+</html>
