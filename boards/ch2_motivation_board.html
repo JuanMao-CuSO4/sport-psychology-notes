@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>第二章《运动活动的动机》完整逻辑与机制图解</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style>
+    :root {
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --muted-foreground: #64748b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #eff6ff;
+      --secondary-foreground: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--background); color: var(--foreground);
+      -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none;
+    }
+    body { padding: 10px 12px; display: flex; flex-direction: column; }
+    body > div { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
+    .toolbar, body > div > div:first-child {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 8px 12px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px; font-size: 12px;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+    }
+    .toolbar > div, body > div > div:first-child > div {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    button {
+      font-family: inherit; font-size: 12px; line-height: 1.3;
+      padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--card); color: var(--foreground); cursor: pointer;
+      transition: all 0.15s ease; font-weight: 500;
+    }
+    button:hover { background: #f1f5f9; border-color: #94a3b8; }
+    button.bg-\[var\(--primary\)\] {
+      background: var(--primary) !important; color: var(--primary-foreground) !important;
+      border-color: var(--primary) !important; font-weight: 600;
+    }
+    button.bg-\[var\(--secondary\)\] {
+      background: var(--secondary) !important; color: var(--secondary-foreground) !important;
+      border-color: #bfdbfe !important; font-weight: 600;
+    }
+    #vp, #viewport {
+      position: relative; width: 100%; flex: 1; min-height: 420px; height: calc(100vh - 78px) !important;
+      border-radius: 12px; border: 1px solid var(--border); background: #ffffff;
+      overflow: hidden; cursor: grab; touch-action: none;
+    }
+    #vp:active, #viewport:active { cursor: grabbing; }
+    #vp > div, #viewport > div {
+      position: absolute; bottom: 10px; left: 10px; right: 10px; width: fit-content; max-width: calc(100% - 20px);
+      padding: 5px 10px; border-radius: 8px; background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border); font-size: 11.5px; color: var(--muted-foreground);
+      pointer-events: none; backdrop-filter: blur(4px);
+    }
+    #zl, #zoom-label { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; min-width: 44px; text-align: center; color: var(--muted-foreground); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 select-none">
+  <div class="flex flex-col gap-2.5">
+    <!-- Top Navigation & Zoom Bar -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span class="font-semibold text-[var(--muted-foreground)] mr-1">快速定位：</span>
+        <button onclick="fitView()" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-80">全图总览</button>
+        <button onclick="focusZone(40, 120, 2000, 340)" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-80">① 概述·推拉·4组种类</button>
+        <button onclick="focusZone(50, 525, 1170, 415)" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-80">② 认知评价理论+双示意图</button>
+        <button onclick="focusZone(1230, 525, 800, 300)" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-80">📖 老人发钱故事</button>
+        <button onclick="focusZone(40, 1175, 2000, 355)" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-80">🎯 运动员vs大众+6大方法</button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="zoomBy(1.2)" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)]">＋</button>
+        <span id="zl" class="font-mono tabular-nums text-[var(--muted-foreground)] min-w-[44px] text-center">100%</span>
+        <button onclick="zoomBy(1/1.2)" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)]">－</button>
+        <button onclick="exportEx()" class="px-3 py-1 rounded-lg font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">⬇ 导出 .excalidraw</button>
+      </div>
+    </div>
+
+    <div id="vp" class="relative w-full h-[700px] rounded-xl border border-[var(--border)] overflow-hidden cursor-grab active:cursor-grabbing">
+      <canvas id="cv"></canvas>
+      <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-[var(--card)]/90 border border-[var(--border)] text-xs text-[var(--muted-foreground)] pointer-events-none">
+        💡 鼠标/手指拖拽平移 · 双指/滚轮自由缩放 · 滚轮自由放大查看每个单元格细节 · 上方按钮可一键聚焦各层模块或导出至 excalidraw.com
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ELS = [{"t":"rectangle","x":40,"y":28,"w":2000,"h":84,"sc":"#1e1e1e","bg":"#fff9db","sw":2,"ss":"solid","r":1,"sd":791901,"rd":1},{"t":"text","x":68,"y":40,"w":650,"h":34,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":799820,"rd":0,"tx":"第二章《运动活动的动机》完整逻辑推导与核心机制图解","fs":25,"lh":1.35},{"t":"text","x":68,"y":78,"w":1035,"h":18,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":807739,"rd":0,"tx":"推导主线：运动是行为(为何讲动机) ➔ 动机如何产生及分哪几类(2.1概述) ➔ 哪些核心机制影响动机(2.2三大理论+案例) ➔ 如何针对不同人群激发推动行为(2.3六大方法)","fs":13,"lh":1.35},{"t":"rectangle","x":40,"y":138,"w":2000,"h":315.8,"sc":"#1971c2","bg":"#f8fbff","sw":2,"ss":"dashed","r":1,"sd":981957,"rd":1},{"t":"rectangle","x":56,"y":124,"w":650,"h":31,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":989876,"rd":1},{"t":"text","x":68,"y":128,"w":626,"h":23,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":997795,"rd":0,"tx":"第一层（2.1 动机概述）：为什么讲动机 ➔ 动机怎么产生 ➔ 动机分哪四组种类","fs":17,"lh":1.3},{"t":"rectangle","x":65,"y":178,"w":415,"h":251.8,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":815658,"rd":1},{"t":"rectangle","x":67,"y":180,"w":411,"h":35.5,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":823577,"rd":1},{"t":"line","x":73,"y":215.6,"w":399,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":831496,"rd":1,"pts":[[0,0.0],[399,0.0]],"sa":null,"ea":null},{"t":"text","x":78,"y":186.4,"w":332,"h":20,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":839415,"rd":0,"tx":"① 起点：为什么要讲动机？（2.1 定义与作用）","fs":15,"lh":1.3},{"t":"text","x":78,"y":222.7,"w":387,"h":198,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":847334,"rd":0,"tx":"• 核心逻辑：运动是一种外显「行为」，动机是推动它的内在心\n   理动因\n   （内在过程：动机 ➔ 外显结果：运动行为）\n• 动机对运动行为的三大作用：\n   1. 始发作用：引起和发动活动（例：决定开始去训练）\n   2. 指向(选择)作用：指引活动朝向特定目标（例：瞄准比赛\n   夺冠）\n   3. 强化作用：维持、增强，或制止、减弱活动（决定努力与\n   坚持程度）\n• 动机与目的：可一致、可转换；可「同目的不同动机」(同为夺\n   冠，为报答父母 vs 证明自己) 或「同动机不同目的」","fs":13,"lh":1.38},{"t":"rectangle","x":550,"y":178,"w":430,"h":251.8,"sc":"#0c8599","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":855253,"rd":1},{"t":"rectangle","x":552,"y":180,"w":426,"h":35.5,"sc":"transparent","bg":"#e3fafc","sw":1,"ss":"solid","r":0,"sd":863172,"rd":1},{"t":"line","x":558,"y":215.6,"w":414,"h":1,"sc":"#0c8599","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":871091,"rd":1,"pts":[[0,0.0],[414,0.0]],"sa":null,"ea":null},{"t":"text","x":563,"y":186.4,"w":371,"h":20,"sc":"#0c8599","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":879010,"rd":0,"tx":"② 追问：动机是怎么产生的？（需要×环境 / 推×拉）","fs":15,"lh":1.3},{"t":"text","x":563,"y":222.7,"w":402,"h":198,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":886929,"rd":0,"tx":"• 两大基本产生条件（内外交互，内因主导，外因通过内因起作用\n   ）：\n   - 内因【需要】：因缺乏某种东西产生的内部紧张感与不舒服感\n     （动机是需要的动态表现；某时刻最强烈的需要构成最强的动\n   机）\n   - 外因【环境因素】：身体之外的生物性与社会性刺激\n• 作用方式拆解：驱力（身后推）× 诱因（身前拉）\n   - 驱力(Drive)：与生理需要联系的内部激起状态，从「身后推\n   动」行为\n   - 诱因(Incentive)：能满足需求的外在刺激，从「身前拉动」\n   行为","fs":13,"lh":1.38},{"t":"rectangle","x":1080,"y":178,"w":935,"h":179.8,"sc":"#5f3dc4","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":894848,"rd":1},{"t":"rectangle","x":1082,"y":180,"w":931,"h":35.5,"sc":"transparent","bg":"#f3f0ff","sw":1,"ss":"solid","r":0,"sd":902767,"rd":1},{"t":"line","x":1088,"y":215.6,"w":919,"h":1,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":910686,"rd":1,"pts":[[0,0.0],[919,0.0]],"sa":null,"ea":null},{"t":"text","x":1093,"y":186.4,"w":701,"h":20,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":918605,"rd":0,"tx":"③ 细分：不同来源与指向，分出哪 4 组「动机的种类」？（2.1 必考分类辨析 ⭐Zotero p.23–25）","fs":15,"lh":1.3},{"t":"text","x":1093,"y":222.7,"w":899,"h":126,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":926524,"rd":0,"tx":"• (一) 按需要起源分： 生物性动机（基于生理需要，如饥饿、口渴）  vs  社会性动机（基于社会生活需要，如成就动机、交往动机）\n• (二) 按兴趣与指向分： 直接动机（直接兴趣为基础，指向「活动过程本身」，如享受训练发挥潜力）  vs  间接动机（指向「活动结果」，如训练\n   只为赢球夺冠）\n• (三) 按功能性质分： 缺乏性动机（排除缺乏、避免威胁、逃避危险）  vs  丰富性动机（体验乐趣、探索新奇、有所发现创造与成就）\n• (四) 按原因内外分（★最核心，直接引出下方三大理论！）：\n   ▸ 内部动机：源于主观内部原因（展示能力、实现价值、体验运动本身的快乐与效能感）\n   ▸ 外部动机：源于客观外部原因（为了获得物质奖励、奖杯荣誉，或避免惩罚与批评）","fs":13,"lh":1.38},{"t":"arrow","x":550,"y":263,"w":70,"h":1,"sc":"#0c8599","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":934443,"rd":1,"pts":[[0,0],[-70,0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":484.0,"y":242.0,"w":62,"h":21,"sc":"#0c8599","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":942362,"rd":1},{"t":"text","x":490.0,"y":245.0,"w":50,"h":15,"sc":"#0c8599","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":950281,"rd":0,"tx":"产生动机","fs":12,"lh":1.25},{"t":"arrow","x":980,"y":263,"w":100,"h":1,"sc":"#5f3dc4","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":958200,"rd":1,"pts":[[0,0],[100,0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":980.0,"y":242.0,"w":100,"h":21,"sc":"#5f3dc4","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":966119,"rd":1},{"t":"text","x":986.0,"y":245.0,"w":88,"h":15,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":974038,"rd":0,"tx":"按来源指向细分","fs":12,"lh":1.25},{"t":"arrow","x":1460,"y":429.8,"w":1,"h":70.0,"sc":"#d9480f","bg":"transparent","sw":2.5,"ss":"solid","r":1,"sd":1005714,"rd":1,"pts":[[0,0.0],[0,70.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":1266.5,"y":447.8,"w":387,"h":21,"sc":"#d9480f","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":1013633,"rd":1},{"t":"text","x":1272.5,"y":450.8,"w":375,"h":15,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1021552,"rd":0,"tx":"核心追问：奖杯奖金会破坏内部动机吗？什么因素在影响内部动机？","fs":12,"lh":1.25},{"t":"rectangle","x":40,"y":499.8,"w":2000,"h":651.6,"sc":"#d9480f","bg":"#fffcf8","sw":2,"ss":"dashed","r":1,"sd":1362069,"rd":1},{"t":"rectangle","x":56,"y":485.8,"w":717,"h":31,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1369988,"rd":1},{"t":"text","x":68,"y":489.8,"w":693,"h":23,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1377907,"rd":0,"tx":"第二层（2.2 动机理论）：三大核心理论揭示「哪些因素在影响内部动机与运动坚持性」","fs":17,"lh":1.3},{"t":"rectangle","x":65,"y":541.8,"w":1140,"h":179.8,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1029471,"rd":1},{"t":"rectangle","x":67,"y":543.8,"w":1136,"h":35.5,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":1037390,"rd":1},{"t":"line","x":73,"y":579.3,"w":1124,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1045309,"rd":1,"pts":[[0,0.0],[1124,0.0]],"sa":null,"ea":null},{"t":"text","x":78,"y":550.2,"w":943,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1053228,"rd":0,"tx":"理论一：认知评价理论（德西 Deci & 瑞恩 Ryan）—— 重点考察「内部动机对运动行为的重要性」及外部事件的双重作用 ⭐Zotero重点","fs":15,"lh":1.3},{"t":"text","x":78,"y":586.5,"w":1112,"h":126,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1061147,"rd":0,"tx":"• 核心前提：内部动机建立在两大基本心理需要之上 —— ① 自我决策需要（自主做主） 与 ② 能力需要（胜任感）。\n• 任何外部事件（奖励、表扬、竞赛、指令）都同时具有两种功能，分别作用于上述两大需要：\n   1. 【事件的控制性功能 ➔ 影响自我决策需要】：金钱、奖品、命令常被用来控制人。外部控制越强（逼我做），自我决策权越低，内部因果知觉转向外部，内部动机下降！（支持实\n   验：奥立克儿童平衡器有奖组自由活动时间反而减少；汤普森锻炼班“告知考虑个人爱好”选择组出勤率显著更高）\n   2. 【事件的信息性功能 ➔ 影响能力需要】：事件传递“你能力如何”的信息。积极能力反馈（“你完成得很好”）提高能力感 ➔ 内部动机加强；消极反馈降低能力感 ➔ 内部动机减弱。\n   （⚠️注意彼特曼实验：若表扬带有控制味，如“达到了你应当达到的标准”，促进作用会大打折扣！）\n   3. 其他调节因素：个人差异（内部动机定向者吃积极反馈，外部定向者怕消极反馈）；面对面击败对手的竞争易因控制体验削弱后续内部动机。","fs":13,"lh":1.38},{"t":"rectangle","x":65,"y":735.6,"w":555,"h":188,"sc":"#d9480f","bg":"#fffaf5","sw":2,"ss":"solid","r":1,"sd":1069066,"rd":1},{"t":"text","x":79,"y":745.6,"w":471,"h":18,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1076985,"rd":0,"tx":"📉 示意图 A：控制感与自我决策的关系（对应 PPT 第17页 & Zotero 批注）","fs":13,"lh":1.35},{"t":"arrow","x":123,"y":885.6,"w":1,"h":108.0,"sc":"#495057","bg":"transparent","sw":1.5,"ss":"solid","r":1,"sd":1084904,"rd":1,"pts":[[0,0.0],[0,-108.0]],"sa":null,"ea":"arrow"},{"t":"arrow","x":123,"y":885.6,"w":207,"h":1,"sc":"#495057","bg":"transparent","sw":1.5,"ss":"solid","r":1,"sd":1092823,"rd":1,"pts":[[0,0.0],[207,0.0]],"sa":null,"ea":"arrow"},{"t":"line","x":139,"y":789.6,"w":171,"h":82.0,"sc":"#c92a2a","bg":"transparent","sw":3,"ss":"solid","r":1,"sd":1100742,"rd":1,"pts":[[0,0.0],[171,82.0]],"sa":null,"ea":null},{"t":"text","x":77,"y":777.6,"w":24,"h":60,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1108661,"rd":0,"tx":"自我\n决策\n可能\n(高)","fs":11,"lh":1.35},{"t":"text","x":171,"y":893.6,"w":134,"h":15,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1116580,"rd":0,"tx":"外部“控制感”（低 ➔ 高）","fs":11,"lh":1.35},{"t":"text","x":347,"y":781.6,"w":178,"h":100,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1124499,"rd":0,"tx":"• 越能自己做主（自主权高）：\n   受外部“控制感”越低 ➔\n   自我决策越高 ➔ 内部动机↑\n• 越觉得“被逼着做/为钱做”：\n   控制感越高 ➔ 自我决策越低\n   ➔ 内部动机被破坏↓","fs":12,"lh":1.38},{"t":"rectangle","x":640,"y":735.6,"w":565,"h":188,"sc":"#d9480f","bg":"#fffaf5","sw":2,"ss":"solid","r":1,"sd":1132418,"rd":1},{"t":"text","x":654,"y":745.6,"w":406,"h":18,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1140337,"rd":0,"tx":"📊 示意图 B：控制性 × 能力信息四象限效应（对应 PPT 第30页）","fs":13,"lh":1.35},{"t":"rectangle","x":750,"y":791.6,"w":210.0,"h":57.0,"sc":"#2f9e44","bg":"#ebfbee","sw":2,"ss":"solid","r":0,"sd":1148256,"rd":1},{"t":"rectangle","x":960.0,"y":791.6,"w":210.0,"h":57.0,"sc":"#adb5bd","bg":"#fff5f5","sw":1,"ss":"solid","r":0,"sd":1156175,"rd":1},{"t":"rectangle","x":750,"y":848.6,"w":210.0,"h":57.0,"sc":"#adb5bd","bg":"#fff5f5","sw":1,"ss":"solid","r":0,"sd":1164094,"rd":1},{"t":"rectangle","x":960.0,"y":848.6,"w":210.0,"h":57.0,"sc":"#adb5bd","bg":"#fff5f5","sw":1,"ss":"solid","r":0,"sd":1172013,"rd":1},{"t":"text","x":792,"y":771.6,"w":125,"h":17,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1179932,"rd":0,"tx":"低控制性（自主做主）","fs":12,"lh":1.35},{"t":"text","x":1002.0,"y":771.6,"w":125,"h":17,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1187851,"rd":0,"tx":"高控制性（施压受控）","fs":12,"lh":1.35},{"t":"text","x":658,"y":805.6,"w":51,"h":33,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1195770,"rd":0,"tx":"积极能力\n信息(夸)","fs":12,"lh":1.35},{"t":"text","x":658,"y":862.6,"w":51,"h":33,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1203689,"rd":0,"tx":"消极能力\n信息(贬)","fs":12,"lh":1.35},{"t":"text","x":782,"y":809.6,"w":144,"h":18,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1211608,"rd":0,"tx":"✅ 内部动机显著上升 ↑","fs":13,"lh":1.35},{"t":"text","x":996.0,"y":809.6,"w":117,"h":18,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1219527,"rd":0,"tx":"❌ 内部动机下降 ↓","fs":13,"lh":1.35},{"t":"text","x":788,"y":866.6,"w":117,"h":18,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1227446,"rd":0,"tx":"❌ 内部动机下降 ↓","fs":13,"lh":1.35},{"t":"text","x":996.0,"y":866.6,"w":117,"h":18,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1235365,"rd":0,"tx":"❌ 内部动机下降 ↓","fs":13,"lh":1.35},{"t":"rectangle","x":1245,"y":541.8,"w":770,"h":269.8,"sc":"#e67700","bg":"#fff9db","sw":2,"ss":"solid","r":1,"sd":1243284,"rd":1},{"t":"rectangle","x":1247,"y":543.8,"w":766,"h":35.5,"sc":"transparent","bg":"#ffec99","sw":1,"ss":"solid","r":0,"sd":1251203,"rd":1},{"t":"line","x":1253,"y":579.3,"w":754,"h":1,"sc":"#e67700","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1259122,"rd":1,"pts":[[0,0.0],[754,0.0]],"sa":null,"ea":null},{"t":"text","x":1258,"y":550.2,"w":549,"h":20,"sc":"#e67700","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1267041,"rd":0,"tx":"📖 核心案例拆解：老人发钱赶走吵闹小孩的故事（德西效应 / 过度理由效应）","fs":15,"lh":1.3},{"t":"text","x":1258,"y":586.5,"w":744,"h":216,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1274960,"rd":0,"tx":"• 故事还原（第6、13课重点思考题 + Zotero p.27 批注）：\n   老人午睡嫌楼下玩耍的孩子太吵，轰不走；于是改用“发钱法”：第一天给来玩的孩子发 25 美分 ➔ 第二天降为 20 美分\n    ➔ 第三天降为 15 美分并宣布以后越来越少直至取消。结果孩子一天比一天少，最后全都不来玩了。\n• 三步心理机制剖析（简答题标准答题链）：\n   ① 初始阶段【纯内部动机】：孩子们原本来玩，完全出于玩耍本身的快乐与自主选择（高自我决策、内部因果知觉）。\n   ② 给钱介入【外部动机取代内部动机】：老人发放 25 美分，引入了强控制性的外部物质奖励（如同德西实验中“解题前\n   预先许诺报酬”）。孩子们对自身行为原因的解释发生转移——从“我自己爱玩”变成了“我是为了赚老人的钱才来玩”，原有\n   的内部动机被削弱瓦解！\n   ③ 递减撤奖【外部动机亦不足维持】：当奖励从 25 降到 15 直至归零，外部诱因消失，而原本的内部乐趣早已被破坏，\n   两个动力都没了，玩耍行为彻底消退。\n• 理论局限警示：认知评价理论虽揭示了外奖破坏内动的风险，但把内外部动机完全对立，忽略了竞技体育中外部奖励与压\n   力的必要作用！","fs":13,"lh":1.38},{"t":"rectangle","x":65,"y":947.6,"w":880,"h":179.8,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1282879,"rd":1},{"t":"rectangle","x":67,"y":949.6,"w":876,"h":35.5,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":1290798,"rd":1},{"t":"line","x":73,"y":985.1,"w":864,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1298717,"rd":1,"pts":[[0,0.0],[864,0.0]],"sa":null,"ea":null},{"t":"text","x":78,"y":956.0,"w":748,"h":20,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1306636,"rd":0,"tx":"理论二：目标定向理论（尼科尔斯 Nicholls）—— 能力感是通过什么「比较标准」得来的？ ⭐Zotero p.35","fs":15,"lh":1.3},{"t":"text","x":78,"y":992.3,"w":853,"h":126,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1314555,"rd":0,"tx":"• 核心问题：与他人竞争，还是与过去的自己竞争？不同目标定向决定个体如何解释自身能力：\n   1. 【任务定向（Task Orientation）】：纵向「自己与过去的自己比」，注重个人努力、掌握技能、完成任务 ➔ 只要努力进步就有胜任\n   感，有助于维持和提高内部动机（↑）。\n   2. 【自我定向（Ego Orientation）】：横向「自己与他人比」，注重社会参照，以超越和击败他人为目标 ➔ 一旦输给对手或遇强敌就怀\n   疑自身能力，易损害内部动机（↓）。\n• 场景适配评价：任务定向以体验乐趣、提高生活质量为出发点，非常适合【大众体育】；而在【竞技体育】中，虽也提倡关注自我进步，但比\n   赛本质决定其无法回避自我定向（必须与对手争胜负）。","fs":13,"lh":1.38},{"t":"rectangle","x":985,"y":947.6,"w":1030,"h":161.8,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1322474,"rd":1},{"t":"rectangle","x":987,"y":949.6,"w":1026,"h":35.5,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":1330393,"rd":1},{"t":"line","x":993,"y":985.1,"w":1014,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1338312,"rd":1,"pts":[[0,0.0],[1014,0.0]],"sa":null,"ea":null},{"t":"text","x":998,"y":956.0,"w":773,"h":20,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1346231,"rd":0,"tx":"理论三：自我效能理论（班杜拉 Bandura）—— 面对具体任务，我信自己能成功完成吗？ ⭐Zotero p.33 图2-2","fs":15,"lh":1.3},{"t":"text","x":998,"y":992.3,"w":907,"h":108,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1354150,"rd":0,"tx":"• 定义：个体对自己能否成功完成「某项特定具体任务」所持的信心、期望与自身潜能认识（关心的不是拥有什么技能，而是用现有技能能做成什么）。\n• 决定自我效能（效能期望）的 4 大信息来源（即提升自信的四种方法，第16课跨章串联！）：\n   ① 行为成就（过去的直接成败经验，作用最强：成功↑、失败↓）   ② 替代经验（观察相似他人的成败示范，间接经验，作用稍小）\n   ③ 言语劝说（受尊敬的教练、师长、同伴坚定肯定你有能力应付）   ④ 情绪唤醒（过高的生理唤醒导致焦虑紧张，会降低自我效能感）\n• 作用后效：效能期望 ➔ 【行为模式（选择、努力、坚持）】 + 【思维模式（目标、忧虑、归因）】。\n• 分人群应用：竞技体育关注自我效能与「运动成绩」的关系；体育教育与大众健身关注其对「参与体育活动动机」的作用。","fs":13,"lh":1.38},{"t":"arrow","x":980,"y":1127.4,"w":1,"h":70.0,"sc":"#2f9e44","bg":"transparent","sw":2.5,"ss":"solid","r":1,"sd":1385826,"rd":1,"pts":[[0,0.0],[0,70.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":786.5,"y":1145.4,"w":387,"h":21,"sc":"#2f9e44","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1393745,"rd":1},{"t":"text","x":792.5,"y":1148.4,"w":375,"h":15,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1401664,"rd":0,"tx":"落地追问：掌握了上述理论规律，如何针对不同人群推动运动行为？","fs":12,"lh":1.25},{"t":"rectangle","x":40,"y":1197.4,"w":2000,"h":319.6,"sc":"#2f9e44","bg":"#f6fef8","sw":2,"ss":"dashed","r":1,"sd":1567963,"rd":1},{"t":"rectangle","x":56,"y":1183.4,"w":851,"h":31,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1575882,"rd":1},{"t":"text","x":68,"y":1187.4,"w":827,"h":23,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1583801,"rd":0,"tx":"第三层（2.3 运动动机的培养和激发）：如何顺应规律推动运动行为？（分人群原则 + 六大方法全覆盖）","fs":17,"lh":1.3},{"t":"rectangle","x":65,"y":1237.4,"w":1950,"h":89.8,"sc":"#c92a2a","bg":"#fff5f5","sw":2,"ss":"solid","r":1,"sd":1409583,"rd":1},{"t":"rectangle","x":67,"y":1239.4,"w":1946,"h":35.5,"sc":"transparent","bg":"#ffc9c9","sw":1,"ss":"solid","r":0,"sd":1417502,"rd":1},{"t":"line","x":73,"y":1274.9,"w":1934,"h":1,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1425421,"rd":1,"pts":[[0,0.0],[1934,0.0]],"sa":null,"ea":null},{"t":"text","x":78,"y":1245.8,"w":987,"h":20,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1433340,"rd":0,"tx":"🎯 策略总纲（认知评价与目标定向的核心落地）：先分清对象是「竞技体育运动员」还是「普通大众」！ ⭐PPT第30/34页 & Zotero红字批注","fs":15,"lh":1.3},{"t":"text","x":78,"y":1282.1,"w":1510,"h":36,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1441259,"rd":0,"tx":"• 面向【竞技体育运动员】 ➔ 核心目标是「比赛取胜」（外部动机突出，且无法回避与对手比较的自我定向）：通过重奖、适当外部压力、竞争考核等外部手段激发外部动机往往更直接有效；同时配合自我效能建设保护自信。\n• 面向【普通锻炼大众 / 体育教学】 ➔ 核心目标是「培养运动兴趣与长期坚持」（内部动机主导）：重奖和高压反而会像“老人发钱故事”那样破坏原有兴趣！应采用「低控制性 + 积极能力反馈 + 任务定向（跟自己比进步）」来呵护和培养内部动机。","fs":13,"lh":1.38},{"t":"rectangle","x":65,"y":1349.2,"w":630,"h":125.8,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1449178,"rd":1},{"t":"rectangle","x":67,"y":1351.2,"w":626,"h":35.5,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1457097,"rd":1},{"t":"line","x":73,"y":1386.7,"w":614,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1465016,"rd":1,"pts":[[0,0.0],[614,0.0]],"sa":null,"ea":null},{"t":"text","x":78,"y":1357.6,"w":380,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1472935,"rd":0,"tx":"方法一（从内部推）：满足运动员的三大需要 [2.3.1]","fs":15,"lh":1.3},{"t":"text","x":78,"y":1393.9,"w":592,"h":72,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1480854,"rd":0,"tx":"• (1) 满足追求乐趣的需要（5项实操）：使能力适合练习难度；训练方法手段多样化；让所有人积\n   极参与；按特点分派任务享受乐趣；给更多训练自主权。\n• (2) 满足归属集体的需要：用集体成员资格作奖励；用集体规范、目标、荣誉感激发成就需要。\n• (3) 满足展示自我的需要：自我价值感是最珍惜的精神财产，教练必须尽力保护。","fs":13,"lh":1.38},{"t":"rectangle","x":725,"y":1349.2,"w":630,"h":125.8,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1488773,"rd":1},{"t":"rectangle","x":727,"y":1351.2,"w":626,"h":35.5,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1496692,"rd":1},{"t":"line","x":733,"y":1386.7,"w":614,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1504611,"rd":1,"pts":[[0,0.0],[614,0.0]],"sa":null,"ea":null},{"t":"text","x":738,"y":1357.6,"w":465,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1512530,"rd":0,"tx":"方法二（从外部拉）：合理运用强化手段 [2.3.2] ⭐Zotero p.40","fs":15,"lh":1.3},{"t":"text","x":738,"y":1393.9,"w":558,"h":72,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1520449,"rd":0,"tx":"• 两类强化：积极强化（好行为出现时给奖励） vs 消极强化（撤除消极刺激鼓励好行为）。\n• 强化时必须遵守的 5 条原则（防德西效应控制感陷阱！）：\n   ① 明确目标行为及奖励标准     ② 进行没有规律（不定期）的奖励\n   ③ 鼓励运动员之间相互强化     ④ 奖励不能过量     ⑤ 牢记「奖励不是最终目的」","fs":13,"lh":1.38},{"t":"rectangle","x":1385,"y":1349.2,"w":630,"h":143.8,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1528368,"rd":1},{"t":"rectangle","x":1387,"y":1351.2,"w":626,"h":35.5,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1536287,"rd":1},{"t":"line","x":1393,"y":1386.7,"w":614,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1544206,"rd":1,"pts":[[0,0.0],[614,0.0]],"sa":null,"ea":null},{"t":"text","x":1398,"y":1357.6,"w":438,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1552125,"rd":0,"tx":"方法三～六：直接激发三层次与环境/个体调节 [2.3.3–2.3.6]","fs":15,"lh":1.3},{"t":"text","x":1398,"y":1393.9,"w":598,"h":90,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1560044,"rd":0,"tx":"• 三、因人因时因地直接激发动机（随发展阶段递进）：\n   - 技能发展初级阶段 ➔ ① 依从方法（外部奖惩） + ② 认同方法（利用教练与队员良好关系）\n   - 随年龄增长、心理成熟 ➔ ③ 内化方法（启发信念与价值观，转化为持久内部动机）\n• 四、变化训练比赛环境（间接激发动机） ｜ 五、给予自主权，培养责任心 ｜ 六、因材施教，区\n   别对待","fs":13,"lh":1.38}];
+
+    let scale = 0.45, ox = 16, oy = 12, drag = false, lx = 0, ly = 0;
+    const vp = document.getElementById('vp'), cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+    const MAX_X = 2080, MAX_Y = 1560;
+
+    function jit(v, s, a) { const h = Math.sin(s * 12.9898) * 43758.5453; return v + ((h - Math.floor(h)) - 0.5) * a; }
+    function rrect(x, y, w, h, r) {
+      const d = Math.min(r, w/2, h/2);
+      ctx.beginPath(); ctx.moveTo(x+d, y); ctx.arcTo(x+w, y, x+w, y+h, d); ctx.arcTo(x+w, y+h, x, y+h, d); ctx.arcTo(x, y+h, x, y, d); ctx.arcTo(x, y, x+w, y, d); ctx.closePath();
+    }
+    function fitView() {
+      const r = vp.getBoundingClientRect();
+      scale = Math.min((r.width - 24) / MAX_X, (r.height - 24) / MAX_Y);
+      ox = (r.width - MAX_X * scale) / 2;
+      oy = Math.max(8, (r.height - MAX_Y * scale) / 2);
+      draw();
+    }
+    function focusZone(zx, zy, zw, zh) {
+      const r = vp.getBoundingClientRect();
+      scale = Math.min(1.4, Math.min((r.width - 40) / zw, (r.height - 40) / zh));
+      ox = (r.width - zw * scale) / 2 - zx * scale;
+      oy = (r.height - zh * scale) / 2 - zy * scale;
+      draw();
+    }
+    function zoomBy(f, cx, cy) {
+      const r = vp.getBoundingClientRect();
+      const px = cx !== undefined ? cx : r.width / 2;
+      const py = cy !== undefined ? cy : r.height / 2;
+      const ns = Math.min(2.6, Math.max(0.25, scale * f));
+      ox = px - (px - ox) * (ns / scale);
+      oy = py - (py - oy) * (ns / scale);
+      scale = ns;
+      draw();
+    }
+    function draw() {
+      const r = vp.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+      cv.width = r.width * dpr; cv.height = r.height * dpr;
+      cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
+      document.getElementById('zl').textContent = Math.round(scale * 100) + '%';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, r.width, r.height);
+      ctx.save(); ctx.translate(ox, oy); ctx.scale(scale, scale);
+      ctx.fillStyle = '#e9ecef';
+      for (let gx = 0; gx < MAX_X; gx += 24) for (let gy = 0; gy < MAX_Y; gy += 24) ctx.fillRect(gx-0.8, gy-0.8, 1.6, 1.6);
+      for (const el of ELS) {
+        ctx.save();
+        if (el.t === 'rectangle') {
+          const rad = el.rd ? Math.min(10, Math.min(el.w, el.h)*0.15) : 0;
+          if (el.bg && el.bg !== 'transparent') { ctx.fillStyle = el.bg; rrect(el.x, el.y, el.w, el.h, rad); ctx.fill(); }
+          if (el.sc && el.sc !== 'transparent') {
+            ctx.strokeStyle = el.sc; ctx.lineWidth = el.sw; ctx.setLineDash(el.ss === 'dashed' ? [8,6] : []);
+            rrect(el.x, el.y, el.w, el.h, rad); ctx.stroke();
+            if (el.r > 0 && el.ss === 'solid') { ctx.globalAlpha = 0.5; ctx.lineWidth = el.sw*0.65; rrect(jit(el.x,el.sd,1.2), jit(el.y,el.sd+1,1.2), jit(el.w,el.sd+2,1.2), jit(el.h,el.sd+3,1.2), rad); ctx.stroke(); }
+          }
+        } else if (el.t === 'line' || el.t === 'arrow') {
+          ctx.strokeStyle = el.sc; ctx.lineWidth = el.sw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.setLineDash(el.ss === 'dashed' ? [7,5] : []);
+          ctx.beginPath(); ctx.moveTo(el.x+el.pts[0][0], el.y+el.pts[0][1]);
+          for (let i=1; i<el.pts.length; i++) ctx.lineTo(el.x+el.pts[i][0], el.y+el.pts[i][1]);
+          ctx.stroke();
+          if (el.t === 'arrow' && el.ea === 'arrow') {
+            const n = el.pts.length, x1 = el.x+el.pts[n-2][0], y1 = el.y+el.pts[n-2][1], x2 = el.x+el.pts[n-1][0], y2 = el.y+el.pts[n-1][1];
+            const a = Math.atan2(y2-y1, x2-x1); ctx.setLineDash([]);
+            ctx.beginPath(); ctx.moveTo(x2-11*Math.cos(a-0.48), y2-11*Math.sin(a-0.48)); ctx.lineTo(x2, y2); ctx.lineTo(x2-11*Math.cos(a+0.48), y2-11*Math.sin(a+0.48)); ctx.stroke();
+          }
+        } else if (el.t === 'text') {
+          ctx.fillStyle = el.sc; ctx.font = `500 ${el.fs}px "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif`; ctx.textBaseline = 'top';
+          const ls = el.tx.split('\n'), st = el.fs * (el.lh || 1.35);
+          for (let i=0; i<ls.length; i++) ctx.fillText(ls[i], el.x, el.y + i*st + 1);
+        }
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+    function exportEx() {
+      const els = ELS.map((e, i) => {
+        const b = { id:`el_${i+100}`, type:e.t, x:e.x, y:e.y, width:e.w, height:e.h, angle:0, strokeColor:e.sc, backgroundColor:e.bg, fillStyle:"solid", strokeWidth:e.sw, strokeStyle:e.ss, roughness:e.r, opacity:100, groupIds:[], frameId:null, roundness:e.rd?{type:e.t==='rectangle'?3:2}:null, seed:e.sd, version:1, versionNonce:e.sd+17, isDeleted:false, boundElements:[], updated:1763313600000, link:null, locked:false };
+        if (e.t==='text') Object.assign(b, { text:e.tx, fontSize:e.fs, fontFamily:1, textAlign:"left", verticalAlign:"top", containerId:null, originalText:e.tx, lineHeight:e.lh||1.35 });
+        else if (e.t==='line'||e.t==='arrow') Object.assign(b, { points:e.pts, lastCommittedPoint:null, startBinding:null, endBinding:null, startArrowhead:e.sa||null, endArrowhead:e.ea||null });
+        return b;
+      });
+      const blob = new Blob([JSON.stringify({ type:"excalidraw", version:2, source:"https://excalidraw.com", elements:els, appState:{gridSize:null,viewBackgroundColor:"#ffffff"}, files:{} }, null, 2)], {type:"application/json"});
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "运动心理学-第2章动机-完整逻辑与机制图解.excalidraw"; a.click();
+    }
+    vp.addEventListener('mousedown', e => { drag=true; lx=e.clientX; ly=e.clientY; });
+    window.addEventListener('mousemove', e => { if(!drag) return; ox+=e.clientX-lx; oy+=e.clientY-ly; lx=e.clientX; ly=e.clientY; draw(); });
+    window.addEventListener('mouseup', () => drag=false);
+    vp.addEventListener('wheel', e => { e.preventDefault(); const r=vp.getBoundingClientRect(); zoomBy(e.deltaY<0?1.12:1/1.12, e.clientX-r.left, e.clientY-r.top); }, {passive:false});
+    window.addEventListener('resize', fitView);
+    setTimeout(fitView, 30);
+  
+    // Touch pan & two-finger pinch-zoom support for mobile / iPad
+    (function(){
+      const el = document.getElementById('vp') || document.getElementById('viewport');
+      if (!el) return;
+      let tMode = 0, tx = 0, ty = 0, startDist = 0;
+      function dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+      function mid(t, r) { return [(t[0].clientX + t[1].clientX)/2 - r.left, (t[0].clientY + t[1].clientY)/2 - r.top]; }
+      el.addEventListener('touchstart', e => {
+        if (e.touches.length === 1) { tMode = 1; tx = e.touches[0].clientX; ty = e.touches[0].clientY; }
+        else if (e.touches.length === 2) { tMode = 2; startDist = dist(e.touches); }
+      }, {passive: false});
+      el.addEventListener('touchmove', e => {
+        e.preventDefault();
+        if (tMode === 1 && e.touches.length === 1) {
+          const dx = e.touches[0].clientX - tx, dy = e.touches[0].clientY - ty;
+          tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+          ox += dx; oy += dy; draw();
+        } else if (tMode === 2 && e.touches.length === 2) {
+          const nd = dist(e.touches);
+          if (startDist > 5) {
+            const f = nd / startDist; startDist = nd;
+            const r = el.getBoundingClientRect(), [cx, cy] = mid(e.touches, r);
+            if (typeof zoomBy === 'function') { zoomBy(f, cx, cy); }
+            else if (typeof sc !== 'undefined') {
+              const ns = Math.min(2.6, Math.max(0.28, sc * f));
+              ox = cx - (cx - ox) * (ns / sc); oy = cy - (cy - oy) * (ns / sc); sc = ns; draw();
+            }
+          }
+        }
+      }, {passive: false});
+      el.addEventListener('touchend', () => { tMode = 0; });
+    })();
+
+  </script>
+</body>
+</html>

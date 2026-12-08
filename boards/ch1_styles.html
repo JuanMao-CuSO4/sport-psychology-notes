@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style>
+    :root {
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --muted-foreground: #64748b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #eff6ff;
+      --secondary-foreground: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--background); color: var(--foreground);
+      -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none;
+    }
+    body { padding: 10px 12px; display: flex; flex-direction: column; }
+    body > div { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
+    .toolbar, body > div > div:first-child {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 8px 12px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px; font-size: 12px;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+    }
+    .toolbar > div, body > div > div:first-child > div {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    button {
+      font-family: inherit; font-size: 12px; line-height: 1.3;
+      padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--card); color: var(--foreground); cursor: pointer;
+      transition: all 0.15s ease; font-weight: 500;
+    }
+    button:hover { background: #f1f5f9; border-color: #94a3b8; }
+    button.bg-\[var\(--primary\)\] {
+      background: var(--primary) !important; color: var(--primary-foreground) !important;
+      border-color: var(--primary) !important; font-weight: 600;
+    }
+    button.bg-\[var\(--secondary\)\] {
+      background: var(--secondary) !important; color: var(--secondary-foreground) !important;
+      border-color: #bfdbfe !important; font-weight: 600;
+    }
+    #vp, #viewport {
+      position: relative; width: 100%; flex: 1; min-height: 420px; height: calc(100vh - 78px) !important;
+      border-radius: 12px; border: 1px solid var(--border); background: #ffffff;
+      overflow: hidden; cursor: grab; touch-action: none;
+    }
+    #vp:active, #viewport:active { cursor: grabbing; }
+    #vp > div, #viewport > div {
+      position: absolute; bottom: 10px; left: 10px; right: 10px; width: fit-content; max-width: calc(100% - 20px);
+      padding: 5px 10px; border-radius: 8px; background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border); font-size: 11.5px; color: var(--muted-foreground);
+      pointer-events: none; backdrop-filter: blur(4px);
+    }
+    #zl, #zoom-label { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; min-width: 44px; text-align: center; color: var(--muted-foreground); }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0 select-none">
+  <div class="py-1.5 space-y-2">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[var(--card-border)] text-xs">
+      <div class="flex items-center gap-1.5">
+        <button id="b-s1" onclick="sw('s1')" class="px-2.5 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+          画风 1：单点深挖风（广义三领域 vs 狭义三学科区分）
+        </button>
+        <button id="b-s2" onclick="sw('s2')" class="px-2.5 py-1 rounded-md font-semibold border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          画风 2：全章一图风（四步追问推导图）
+        </button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="fit()" class="px-2 py-0.5 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">适配</button>
+        <button onclick="dl()" class="px-2.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium hover:opacity-90">⬇ 导出 .excalidraw</button>
+      </div>
+    </div>
+    <div id="vp" class="w-full h-[375px] rounded-lg border border-[var(--card-border)] overflow-hidden cursor-grab active:cursor-grabbing">
+      <canvas id="cv"></canvas>
+    </div>
+  </div>
+  <script>
+    const DATA = {
+      s1: {"w":1540,"h":558,"name":"第1章简史与任务_画风1_广义狭义与三学科区分卡.excalidraw","els":[{"t":"text","x":50,"y":28,"w":710,"h":30,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":791901,"rd":0,"tx":"为什么课名叫「运动心理学」，表里又把它和体育、锻炼心理学并列？","fs":22,"lh":1.35},{"t":"text","x":50,"y":60,"w":528,"h":18,"sc":"#6c757d","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":799820,"rd":0,"tx":"先拆开「广义三合一总称（三大领域）」与「狭义并列称谓」，再看对象是谁、谁因谁果","fs":13,"lh":1.35},{"t":"rectangle","x":50,"y":232,"w":295,"h":125.8,"sc":"#5f3dc4","bg":"#f8f6ff","sw":2,"ss":"solid","r":1,"sd":807739,"rd":1},{"t":"rectangle","x":52,"y":234,"w":291,"h":35.5,"sc":"transparent","bg":"#f3f0ff","sw":1,"ss":"solid","r":0,"sd":815658,"rd":1},{"t":"line","x":58,"y":269.6,"w":279,"h":1,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":823577,"rd":1,"pts":[[0,0.0],[279,0.0]],"sa":null,"ea":null},{"t":"text","x":63,"y":240.4,"w":244,"h":20,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":831496,"rd":0,"tx":"🏛️ 广义「运动心理学」（三合一）","fs":15,"lh":1.3},{"t":"text","x":63,"y":276.7,"w":217,"h":72,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":839415,"rd":0,"tx":"本书与本课总称，含三大研究领域：\n① 竞技运动心理  ② 体育教育心理\n③ 大众锻炼心理\n随三领域发展，分化出右列三种称谓","fs":13,"lh":1.38},{"t":"rectangle","x":450,"y":96,"w":515,"h":134,"sc":"#c92a2a","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":847334,"rd":1},{"t":"rectangle","x":452,"y":98,"w":511,"h":34,"sc":"transparent","bg":"#fff5f5","sw":1,"ss":"solid","r":0,"sd":855253,"rd":1},{"t":"line","x":458,"y":132,"w":499,"h":1,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":863172,"rd":1,"pts":[[0,0],[499,0]],"sa":null,"ea":null},{"t":"text","x":464,"y":104,"w":370,"h":21,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":871091,"rd":0,"tx":"A 运动心理学(狭义/竞技运动心理学)｜运动员、教练","fs":15,"lh":1.35},{"t":"rectangle","x":466,"y":143,"w":178,"h":34,"sc":"#c92a2a","bg":"#fff5f5","sw":1.5,"ss":"solid","r":0,"sd":879010,"rd":1},{"t":"text","x":478,"y":151,"w":125,"h":17,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":886929,"rd":0,"tx":"赛前焦虑 (心理是因)","fs":12.5,"lh":1.35},{"t":"arrow","x":648,"y":160,"w":92,"h":1,"sc":"#c92a2a","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":894848,"rd":1,"pts":[[0,0],[92,0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":675.5,"y":139.0,"w":37,"h":21,"sc":"#c92a2a","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":902767,"rd":1},{"t":"text","x":681.5,"y":142.0,"w":25,"h":15,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":910686,"rd":0,"tx":"影响","fs":12,"lh":1.25},{"t":"rectangle","x":745,"y":143,"w":178,"h":34,"sc":"#1e1e1e","bg":"#fff9db","sw":1.5,"ss":"solid","r":0,"sd":918605,"rd":1},{"t":"text","x":759,"y":151,"w":125,"h":17,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":926524,"rd":0,"tx":"打靶环数 (成绩是果)","fs":12.5,"lh":1.35},{"t":"text","x":466,"y":189,"w":391,"h":17,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":934443,"rd":0,"tx":"• 对应竞技运动领域｜原因研究模式：评定、选材、训练咨询提成绩","fs":12.5,"lh":1.35},{"t":"rectangle","x":450,"y":248,"w":515,"h":107.8,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":942362,"rd":1},{"t":"rectangle","x":452,"y":250,"w":511,"h":35.5,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":950281,"rd":1},{"t":"line","x":458,"y":285.6,"w":499,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":958200,"rd":1,"pts":[[0,0.0],[499,0.0]],"sa":null,"ea":null},{"t":"text","x":463,"y":256.4,"w":345,"h":20,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":966119,"rd":0,"tx":"B 体育心理学（对应体育教育领域）｜学生、教师","fs":15,"lh":1.3},{"t":"text","x":463,"y":292.7,"w":394,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":974038,"rd":0,"tx":"• 聚焦学校体育课「教与学」全过程中的心理现象：\n  既帮学生掌握游泳、投篮等基础运动技能，\n  又发挥心理建设功能：诱发兴趣习惯、欣赏文化、塑造健康人格","fs":13,"lh":1.38},{"t":"rectangle","x":450,"y":384,"w":515,"h":134,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":981957,"rd":1},{"t":"rectangle","x":452,"y":386,"w":511,"h":34,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":989876,"rd":1},{"t":"line","x":458,"y":420,"w":499,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":997795,"rd":1,"pts":[[0,0],[499,0]],"sa":null,"ea":null},{"t":"text","x":464,"y":392,"w":361,"h":21,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1005714,"rd":0,"tx":"C 锻炼心理学（对应大众健身领域）｜普通健身大众","fs":15,"lh":1.35},{"t":"rectangle","x":466,"y":431,"w":178,"h":34,"sc":"#2f9e44","bg":"#ebfbee","sw":1.5,"ss":"solid","r":0,"sd":1013633,"rd":1},{"t":"text","x":478,"y":439,"w":125,"h":17,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1021552,"rd":0,"tx":"每周慢跑 (锻炼是因)","fs":12.5,"lh":1.35},{"t":"arrow","x":648,"y":448,"w":92,"h":1,"sc":"#2f9e44","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1029471,"rd":1,"pts":[[0,0],[92,0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":675.5,"y":427.0,"w":37,"h":21,"sc":"#2f9e44","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":1037390,"rd":1},{"t":"text","x":681.5,"y":430.0,"w":25,"h":15,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1045309,"rd":0,"tx":"改善","fs":12,"lh":1.25},{"t":"rectangle","x":745,"y":431,"w":178,"h":34,"sc":"#1e1e1e","bg":"#fff9db","sw":1.5,"ss":"solid","r":0,"sd":1053228,"rd":1},{"t":"text","x":759,"y":439,"w":125,"h":17,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1061147,"rd":0,"tx":"缓解焦虑 (健康是果)","fs":12.5,"lh":1.35},{"t":"text","x":466,"y":477,"w":378,"h":17,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1069066,"rd":0,"tx":"• 对应大众健身领域｜结果研究模式：锻炼坚持性与促进心理健康","fs":12.5,"lh":1.35},{"t":"rectangle","x":1075,"y":224,"w":425,"h":125.8,"sc":"#e67700","bg":"#fff9db","sw":2,"ss":"solid","r":1,"sd":1076985,"rd":1},{"t":"rectangle","x":1077,"y":226,"w":421,"h":35.5,"sc":"transparent","bg":"#ffec99","sw":1,"ss":"solid","r":0,"sd":1084904,"rd":1},{"t":"line","x":1083,"y":261.6,"w":409,"h":1,"sc":"#e67700","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1092823,"rd":1,"pts":[[0,0.0],[409,0.0]],"sa":null,"ea":null},{"t":"text","x":1088,"y":232.4,"w":149,"h":20,"sc":"#e67700","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1100742,"rd":0,"tx":"💡 两种考法一秒拆解","fs":15,"lh":1.3},{"t":"text","x":1088,"y":268.7,"w":285,"h":72,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1108661,"rd":0,"tx":"• 考「三大研究领域」填空：\n  竞技运动心理、体育教育心理、大众锻炼心理\n• 考「三者区分」（运动心理学取狭义）：\n  先看对象是谁，再看心理与运动谁因谁果","fs":13,"lh":1.38},{"t":"arrow","x":345,"y":270.9,"w":105,"h":107.9,"sc":"#c92a2a","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1116580,"rd":1,"pts":[[0,0.0],[105,-107.9]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":362.5,"y":195.9,"w":62,"h":21,"sc":"#c92a2a","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":1124499,"rd":1},{"t":"text","x":368.5,"y":198.9,"w":50,"h":15,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1132418,"rd":0,"tx":"竞技领域","fs":12,"lh":1.25},{"t":"arrow","x":345,"y":294.9,"w":105,"h":7.0,"sc":"#1971c2","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1140337,"rd":1,"pts":[[0,0.0],[105,7.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":366.5,"y":277.4,"w":62,"h":21,"sc":"#1971c2","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":1148256,"rd":1},{"t":"text","x":372.5,"y":280.4,"w":50,"h":15,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1156175,"rd":0,"tx":"教育领域","fs":12,"lh":1.25},{"t":"arrow","x":345,"y":318.9,"w":105,"h":132.1,"sc":"#2f9e44","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1164094,"rd":1,"pts":[[0,0.0],[105,132.1]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":362.5,"y":387.9,"w":62,"h":21,"sc":"#2f9e44","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":1172013,"rd":1},{"t":"text","x":368.5,"y":390.9,"w":50,"h":15,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1179932,"rd":0,"tx":"健身领域","fs":12,"lh":1.25},{"t":"arrow","x":965,"y":163.0,"w":110,"h":93.9,"sc":"#e67700","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1187851,"rd":1,"pts":[[0,0.0],[110,93.9]],"sa":null,"ea":"arrow"},{"t":"arrow","x":965,"y":301.9,"w":110,"h":15.0,"sc":"#e67700","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1195770,"rd":1,"pts":[[0,0.0],[110,-15.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":985.0,"y":273.4,"w":62,"h":21,"sc":"#e67700","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":1203689,"rd":1},{"t":"text","x":991.0,"y":276.4,"w":50,"h":15,"sc":"#e67700","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1211608,"rd":0,"tx":"提炼考法","fs":12,"lh":1.25},{"t":"arrow","x":965,"y":451.0,"w":110,"h":134.1,"sc":"#e67700","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1219527,"rd":1,"pts":[[0,0.0],[110,-134.1]],"sa":null,"ea":"arrow"}]},
+      s2: {"w":1565,"h":496,"name":"第1章简史与任务_画风2_全章四问推导图.excalidraw","els":[{"t":"text","x":50,"y":26,"w":587,"h":30,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":791901,"rd":0,"tx":"第一章《运动心理学的简史与任务》—— 四步追问推导全图","fs":22,"lh":1.35},{"t":"rectangle","x":50,"y":76,"w":635,"h":105.2,"sc":"#5f3dc4","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":799820,"rd":1},{"t":"rectangle","x":52,"y":78,"w":631,"h":34.2,"sc":"transparent","bg":"#f3f0ff","sw":1,"ss":"solid","r":0,"sd":807739,"rd":1},{"t":"line","x":58,"y":112.2,"w":619,"h":1,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":815658,"rd":1,"pts":[[0,0.0],[619,0.0]],"sa":null,"ea":null},{"t":"text","x":62,"y":83.8,"w":416,"h":20,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":823577,"rd":0,"tx":"第 1 问：为什么要把「运动」和「心理学」绑在一起研究？","fs":15,"lh":1.3},{"t":"text","x":62,"y":118.8,"w":503,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":831496,"rd":0,"tx":"• 技术练到头后，赛场超常或失准卡在脑子里（如邱健决赛“只关注这一枪”）\n• 心理现象三分法：心理过程（知/情/意）＋个性倾向（动机）＋个性特征（人格）\n• 脱胎于生理学与哲学，是兼具自然科学与社会科学属性的中间科学","fs":13,"lh":1.38},{"t":"rectangle","x":810,"y":76,"w":715,"h":105.2,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":839415,"rd":1},{"t":"rectangle","x":812,"y":78,"w":711,"h":34.2,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":847334,"rd":1},{"t":"line","x":818,"y":112.2,"w":699,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":855253,"rd":1,"pts":[[0,0.0],[699,0.0]],"sa":null,"ea":null},{"t":"text","x":822,"y":83.8,"w":400,"h":20,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":863172,"rd":0,"tx":"第 2 问：它是怎么从「经验之谈」变成一门现代科学的？","fs":15,"lh":1.3},{"t":"text","x":822,"y":118.8,"w":570,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":871091,"rd":0,"tx":"• 国际三大标志：1879冯特实验室(科学心理学诞生) ➔ 1925格里菲斯实验室(运动心理学诞生)\n  ➔ 1965国际运动心理学会(ISSP)在罗马成立(标志着正式走上科学发展道路)\n• 中国演进：50年代末引苏联教材 ➔ 建学会与奥运攻关 ➔ 拓展教育健身与三层心理建设","fs":13,"lh":1.38},{"t":"arrow","x":685,"y":128.6,"w":125,"h":1,"sc":"#1971c2","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":879010,"rd":1,"pts":[[0,0.0],[125,0.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":697.5,"y":101.6,"w":100,"h":21,"sc":"#1971c2","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":886929,"rd":1},{"t":"text","x":703.5,"y":104.6,"w":88,"h":15,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":894848,"rd":0,"tx":"如何成为科学？","fs":12,"lh":1.25},{"t":"arrow","x":787,"y":181.2,"w":1,"h":46.0,"sc":"#d9480f","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":902767,"rd":1,"pts":[[0,0.0],[0,46.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":652.0,"y":190.2,"w":270,"h":21,"sc":"#d9480f","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":910686,"rd":1},{"t":"text","x":658.0,"y":193.2,"w":258,"h":15,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":918605,"rd":0,"tx":"第 3 问：三领域与三称谓怎么分？谁因谁果？","fs":12,"lh":1.25},{"t":"rectangle","x":50,"y":231.2,"w":465,"h":87.2,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":926524,"rd":1},{"t":"rectangle","x":52,"y":233.2,"w":461,"h":34.2,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":934443,"rd":1},{"t":"line","x":58,"y":267.4,"w":449,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":942362,"rd":1,"pts":[[0,0.0],[449,0.0]],"sa":null,"ea":null},{"t":"text","x":62,"y":239.0,"w":338,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":950281,"rd":0,"tx":"A 运动心理学（狭义/竞技领域｜运动员、教练）","fs":15,"lh":1.3},{"t":"text","x":62,"y":274.0,"w":314,"h":36,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":958200,"rd":0,"tx":"• 原因研究模式：心理是「因」➔ 比赛成绩是「果」\n• 核心工作：心理评定、心理选材、心理训练与咨询","fs":13,"lh":1.38},{"t":"rectangle","x":545,"y":231.2,"w":465,"h":87.2,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":966119,"rd":1},{"t":"rectangle","x":547,"y":233.2,"w":461,"h":34.2,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":974038,"rd":1},{"t":"line","x":553,"y":267.4,"w":449,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":981957,"rd":1,"pts":[[0,0.0],[449,0.0]],"sa":null,"ea":null},{"t":"text","x":557,"y":239.0,"w":345,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":989876,"rd":0,"tx":"B 体育心理学（体育教育领域｜学生、体育教师）","fs":15,"lh":1.3},{"t":"text","x":557,"y":274.0,"w":326,"h":36,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":997795,"rd":0,"tx":"• 聚焦学校体育课「教与学」全过程中的心理现象\n• 助学生掌握基础运动技能，诱发兴趣并塑造健康人格","fs":13,"lh":1.38},{"t":"rectangle","x":1040,"y":231.2,"w":485,"h":87.2,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1005714,"rd":1},{"t":"rectangle","x":1042,"y":233.2,"w":481,"h":34.2,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":1013633,"rd":1},{"t":"line","x":1048,"y":267.4,"w":469,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1021552,"rd":1,"pts":[[0,0.0],[469,0.0]],"sa":null,"ea":null},{"t":"text","x":1052,"y":239.0,"w":329,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1029471,"rd":0,"tx":"C 锻炼心理学（大众健身领域｜普通健身大众）","fs":15,"lh":1.3},{"t":"text","x":1052,"y":274.0,"w":341,"h":36,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1037390,"rd":0,"tx":"• 结果研究模式：参与锻炼是「因」➔ 心理健康是「果」\n• 研究大众锻炼坚持性，以及锻炼缓解焦虑抑郁的效益","fs":13,"lh":1.38},{"t":"arrow","x":787,"y":318.4,"w":1,"h":46.0,"sc":"#2f9e44","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1045309,"rd":1,"pts":[[0,0.0],[0,46.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":658.5,"y":327.4,"w":257,"h":21,"sc":"#2f9e44","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1053228,"rd":1},{"t":"text","x":664.5,"y":330.4,"w":245,"h":15,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1061147,"rd":0,"tx":"第 4 问：双向逻辑落地后具体干哪几件事？","fs":12,"lh":1.25},{"t":"rectangle","x":50,"y":368.4,"w":715,"h":87.2,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1069066,"rd":1},{"t":"rectangle","x":52,"y":370.4,"w":711,"h":34.2,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1076985,"rd":1},{"t":"line","x":58,"y":404.6,"w":699,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1084904,"rd":1,"pts":[[0,0.0],[699,0.0]],"sa":null,"ea":null},{"t":"text","x":62,"y":376.2,"w":352,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1092823,"rd":0,"tx":"📋 四大主要任务（把双向因果拆成四块具体工作）","fs":15,"lh":1.3},{"t":"text","x":62,"y":411.2,"w":482,"h":36,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1100742,"rd":0,"tx":"• 正向看（心理➔运动）：运动中心理规律与个性差异；技能学习与克服高原现象\n• 反向看（运动➔心理）：体育对心理的短长期影响；外加运动竞赛心理状态调控","fs":13,"lh":1.38},{"t":"rectangle","x":810,"y":368.4,"w":715,"h":87.2,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1108661,"rd":1},{"t":"rectangle","x":812,"y":370.4,"w":711,"h":34.2,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1116580,"rd":1},{"t":"line","x":818,"y":404.6,"w":699,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1124499,"rd":1,"pts":[[0,0.0],[699,0.0]],"sa":null,"ea":null},{"t":"text","x":822,"y":376.2,"w":227,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1132418,"rd":0,"tx":"🎯 项目偏爱原因与一条职业底线","fs":15,"lh":1.3},{"t":"text","x":822,"y":411.2,"w":505,"h":36,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1140337,"rd":0,"tx":"• 为何偏爱射击与球类：普及好找人 · 技能主导项心理占比重 · 静态项目好控实验\n• 职业道德最高底线：运动员身心健康与幸福永远高于比赛胜负，严守隐私保密","fs":13,"lh":1.38}]}
+    };
+    let cur='s1',sc=0.6,ox=8,oy=8,drag=false,lx=0,ly=0;
+    const vp=document.getElementById('vp'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+    function jit(v,s,a){const h=Math.sin(s*12.9898)*43758.5453;return v+((h-Math.floor(h))-0.5)*a;}
+    function rr(x,y,w,h,r){const d=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+d,y);ctx.arcTo(x+w,y,x+w,y+h,d);ctx.arcTo(x+w,y+h,x,y+h,d);ctx.arcTo(x,y+h,x,y,d);ctx.arcTo(x,y,x+w,y,d);ctx.closePath();}
+    function sw(k){cur=k;const act="px-2.5 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]",idl="px-2.5 py-1 rounded-md font-semibold border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]";document.getElementById('b-s1').className=k==='s1'?act:idl;document.getElementById('b-s2').className=k==='s2'?act:idl;fit();}
+    function fit(){const r=vp.getBoundingClientRect(),d=DATA[cur];sc=Math.min((r.width-16)/d.w,(r.height-16)/d.h);ox=(r.width-d.w*sc)/2;oy=Math.max(6,(r.height-d.h*sc)/2);draw();}
+    function draw(){const r=vp.getBoundingClientRect(),dpr=window.devicePixelRatio||1,d=DATA[cur];cv.width=r.width*dpr;cv.height=r.height*dpr;cv.style.width=r.width+'px';cv.style.height=r.height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#ffffff';ctx.fillRect(0,0,r.width,r.height);ctx.save();ctx.translate(ox,oy);ctx.scale(sc,sc);ctx.fillStyle='#e9ecef';for(let x=0;x<d.w;x+=24)for(let y=0;y<d.h;y+=24)ctx.fillRect(x-0.7,y-0.7,1.4,1.4);for(const e of d.els){ctx.save();if(e.t==='rectangle'){const rad=e.rd?8:0;if(e.bg&&e.bg!=='transparent'){ctx.fillStyle=e.bg;rr(e.x,e.y,e.w,e.h,rad);ctx.fill();}if(e.sc&&e.sc!=='transparent'){ctx.strokeStyle=e.sc;ctx.lineWidth=e.sw;ctx.setLineDash(e.ss==='dashed'?[7,5]:[]);rr(e.x,e.y,e.w,e.h,rad);ctx.stroke();if(e.r>0&&e.ss==='solid'){ctx.globalAlpha=0.5;ctx.lineWidth=e.sw*0.65;rr(jit(e.x,e.sd,1.1),jit(e.y,e.sd+1,1.1),jit(e.w,e.sd+2,1.1),jit(e.h,e.sd+3,1.1),rad);ctx.stroke();}}}else if(e.t==='line'||e.t==='arrow'){ctx.strokeStyle=e.sc;ctx.lineWidth=e.sw;ctx.lineCap='round';ctx.setLineDash(e.ss==='dashed'?[6,5]:[]);ctx.beginPath();ctx.moveTo(e.x+e.pts[0][0],e.y+e.pts[0][1]);for(let i=1;i<e.pts.length;i++)ctx.lineTo(e.x+e.pts[i][0],e.y+e.pts[i][1]);ctx.stroke();if(e.t==='arrow'&&e.ea==='arrow'){const n=e.pts.length,x1=e.x+e.pts[n-2][0],y1=e.y+e.pts[n-2][1],x2=e.x+e.pts[n-1][0],y2=e.y+e.pts[n-1][1],a=Math.atan2(y2-y1,x2-x1);ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(x2-10*Math.cos(a-0.48),y2-10*Math.sin(a-0.48));ctx.lineTo(x2,y2);ctx.lineTo(x2-10*Math.cos(a+0.48),y2-10*Math.sin(a+0.48));ctx.stroke();}}else if(e.t==='text'){ctx.fillStyle=e.sc;ctx.font=`500 ${e.fs}px "PingFang SC", system-ui, sans-serif`;ctx.textBaseline='top';const ls=e.tx.split('\n'),st=e.fs*(e.lh||1.35);for(let i=0;i<ls.length;i++)ctx.fillText(ls[i],e.x,e.y+i*st+1);}ctx.restore();}ctx.restore();}
+    function dl(){const d=DATA[cur];const els=d.els.map((e,i)=>{const b={id:`g_${i}`,type:e.t,x:e.x,y:e.y,width:e.w,height:e.h,angle:0,strokeColor:e.sc,backgroundColor:e.bg,fillStyle:"solid",strokeWidth:e.sw,strokeStyle:e.ss,roughness:e.r,opacity:100,groupIds:[],frameId:null,roundness:e.rd?{type:3}:null,seed:e.sd,version:1,versionNonce:e.sd+9,isDeleted:false,boundElements:[],updated:1763313600000,link:null,locked:false};if(e.t==='text')Object.assign(b,{text:e.tx,fontSize:e.fs,fontFamily:1,textAlign:"left",verticalAlign:"top",containerId:null,originalText:e.tx,lineHeight:e.lh});else if(e.pts)Object.assign(b,{points:e.pts,lastCommittedPoint:null,startBinding:null,endBinding:null,startArrowhead:null,endArrowhead:e.ea||null});return b;});const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({type:"excalidraw",version:2,source:"https://excalidraw.com",elements:els,appState:{gridSize:null,viewBackgroundColor:"#ffffff"},files:{}},null,2)],{type:"application/json"}));a.download=d.name;a.click();}
+    vp.addEventListener('mousedown',e=>{drag=true;lx=e.clientX;ly=e.clientY;});window.addEventListener('mousemove',e=>{if(!drag)return;ox+=e.clientX-lx;oy+=e.clientY-ly;lx=e.clientX;ly=e.clientY;draw();});window.addEventListener('mouseup',()=>drag=false);
+    vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top,ns=Math.min(2.2,Math.max(0.35,sc*(e.deltaY<0?1.12:0.89)));ox=cx-(cx-ox)*(ns/sc);oy=cy-(cy-oy)*(ns/sc);sc=ns;draw();},{passive:false});
+    window.addEventListener('resize',fit);window.addEventListener('themechange',draw);setTimeout(fit,25);
+  
+    // Touch pan & two-finger pinch-zoom support for mobile / iPad
+    (function(){
+      const el = document.getElementById('vp') || document.getElementById('viewport');
+      if (!el) return;
+      let tMode = 0, tx = 0, ty = 0, startDist = 0;
+      function dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+      function mid(t, r) { return [(t[0].clientX + t[1].clientX)/2 - r.left, (t[0].clientY + t[1].clientY)/2 - r.top]; }
+      el.addEventListener('touchstart', e => {
+        if (e.touches.length === 1) { tMode = 1; tx = e.touches[0].clientX; ty = e.touches[0].clientY; }
+        else if (e.touches.length === 2) { tMode = 2; startDist = dist(e.touches); }
+      }, {passive: false});
+      el.addEventListener('touchmove', e => {
+        e.preventDefault();
+        if (tMode === 1 && e.touches.length === 1) {
+          const dx = e.touches[0].clientX - tx, dy = e.touches[0].clientY - ty;
+          tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+          ox += dx; oy += dy; draw();
+        } else if (tMode === 2 && e.touches.length === 2) {
+          const nd = dist(e.touches);
+          if (startDist > 5) {
+            const f = nd / startDist; startDist = nd;
+            const r = el.getBoundingClientRect(), [cx, cy] = mid(e.touches, r);
+            if (typeof zoomBy === 'function') { zoomBy(f, cx, cy); }
+            else if (typeof sc !== 'undefined') {
+              const ns = Math.min(2.6, Math.max(0.28, sc * f));
+              ox = cx - (cx - ox) * (ns / sc); oy = cy - (cy - oy) * (ns / sc); sc = ns; draw();
+            }
+          }
+        }
+      }, {passive: false});
+      el.addEventListener('touchend', () => { tMode = 0; });
+    })();
+
+  </script>
+</body>
+</html>
