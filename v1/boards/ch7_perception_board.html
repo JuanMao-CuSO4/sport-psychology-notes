@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>第七章（课本第八章）《运动活动的感知过程》全图总览</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style>
+    :root {
+      --background: #f8fafc; --foreground: #0f172a; --card: #ffffff;
+      --card-border: #e2e8f0; --border: #cbd5e1; --muted-foreground: #64748b;
+      --primary: #2563eb; --primary-foreground: #ffffff;
+      --secondary: #eff6ff; --secondary-foreground: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: var(--background); color: var(--foreground);
+      -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none;
+    }
+    body { padding: 8px; display: flex; flex-direction: column; }
+    body > div { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; height: 100%; }
+    body > div > div:first-child {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px 10px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 6px; font-size: 12px; flex-shrink: 0;
+    }
+    body > div > div:first-child > div {
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    }
+    button {
+      font-family: inherit; font-size: 12px; line-height: 1.25; white-space: nowrap;
+      padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--card); color: var(--foreground); cursor: pointer; font-weight: 500;
+    }
+    button:hover { background: #f1f5f9; }
+    button.bg-\[var\(--primary\)\], button.active-zone {
+      background: var(--primary) !important; color: var(--primary-foreground) !important;
+      border-color: var(--primary) !important; font-weight: 600;
+    }
+    button.bg-\[var\(--secondary\)\] {
+      background: var(--secondary) !important; color: var(--secondary-foreground) !important;
+      border-color: #bfdbfe !important; font-weight: 600;
+    }
+    #vp, #viewport {
+      position: relative; width: 100%; flex: 1; min-height: 0; height: auto !important;
+      border-radius: 10px; border: 1px solid var(--border); background: #ffffff;
+      overflow: hidden; cursor: grab; touch-action: none;
+    }
+    #vp:active, #viewport:active { cursor: grabbing; }
+    #vp > div, #viewport > div {
+      position: absolute; bottom: 8px; left: 8px; right: 8px; width: fit-content; max-width: calc(100% - 16px);
+      padding: 4px 9px; border-radius: 7px; background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border); font-size: 11px; color: var(--muted-foreground);
+      pointer-events: none;
+    }
+    #zl, #zoom-label { font-family: ui-monospace, monospace; min-width: 40px; text-align: center; color: var(--muted-foreground); }
+    @media (max-width: 680px) {
+      body { padding: 5px; }
+      body > div { gap: 5px; }
+      body > div > div:first-child {
+        flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        padding: 5px 8px; justify-content: flex-start; scrollbar-width: none;
+      }
+      body > div > div:first-child::-webkit-scrollbar { display: none; }
+      body > div > div:first-child > div { flex-wrap: nowrap; flex-shrink: 0; }
+      button { padding: 4px 8px; font-size: 11.5px; }
+      #vp > div, #viewport > div { font-size: 10.5px; padding: 3px 7px; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 select-none">
+  <div class="flex flex-col gap-2.5">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span class="font-semibold text-[var(--muted-foreground)] mr-1">快速定位：</span>
+        <button onclick="fitView()" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-80">全图总览</button>
+        <button onclick="focusZone(40, 116, 2080, 290)" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-80">① 7.1 转向认知·5大感觉</button>
+        <button onclick="focusZone(40, 430, 2080, 270)" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-80">② 7.2 空间·时间·节奏·运动知觉</button>
+        <button onclick="focusZone(40, 725, 2080, 275)" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-80">③ 7.2 专门化知觉·PS范式·20分大题</button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="zoomBy(1.2)" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)]">＋</button>
+        <span id="zl" class="font-mono tabular-nums text-[var(--muted-foreground)] min-w-[44px] text-center">100%</span>
+        <button onclick="zoomBy(1/1.2)" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)]">－</button>
+        <button onclick="exportEx()" class="px-3 py-1 rounded-lg font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">⬇ 导出 .excalidraw</button>
+      </div>
+    </div>
+    <div id="vp" class="relative w-full h-[700px] rounded-xl border border-[var(--border)] overflow-hidden cursor-grab active:cursor-grabbing">
+      <canvas id="cv"></canvas>
+      <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-[var(--card)]/90 border border-[var(--border)] text-xs text-[var(--muted-foreground)] pointer-events-none">
+        💡 单指/鼠标拖拽 · 双指/滚轮缩放 · 顶部按钮一键跳模块
+      </div>
+    </div>
+  </div>
+  <script>
+    const ELS = [{"t":"rectangle","x":40,"y":28,"w":2080,"h":84,"sc":"#1e1e1e","bg":"#fff9db","sw":2,"ss":"solid","r":1,"sd":791901,"rd":1},{"t":"text","x":68,"y":40,"w":650,"h":34,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":799820,"rd":0,"tx":"第七章（课本第八章）《运动活动的感知过程》全图总览","fs":25,"lh":1.35},{"t":"text","x":68,"y":78,"w":968,"h":18,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":807739,"rd":0,"tx":"板块转向：个性心理(人格/动机/归因) · 情绪(应激/焦虑) ➔ 认知(感知觉/注意/记忆/语言/思维)｜核心：5大感觉 ➔ 4大知觉 ➔ 运动学信息提取与专门化知觉","fs":13,"lh":1.35},{"t":"rectangle","x":40,"y":136,"w":2080,"h":257.8,"sc":"#1971c2","bg":"#f8fbff","sw":2,"ss":"dashed","r":1,"sd":894848,"rd":1},{"t":"rectangle","x":56,"y":122,"w":1088,"h":31,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":902767,"rd":1},{"t":"text","x":68,"y":126,"w":1064,"h":23,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":910686,"rd":0,"tx":"第一层（7.1 转向认知与 5 大感觉）：感知区分 · 动觉(核心) · 视觉(提运动学信息) · 听觉(网球声) · 触压觉(两点阈) · 平衡觉","fs":17,"lh":1.3},{"t":"rectangle","x":65,"y":176,"w":970,"h":197.8,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":815658,"rd":1},{"t":"rectangle","x":67,"y":178,"w":966,"h":35.5,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":823577,"rd":1},{"t":"line","x":73,"y":213.6,"w":954,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":831496,"rd":1,"pts":[[0,0.0],[954,0.0]],"sa":null,"ea":null},{"t":"text","x":78,"y":184.4,"w":591,"h":20,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":839415,"rd":0,"tx":"① 7.1 转向认知 · 感知界定 · 动觉与视觉「运动学信息提取」（PPT + L20 录音）","fs":15,"lh":1.3},{"t":"text","x":78,"y":220.7,"w":740,"h":144,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":847334,"rd":0,"tx":"• 课程转向引入（第 20 课录音 09:05）：前段学「个性心理（人格、动机、归因）」与「情绪（应激、焦虑）」，\n  从本章正式切入【认知（感知觉、注意、记忆、语言、思维……）】；感知觉是所有认知最前端的信息输入端。\n• 感觉 vs 知觉（PPT 第 4 页）：感觉是接收和表征刺激的【个别特征】（配感觉剥夺实验）；知觉是对感觉信息\n  进行选择、组织和解释形成【整体特征】；感觉在前是基础，知觉在后是延续。\n• （一）★动觉（最核心！章末两道真题全考）：又称运动觉或本体感觉，传入大脑觉知身体各部位位置和运动；\n  由【肌觉、腱觉、关节觉、平衡觉】4 者结合而成；是发展高水平运动技能的关键（网球：用 80% 力还是借力？）。\n• （二）★视觉（380–740 毫微米）：对抗性项目行动定向与调节最明显；优秀选手闪光融合频率/深度知觉/视野更高；\n  录音重点【运动学信息提取】：点球与乒乓变线等球飞出已来不及，触球帧即起动，提前提取支撑脚/摆动腿/手肘/拍角！","fs":13,"lh":1.38},{"t":"rectangle","x":1065,"y":176,"w":1030,"h":197.8,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":855253,"rd":1},{"t":"rectangle","x":1067,"y":178,"w":1026,"h":35.5,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":863172,"rd":1},{"t":"line","x":1073,"y":213.6,"w":1014,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":871091,"rd":1,"pts":[[0,0.0],[1014,0.0]],"sa":null,"ea":null},{"t":"text","x":1078,"y":184.4,"w":573,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":879010,"rd":0,"tx":"② 7.1 听觉（网球声实验）· 触压觉（两点阈规律）与平衡觉（PPT + L20 录音）","fs":15,"lh":1.3},{"t":"text","x":1078,"y":220.7,"w":649,"h":144,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":886929,"rd":0,"tx":"• （三）听觉（20–20000 Hz）：音乐伴奏项目（艺术体操、花游、花滑）极关键，借兴奋扩散诱发节奏感；\n  ★录音拓展（网球击球声实验）：对乒羽网等对抗项目也极关键！网球抽底线靠听“砰”声大小即可判断发力\n  是否到位、这一分稳没稳，若声音发闷立刻提前跑位补救（可做正常 vs 塞耳塞被试内实验）。\n• （四）触压觉（非均匀分布压力引起，分触觉/压觉）：持械项目（射击、球类）对触觉敏感性要求极高。\n  ★测量：【两点阈（two-point threshold）】——分辨皮肤两点刺激的最小距离，数值越小越灵敏。\n  两条必记规律：① 运动能力越高的部位两点阈越低；  ② 肢体上横向的两点阈一般低于纵向的两点阈。\n• （五）平衡觉（直线或旋转加/减速度，经【内耳前庭器官】引起）：体操、跳水等难美性项目频频改变\n  头部日常习惯位置，对平衡觉要求极高。","fs":13,"lh":1.38},{"t":"arrow","x":1080,"y":393.8,"w":1,"h":56.0,"sc":"#5f3dc4","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":918605,"rd":1,"pts":[[0,0.0],[0,56.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":818.0,"y":408.8,"w":524,"h":21,"sc":"#5f3dc4","bg":"#f3f0ff","sw":1,"ss":"solid","r":0,"sd":926524,"rd":1},{"t":"text","x":824.0,"y":411.8,"w":512,"h":15,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":934443,"rd":0,"tx":"整合升级（7.2 一至四）：零散感觉如何组织成「空间 · 时间 · 节奏 · 运动」四大知觉？","fs":12,"lh":1.25},{"t":"rectangle","x":40,"y":449.8,"w":2080,"h":239.8,"sc":"#5f3dc4","bg":"#faf8ff","sw":2,"ss":"dashed","r":1,"sd":1061147,"rd":1},{"t":"rectangle","x":56,"y":435.8,"w":1013,"h":31,"sc":"#5f3dc4","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1069066,"rd":1},{"t":"text","x":68,"y":439.8,"w":989,"h":23,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1076985,"rd":0,"tx":"第二层（7.2 四大一般知觉）：空间知觉(方向/深度·望山跑死马) · 时间知觉(3联系) · 节奏知觉(计数) · 运动知觉(似动)","fs":17,"lh":1.3},{"t":"rectangle","x":65,"y":487.8,"w":690,"h":179.8,"sc":"#5f3dc4","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":942362,"rd":1},{"t":"rectangle","x":67,"y":489.8,"w":686,"h":35.5,"sc":"transparent","bg":"#f3f0ff","sw":1,"ss":"solid","r":0,"sd":950281,"rd":1},{"t":"line","x":73,"y":525.4,"w":674,"h":1,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":958200,"rd":1,"pts":[[0,0.0],[674,0.0]],"sa":null,"ea":null},{"t":"text","x":78,"y":496.2,"w":388,"h":20,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":966119,"rd":0,"tx":"③ 空间知觉：方向 & 距离/深度（视崖 · 望山跑死马）","fs":15,"lh":1.3},{"t":"text","x":78,"y":532.5,"w":517,"h":126,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":974038,"rd":0,"tx":"• 涵盖形状、大小、深度距离、立体、方位与空间定向。\n• 1. 方向知觉：判【他人/物体】靠视觉和听觉；判【自身】靠视觉、动觉、平衡觉。\n• 2. 距离知觉（深度知觉，反映凹凸与远近）：主要靠视觉，【双眼高于单眼】；\n  - PPT 配图经典【视觉悬崖实验】；录音鲜活案例：【望山跑死马】（爬泰山\n    抬头看南天门总觉近在眼前，结果爬 7 小时，眼睛骗了自己）；\n  - 赛场影响：足球场上前锋/后卫层层叠叠，距离知觉准度直接决定传球决策；\n  - 制约因素：客观(清晰度/掩盖/参照物/速度) ＋ 主观(眼肌舒缩/身位/经验)。","fs":13,"lh":1.38},{"t":"rectangle","x":785,"y":487.8,"w":640,"h":179.8,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":981957,"rd":1},{"t":"rectangle","x":787,"y":489.8,"w":636,"h":35.5,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":989876,"rd":1},{"t":"line","x":793,"y":525.4,"w":624,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":997795,"rd":1,"pts":[[0,0.0],[624,0.0]],"sa":null,"ea":null},{"t":"text","x":798,"y":496.2,"w":387,"h":20,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1005714,"rd":0,"tx":"④ 时间知觉（3 联系） & 节奏知觉（周期项目与计数）","fs":15,"lh":1.3},{"t":"text","x":798,"y":532.5,"w":423,"h":126,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1013633,"rd":0,"tx":"• （二）时间知觉（长短/快慢/节奏/先后次序，延续性与顺序性）：\n  1. 与时机掌握：排球扣球/时间差进攻、篮球抢板盖帽抓起跳时机；\n  2. 与情绪态度：赛末领先方嫌时间慢，落后方嫌时间飞快；\n  3. 与感受器：不同感觉通道时间间隔阈限不同（听觉最敏锐）。\n• （三）节奏知觉（等时间间隔规律连续呈现，也属时间知觉）：\n  - 自行车、游泳、速度滑冰等周期项目及田径/难美项目高度依赖；\n  - 实操法宝：【节拍性动作或口头计数】提供动觉信号补准时间。","fs":13,"lh":1.38},{"t":"rectangle","x":1455,"y":487.8,"w":640,"h":179.8,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1021552,"rd":1},{"t":"rectangle","x":1457,"y":489.8,"w":636,"h":35.5,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":1029471,"rd":1},{"t":"line","x":1463,"y":525.4,"w":624,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1037390,"rd":1,"pts":[[0,0.0],[624,0.0]],"sa":null,"ea":null},{"t":"text","x":1468,"y":496.2,"w":333,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1045309,"rd":0,"tx":"⑤ 运动知觉（物与己协同） & 似动现象（Phi）","fs":15,"lh":1.3},{"t":"text","x":1468,"y":532.5,"w":407,"h":126,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1053228,"rd":0,"tx":"• （四）运动知觉：\n  - 对【外界物体运动】和【机体自身运动】的反映；\n  - 通过视觉、动觉、平衡觉等多种感觉协同活动而实现。\n• ★似动现象（Phi phenomenon，PPT 闪动黄点图）：\n  - 相邻两静止光源快速有序闪动时，直接知觉成光点连续运动。\n• 赛场实践提醒（课本 p.131–133）：同速下大球显慢/小球显快，\n  场馆宽显球慢；因感受器与效应器同位，自身动作知觉更易失真。","fs":13,"lh":1.38},{"t":"arrow","x":1080,"y":689.6,"w":1,"h":56.0,"sc":"#2f9e44","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1084904,"rd":1,"pts":[[0,0.0],[0,56.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":765.5,"y":704.6,"w":629,"h":21,"sc":"#2f9e44","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1092823,"rd":1},{"t":"text","x":771.5,"y":707.6,"w":617,"h":15,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1100742,"rd":0,"tx":"专项升华与必考大题（7.2 五）：专门化知觉 3 特点 · 课题组 PS 测量范式 · 镜像神经元 · 20 分大题模板","fs":12,"lh":1.25},{"t":"rectangle","x":40,"y":745.6,"w":2080,"h":241.8,"sc":"#2f9e44","bg":"#f6fef8","sw":2,"ss":"dashed","r":1,"sd":1187851,"rd":1},{"t":"rectangle","x":56,"y":731.6,"w":870,"h":31,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1195770,"rd":1},{"t":"text","x":68,"y":735.6,"w":846,"h":23,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1203689,"rd":0,"tx":"第三层（7.2 专门化知觉与期末实战）：3 特点 · 课题组 PS 测量范式 · 镜像神经元 · 20 分大题与真题","fs":17,"lh":1.3},{"t":"rectangle","x":65,"y":783.6,"w":1210,"h":179.8,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1108661,"rd":1},{"t":"rectangle","x":67,"y":785.6,"w":1206,"h":35.5,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1116580,"rd":1},{"t":"line","x":73,"y":821.1,"w":1194,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1124499,"rd":1,"pts":[[0,0.0],[1194,0.0]],"sa":null,"ea":null},{"t":"text","x":78,"y":792.1,"w":662,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1132418,"rd":0,"tx":"⑥ 7.2（五）专门化知觉：3 特点 · 课题组视频 PS 测量范式 · 镜像神经元 · 20 分大题避坑","fs":15,"lh":1.3},{"t":"text","x":78,"y":828.3,"w":876,"h":126,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1140337,"rd":0,"tx":"• 含义与 3 特点（PPT L19_s10–11）：长期专项训练炼成的精细综合性知觉（球拍灰尘多了高手也能觉察；水感/冰感/电竞手感）；\n  必背三特点：① 综合性（多分析器同时活动）；② 专项性（按项目各有主导）；③ 动觉是专门化知觉的主要因素。\n• ★测量范式（L20 录音核心）：① 王老师课题组乒乓视频——前 16 帧遮球路看击球点/手肘/拍角运动学线索，高阶版将后 17 帧黄色球\n  逐帧 PS 等距换到反方向造「有干扰 vs 无干扰」预判任务，用信号检测论 d' 与 50% 猜测率对比量化（足球拍摄需幕布挡无关干扰）；\n  ② 自由式空中技巧速度感（课本郭云清研究）：专项自报实测差＋隐去光点估计多法结合，最佳速度因人而异（联动第 3 章个人最佳功能区）。\n• 培养与看动作视频（L20 录音）：严依项目特征练动觉（球性/夜盲训/国家队模仿陪练）；集训及扭伤休养期反复看视频不仅摸清打法、校准\n  自身动觉盲区，深层机制更在于激活【镜像神经元系统（MNS）】。★20 分大题避坑：扣住项目独特性（壁球答辩只谈追踪球仅拿 10/20 分）！","fs":13,"lh":1.38},{"t":"rectangle","x":1305,"y":783.6,"w":790,"h":143.8,"sc":"#c92a2a","bg":"#fff5f5","sw":2,"ss":"solid","r":1,"sd":1148256,"rd":1},{"t":"rectangle","x":1307,"y":785.6,"w":786,"h":35.5,"sc":"transparent","bg":"#ffc9c9","sw":1,"ss":"solid","r":0,"sd":1156175,"rd":1},{"t":"line","x":1313,"y":821.1,"w":774,"h":1,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1164094,"rd":1,"pts":[[0,0.0],[774,0.0]],"sa":null,"ea":null},{"t":"text","x":1318,"y":792.1,"w":460,"h":20,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1172013,"rd":0,"tx":"📝 备注（期末考纲情报 · 20 分大题四步模板 · 2 道真题答案）","fs":15,"lh":1.3},{"t":"text","x":1318,"y":828.3,"w":684,"h":90,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1179932,"rd":0,"tx":"本版已整合第 18–20 课 25 页真实 PPT 与第 20 课（55 分钟）完整课堂录音精校。王老师课上明示：第 18 周\n闭卷（占总评 60%）只考新教材与 PPT 共同知识点，运动认知必考 20 分大题（原题：根据你从事的运动项目\n特点谈涉及的感知过程，极可能追问怎么测），务必按「项目独特性➔主导感觉(必提动觉)➔四大知觉➔专门化\n知觉＋测量设计」四步作答。章末 2 道动觉送分真题：判断「动觉传入大脑觉知位置与运动状态」为正确，单选\n选 C 动觉。课本知觉四规律与棒框测验本章 PPT 未单列，复习先吃透上述课堂主线。","fs":13,"lh":1.38}];
+    let scale = 0.48, ox = 16, oy = 12, drag = false, lx = 0, ly = 0;
+    const vp = document.getElementById('vp'), cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+    const MAX_X = 2160, MAX_Y = 1028;
+
+    function jit(v, s, a) { const h = Math.sin(s * 12.9898) * 43758.5453; return v + ((h - Math.floor(h)) - 0.5) * a; }
+    function rrect(x, y, w, h, r) {
+      const d = Math.min(r, w/2, h/2);
+      ctx.beginPath(); ctx.moveTo(x+d, y); ctx.arcTo(x+w, y, x+w, y+h, d); ctx.arcTo(x+w, y+h, x, y+h, d); ctx.arcTo(x, y+h, x, y, d); ctx.arcTo(x, y, x+w, y, d); ctx.closePath();
+    }
+    function fitView() {
+      const r = vp.getBoundingClientRect();
+      scale = Math.min((r.width - 24) / MAX_X, (r.height - 24) / MAX_Y);
+      ox = (r.width - MAX_X * scale) / 2;
+      oy = Math.max(8, (r.height - MAX_Y * scale) / 2);
+      draw();
+    }
+    function focusZone(zx, zy, zw, zh) {
+      const r = vp.getBoundingClientRect();
+      scale = Math.min(1.4, Math.min((r.width - 40) / zw, (r.height - 40) / zh));
+      ox = (r.width - zw * scale) / 2 - zx * scale;
+      oy = (r.height - zh * scale) / 2 - zy * scale;
+      draw();
+    }
+    function zoomBy(f, cx, cy) {
+      const r = vp.getBoundingClientRect();
+      const px = cx !== undefined ? cx : r.width / 2;
+      const py = cy !== undefined ? cy : r.height / 2;
+      const ns = Math.min(2.6, Math.max(0.25, scale * f));
+      ox = px - (px - ox) * (ns / scale);
+      oy = py - (py - oy) * (ns / scale);
+      scale = ns;
+      draw();
+    }
+    function draw() {
+      const r = vp.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+      cv.width = r.width * dpr; cv.height = r.height * dpr;
+      cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
+      document.getElementById('zl').textContent = Math.round(scale * 100) + '%';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, r.width, r.height);
+      ctx.save(); ctx.translate(ox, oy); ctx.scale(scale, scale);
+      ctx.fillStyle = '#e9ecef';
+      for (let gx = 0; gx < MAX_X; gx += 24) for (let gy = 0; gy < MAX_Y; gy += 24) ctx.fillRect(gx-0.8, gy-0.8, 1.6, 1.6);
+      for (const el of ELS) {
+        ctx.save();
+        if (el.t === 'rectangle') {
+          const rad = el.rd ? Math.min(10, Math.min(el.w, el.h)*0.15) : 0;
+          if (el.bg && el.bg !== 'transparent') { ctx.fillStyle = el.bg; rrect(el.x, el.y, el.w, el.h, rad); ctx.fill(); }
+          if (el.sc && el.sc !== 'transparent') {
+            ctx.strokeStyle = el.sc; ctx.lineWidth = el.sw; ctx.setLineDash(el.ss === 'dashed' ? [8,6] : []);
+            rrect(el.x, el.y, el.w, el.h, rad); ctx.stroke();
+            if (el.r > 0 && el.ss === 'solid') { ctx.globalAlpha = 0.5; ctx.lineWidth = el.sw*0.65; rrect(jit(el.x,el.sd,1.2), jit(el.y,el.sd+1,1.2), jit(el.w,el.sd+2,1.2), jit(el.h,el.sd+3,1.2), rad); ctx.stroke(); }
+          }
+        } else if (el.t === 'line' || el.t === 'arrow') {
+          ctx.strokeStyle = el.sc; ctx.lineWidth = el.sw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.setLineDash(el.ss === 'dashed' ? [7,5] : []);
+          ctx.beginPath(); ctx.moveTo(el.x+el.pts[0][0], el.y+el.pts[0][1]);
+          for (let i=1; i<el.pts.length; i++) ctx.lineTo(el.x+el.pts[i][0], el.y+el.pts[i][1]);
+          ctx.stroke();
+          if (el.t === 'arrow' && el.ea === 'arrow') {
+            const n = el.pts.length, x1 = el.x+el.pts[n-2][0], y1 = el.y+el.pts[n-2][1], x2 = el.x+el.pts[n-1][0], y2 = el.y+el.pts[n-1][1];
+            const a = Math.atan2(y2-y1, x2-x1); ctx.setLineDash([]);
+            ctx.beginPath(); ctx.moveTo(x2-11*Math.cos(a-0.48), y2-11*Math.sin(a-0.48)); ctx.lineTo(x2, y2); ctx.lineTo(x2-11*Math.cos(a+0.48), y2-11*Math.sin(a+0.48)); ctx.stroke();
+          }
+        } else if (el.t === 'text') {
+          ctx.fillStyle = el.sc; ctx.font = `500 ${el.fs}px "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif`; ctx.textBaseline = 'top';
+          const ls = el.tx.split('\n'), st = el.fs * (el.lh || 1.35);
+          for (let i=0; i<ls.length; i++) ctx.fillText(ls[i], el.x, el.y + i*st + 1);
+        }
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+    function exportEx() {
+      const els = ELS.map((e, i) => {
+        const b = { id:`el_${i+100}`, type:e.t, x:e.x, y:e.y, width:e.w, height:e.h, angle:0, strokeColor:e.sc, backgroundColor:e.bg, fillStyle:"solid", strokeWidth:e.sw, strokeStyle:e.ss, roughness:e.r, opacity:100, groupIds:[], frameId:null, roundness:e.rd?{type:e.t==='rectangle'?3:2}:null, seed:e.sd, version:1, versionNonce:e.sd+17, isDeleted:false, boundElements:[], updated:1763313600000, link:null, locked:false };
+        if (e.t==='text') Object.assign(b, { text:e.tx, fontSize:e.fs, fontFamily:1, textAlign:"left", verticalAlign:"top", containerId:null, originalText:e.tx, lineHeight:e.lh||1.35 });
+        else if (e.t==='line'||e.t==='arrow') Object.assign(b, { points:e.pts, lastCommittedPoint:null, startBinding:null, endBinding:null, startArrowhead:e.sa||null, endArrowhead:e.ea||null });
+        return b;
+      });
+      const blob = new Blob([JSON.stringify({ type:"excalidraw", version:2, source:"https://excalidraw.com", elements:els, appState:{gridSize:null,viewBackgroundColor:"#ffffff"}, files:{} }, null, 2)], {type:"application/json"});
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "运动心理学-第7章运动活动的感知过程-全图总览.excalidraw"; a.click();
+    }
+    vp.addEventListener('mousedown', e => { drag=true; lx=e.clientX; ly=e.clientY; });
+    window.addEventListener('mousemove', e => { if(!drag) return; ox+=e.clientX-lx; oy+=e.clientY-ly; lx=e.clientX; ly=e.clientY; draw(); });
+    window.addEventListener('mouseup', () => drag=false);
+    vp.addEventListener('wheel', e => { e.preventDefault(); const r=vp.getBoundingClientRect(); zoomBy(e.deltaY<0?1.12:1/1.12, e.clientX-r.left, e.clientY-r.top); }, {passive:false});
+    window.addEventListener('resize', fitView);
+    window.addEventListener('themechange', draw);
+    setTimeout(fitView, 30);
+  
+    // Touch pan, two-finger pinch-zoom & ?zone=N / ?style=s1|s2 URL deep-linking
+    (function(){
+      const el = document.getElementById('vp') || document.getElementById('viewport');
+      if (el) {
+        let tMode = 0, tx = 0, ty = 0, startDist = 0;
+        function dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+        function mid(t, r) { return [(t[0].clientX + t[1].clientX)/2 - r.left, (t[0].clientY + t[1].clientY)/2 - r.top]; }
+        el.addEventListener('touchstart', e => {
+          if (e.touches.length === 1) { tMode = 1; tx = e.touches[0].clientX; ty = e.touches[0].clientY; }
+          else if (e.touches.length === 2) { tMode = 2; startDist = dist(e.touches); }
+        }, {passive: false});
+        el.addEventListener('touchmove', e => {
+          e.preventDefault();
+          if (tMode === 1 && e.touches.length === 1) {
+            const dx = e.touches[0].clientX - tx, dy = e.touches[0].clientY - ty;
+            tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+            ox += dx; oy += dy; draw();
+          } else if (tMode === 2 && e.touches.length === 2) {
+            const nd = dist(e.touches);
+            if (startDist > 5) {
+              const f = nd / startDist; startDist = nd;
+              const r = el.getBoundingClientRect(), [cx, cy] = mid(e.touches, r);
+              if (typeof zoomBy === 'function') { zoomBy(f, cx, cy); }
+              else if (typeof sc !== 'undefined') {
+                const ns = Math.min(2.8, Math.max(0.25, sc * f));
+                ox = cx - (cx - ox) * (ns / sc); oy = cy - (cy - oy) * (ns / sc); sc = ns; draw();
+              }
+            }
+          }
+        }, {passive: false});
+        el.addEventListener('touchend', () => { tMode = 0; });
+      }
+      // Auto-focus target zone or style from URL query (?zone=1 or ?style=s2)
+      setTimeout(() => {
+        const params = new URLSearchParams(location.search);
+        const st = params.get('style');
+        if (st && typeof sw === 'function') sw(st);
+        const zn = params.get('zone');
+        if (zn !== null) {
+          const zBtns = Array.from(document.querySelectorAll('button[onclick^="focusZone"]'));
+          const idx = parseInt(zn, 10) - 1;
+          if (zBtns[idx]) {
+            zBtns.forEach(b => b.classList.remove('active-zone'));
+            zBtns[idx].classList.add('active-zone');
+            zBtns[idx].click();
+          }
+        } else if (window.innerWidth < 640) {
+          // On narrow mobile portrait screens, default focus first layer so text is immediately legible!
+          const zBtns = Array.from(document.querySelectorAll('button[onclick^="focusZone"]'));
+          if (zBtns[0] && !params.has('overview')) { zBtns[0].click(); }
+        }
+      }, 60);
+    })();
+
+  </script>
+</body>
+</html>

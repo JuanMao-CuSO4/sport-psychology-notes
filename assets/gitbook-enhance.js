@@ -945,3 +945,144 @@
     });
   }
 })();
+
+// === v2.0 vs v1.0 Side-by-Side Comparison Module ===
+(function() {
+  var isCompareFrame = new URLSearchParams(location.search).get('sp_compare') === '1';
+
+  function applyCleanCompareFrame() {
+    if (!isCompareFrame) return;
+    var book = document.querySelector('.book');
+    if (book) book.classList.remove('with-summary');
+    var styleId = 'sp-cmp-iframe-css';
+    if (!document.getElementById(styleId)) {
+      var st = document.createElement('style');
+      st.id = styleId;
+      st.textContent = '.sp-ai-fab,.sp-ai-topbtn,.sp-cmp-topbtn,.sp-bottom-pager,.book-summary{display:none!important;}.book-body{left:0!important;}.page-inner{max-width:100%!important;padding:14px 20px 44px!important;}';
+      document.head.appendChild(st);
+    }
+  }
+
+  var V1_SLUGS = {
+    '00-overview': true, '01-history': true, '02-motivation': true, '03-personality': true,
+    '04-tech': true, '05-burnout': true, '06-anxiety': true, '07-attribution': true,
+    '08-perception': true, '09-memory': true
+  };
+
+  function getSiteRoot2() {
+    return location.pathname.indexOf('/chapters/') !== -1 ? '../' : './';
+  }
+
+  function getV1TargetUrl() {
+    var root = getSiteRoot2();
+    var m = location.pathname.match(/chapters\/([0-9a-z-]+)\.html/);
+    if (m) {
+      if (V1_SLUGS[m[1]]) return { exists: true, url: root + 'v1/chapters/' + m[1] + '.html', slug: m[1] };
+      return { exists: false, url: root + 'v1/index.html', slug: m[1] };
+    }
+    if (location.pathname.indexOf('whiteboards.html') !== -1) {
+      return { exists: true, url: root + 'v1/whiteboards.html', slug: 'whiteboards' };
+    }
+    return { exists: true, url: root + 'v1/index.html', slug: 'index' };
+  }
+
+  var cmpModal = null;
+  function ensureCmpModal() {
+    if (document.getElementById('sp-cmp-modal')) { cmpModal = document.getElementById('sp-cmp-modal'); return; }
+    var m = document.createElement('div');
+    m.id = 'sp-cmp-modal';
+    m.className = 'sp-cmp-modal';
+    m.innerHTML =
+      '<div class="sp-cmp-bar">' +
+        '<span class="sp-cmp-title" id="sp-cmp-title">🆚 新旧版本同屏对比</span>' +
+        '<div class="sp-cmp-tabs">' +
+          '<button type="button" id="sp-cmpt-v2" class="active">新版 v2.0</button>' +
+          '<button type="button" id="sp-cmpt-v1">旧版 v1.0</button>' +
+        '</div>' +
+        '<div class="sp-cmp-actions">' +
+          '<a id="sp-cmp-v1raw" href="#" target="_blank">↗ 新窗口看旧版</a>' +
+          '<button type="button" class="close" id="sp-cmp-close">✕ 关闭</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="sp-cmp-grid">' +
+        '<div class="sp-cmp-pane" id="sp-pane-v2">' +
+          '<div class="sp-cmp-phead v2"><span>✨ 新版 v2.0（27 课双视角精校重构版）</span></div>' +
+          '<iframe id="sp-ifr-v2" src="about:blank" title="新版 v2.0"></iframe>' +
+        '</div>' +
+        '<div class="sp-cmp-pane mob-hide" id="sp-pane-v1">' +
+          '<div class="sp-cmp-phead v1"><span>🕰️ 旧版 v1.0（原版存档 · 对比参考）</span></div>' +
+          '<iframe id="sp-ifr-v1" src="about:blank" title="旧版 v1.0"></iframe>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(m);
+    cmpModal = m;
+
+    document.getElementById('sp-cmp-close').onclick = closeCmpModal;
+    var bv2 = document.getElementById('sp-cmpt-v2');
+    var bv1 = document.getElementById('sp-cmpt-v1');
+    var pv2 = document.getElementById('sp-pane-v2');
+    var pv1 = document.getElementById('sp-pane-v1');
+    bv2.onclick = function() {
+      bv2.classList.add('active'); bv1.classList.remove('active');
+      pv2.classList.remove('mob-hide'); pv1.classList.add('mob-hide');
+    };
+    bv1.onclick = function() {
+      bv1.classList.add('active'); bv2.classList.remove('active');
+      pv1.classList.remove('mob-hide'); pv2.classList.add('mob-hide');
+    };
+    window.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeCmpModal(); });
+  }
+
+  function openCmpModal() {
+    ensureCmpModal();
+    var info = getV1TargetUrl();
+    var curUrl = location.pathname + '?sp_compare=1';
+    var v1CmpUrl = info.url + '?sp_compare=1';
+    document.getElementById('sp-cmp-title').textContent = info.exists
+      ? '🆚 新旧同屏对比（左：v2.0 精校重构版 ｜ 右：v1.0 原版存档）'
+      : '🆕 本章为 v2.0 新增章节（右栏展示旧版 v1.0 首页目录）';
+    document.getElementById('sp-cmp-v1raw').href = info.url;
+    document.getElementById('sp-ifr-v2').src = curUrl;
+    document.getElementById('sp-ifr-v1').src = v1CmpUrl;
+    cmpModal.classList.add('open');
+  }
+
+  function closeCmpModal() {
+    if (!cmpModal) return;
+    cmpModal.classList.remove('open');
+    document.getElementById('sp-ifr-v2').src = 'about:blank';
+    document.getElementById('sp-ifr-v1').src = 'about:blank';
+  }
+
+  function mountCompareButton() {
+    if (isCompareFrame) { applyCleanCompareFrame(); return; }
+    var header = document.querySelector('.book-header');
+    if (header && !header.querySelector('.sp-cmp-topbtn')) {
+      var info = getV1TargetUrl();
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sp-cmp-topbtn';
+      btn.textContent = info.exists ? '🆚 对比旧版' : '🕰️ 旧版存档';
+      btn.title = info.exists ? '同屏左右对比 v2.0 新版与 v1.0 旧版' : '本章为 v2.0 新增，点击查看 v1.0 旧版目录';
+      btn.onclick = openCmpModal;
+      header.insertBefore(btn, header.firstChild.nextSibling);
+    }
+    // Also inject a permanent link to v1.0 archive at bottom of left sidebar summary
+    var summaryList = document.querySelector('.book-summary ul.summary');
+    if (summaryList && !summaryList.querySelector('.sp-v1-navitem')) {
+      var root = getSiteRoot2();
+      var li = document.createElement('li');
+      li.className = 'chapter sp-v1-navitem';
+      li.innerHTML = '<a href="' + root + 'v1/index.html" target="_blank" style="color:#d97706;font-weight:700;">🕰️ 完整旧版站点（v1.0 存档） ↗</a>';
+      summaryList.appendChild(li);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountCompareButton);
+  else mountCompareButton();
+  if (window.gitbook && window.gitbook.events) window.gitbook.events.bind('page.change', mountCompareButton);
+  else window.addEventListener('load', function() {
+    if (window.gitbook && window.gitbook.events) window.gitbook.events.bind('page.change', mountCompareButton);
+    mountCompareButton();
+  });
+})();

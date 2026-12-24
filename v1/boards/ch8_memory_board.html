@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>第八章（课本第九章）《运动活动的记忆过程》全图总览</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style>
+    :root {
+      --background: #f8fafc; --foreground: #0f172a; --card: #ffffff;
+      --card-border: #e2e8f0; --border: #cbd5e1; --muted-foreground: #64748b;
+      --primary: #2563eb; --primary-foreground: #ffffff;
+      --secondary: #eff6ff; --secondary-foreground: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: var(--background); color: var(--foreground);
+      -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none;
+    }
+    body { padding: 8px; display: flex; flex-direction: column; }
+    body > div { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; height: 100%; }
+    body > div > div:first-child {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px 10px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 6px; font-size: 12px; flex-shrink: 0;
+    }
+    body > div > div:first-child > div {
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    }
+    button {
+      font-family: inherit; font-size: 12px; line-height: 1.25; white-space: nowrap;
+      padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--card); color: var(--foreground); cursor: pointer; font-weight: 500;
+    }
+    button:hover { background: #f1f5f9; }
+    button.bg-\[var\(--primary\)\], button.active-zone {
+      background: var(--primary) !important; color: var(--primary-foreground) !important;
+      border-color: var(--primary) !important; font-weight: 600;
+    }
+    button.bg-\[var\(--secondary\)\] {
+      background: var(--secondary) !important; color: var(--secondary-foreground) !important;
+      border-color: #bfdbfe !important; font-weight: 600;
+    }
+    #vp, #viewport {
+      position: relative; width: 100%; flex: 1; min-height: 0; height: auto !important;
+      border-radius: 10px; border: 1px solid var(--border); background: #ffffff;
+      overflow: hidden; cursor: grab; touch-action: none;
+    }
+    #vp:active, #viewport:active { cursor: grabbing; }
+    #vp > div, #viewport > div {
+      position: absolute; bottom: 8px; left: 8px; right: 8px; width: fit-content; max-width: calc(100% - 16px);
+      padding: 4px 9px; border-radius: 7px; background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border); font-size: 11px; color: var(--muted-foreground);
+      pointer-events: none;
+    }
+    #zl, #zoom-label { font-family: ui-monospace, monospace; min-width: 40px; text-align: center; color: var(--muted-foreground); }
+    @media (max-width: 680px) {
+      body { padding: 5px; }
+      body > div { gap: 5px; }
+      body > div > div:first-child {
+        flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        padding: 5px 8px; justify-content: flex-start; scrollbar-width: none;
+      }
+      body > div > div:first-child::-webkit-scrollbar { display: none; }
+      body > div > div:first-child > div { flex-wrap: nowrap; flex-shrink: 0; }
+      button { padding: 4px 8px; font-size: 11.5px; }
+      #vp > div, #viewport > div { font-size: 10.5px; padding: 3px 7px; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 select-none">
+  <div class="flex flex-col gap-2.5">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span class="font-semibold text-[var(--muted-foreground)] mr-1">快速定位：</span>
+        <button onclick="fitView()" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-80">全图总览</button>
+        <button onclick="focusZone(40, 118, 2080, 260)" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-80">① 8.1 表征难题·80秒转折·位置线索</button>
+        <button onclick="focusZone(40, 395, 2080, 295)" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-80">② 8.1 热身损耗·定势假说·月亮球对策</button>
+        <button onclick="focusZone(40, 710, 2080, 280)" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-80">③ 8.2 连续vs分立长时记忆·遗忘积极作用</button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="zoomBy(1.2)" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)]">＋</button>
+        <span id="zl" class="font-mono tabular-nums text-[var(--muted-foreground)] min-w-[44px] text-center">100%</span>
+        <button onclick="zoomBy(1/1.2)" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)]">－</button>
+        <button onclick="exportEx()" class="px-3 py-1 rounded-lg font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">⬇ 导出 .excalidraw</button>
+      </div>
+    </div>
+    <div id="vp" class="relative w-full h-[700px] rounded-xl border border-[var(--border)] overflow-hidden cursor-grab active:cursor-grabbing">
+      <canvas id="cv"></canvas>
+      <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-[var(--card)]/90 border border-[var(--border)] text-xs text-[var(--muted-foreground)] pointer-events-none">
+        💡 单指/鼠标拖拽 · 双指/滚轮缩放 · 顶部按钮一键跳模块
+      </div>
+    </div>
+  </div>
+  <script>
+    const ELS = [{"t":"rectangle","x":40,"y":28,"w":2080,"h":84,"sc":"#1e1e1e","bg":"#fff9db","sw":2,"ss":"solid","r":1,"sd":791901,"rd":1},{"t":"text","x":68,"y":40,"w":650,"h":34,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":799820,"rd":0,"tx":"第八章（课本第九章）《运动活动的记忆过程》全图总览","fs":25,"lh":1.35},{"t":"text","x":68,"y":78,"w":934,"h":18,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":807739,"rd":0,"tx":"运动认知第二环（新教材第二章第二节）｜主线：动作表征难题 ➔ 短时80秒转折与位置线索 ➔ 热身损耗(定势假说) ➔ 连续vs分立长时记忆与遗忘积极作用","fs":13,"lh":1.35},{"t":"rectangle","x":40,"y":136,"w":2080,"h":221.8,"sc":"#1971c2","bg":"#f8fbff","sw":2,"ss":"dashed","r":1,"sd":894848,"rd":1},{"t":"rectangle","x":56,"y":122,"w":1049,"h":31,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":902767,"rd":1},{"t":"text","x":68,"y":126,"w":1025,"h":23,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":910686,"rd":0,"tx":"第一层（8.1 短时运动记忆基础）：知识表征难题 · 艾宾浩斯 vs 亚当斯直线定位(80秒转折/15次强化) · 位置线索 > 距离线索","fs":17,"lh":1.3},{"t":"rectangle","x":65,"y":176,"w":1020,"h":161.8,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":815658,"rd":1},{"t":"rectangle","x":67,"y":178,"w":1016,"h":35.5,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":823577,"rd":1},{"t":"line","x":73,"y":213.6,"w":1004,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":831496,"rd":1,"pts":[[0,0.0],[1004,0.0]],"sa":null,"ea":null},{"t":"text","x":78,"y":184.4,"w":591,"h":20,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":839415,"rd":0,"tx":"① 8.1 动作表征难题 · 课前两问导入 · 艾宾浩斯遗忘曲线回顾（PPT + L21 录音）","fs":15,"lh":1.3},{"t":"text","x":78,"y":220.7,"w":851,"h":108,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":847334,"rd":0,"tx":"• 认知衔接与《Science》难题（L21 录音 08:50–15:10）：普通心理学讲的言语记忆以【命题或命题网络（如鸟类→金丝雀/麻雀，似思维\n  导图）】表征；《Science》百余周年未解科学难题中就有“人类意识起源”与“知识在人脑中的表征方式”，动作技能表征异于言语。\n• 课前两问导入（PPT L21_s03）：① 3 年不碰自行车（儿时拆平衡轮学会，上大学扫共享单车）仍会骑；② 上周刚学会网球发球，隔周再练\n  错误小动作又冒出来 ➔ 不同动作技能的记忆保持规律截然不同！\n• 艾宾浩斯遗忘曲线回顾（PPT L21_s04）：无意义音节遗忘进程【先快后慢】，但不会全忘光（20 分钟留 58.2%/忘 41.8%，背完 abandon\n  须在 20 分钟内及时复习，切莫连刷 20 分钟抖音）。","fs":13,"lh":1.38},{"t":"rectangle","x":1115,"y":176,"w":980,"h":161.8,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":855253,"rd":1},{"t":"rectangle","x":1117,"y":178,"w":976,"h":35.5,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":863172,"rd":1},{"t":"line","x":1123,"y":213.6,"w":964,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":871091,"rd":1,"pts":[[0,0.0],[964,0.0]],"sa":null,"ea":null},{"t":"text","x":1128,"y":184.4,"w":590,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":879010,"rd":0,"tx":"② 8.1 短时运动记忆曲线（80 秒转折点） & 位置线索优于距离线索（PPT 图 7-1）","fs":15,"lh":1.3},{"t":"text","x":1128,"y":220.7,"w":879,"h":108,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":886929,"rd":0,"tx":"• ★亚当斯和迪克斯特拉（Adams & Dijkstra, 1966）直线定位反应实验（PPT 图 7-1）：蒙眼用手移至规定目标点再回起点，间歇后移走目标点\n  凭记忆复现并测平均绝对误差，设练习【1 次、6 次、15 次】三组强化次数。两条核心结论：\n  ① 强化次数越多（15 次优于 6 次和 1 次），误差越小、记忆越牢；② 误差随间隔增加而增大，到【80 秒】现明显转折高点后趋缓（同样\n  先快后慢，但保持比语词更短，网球正手等动作形成远慢于背单词，80 秒内必须紧接着不断重复练习）。\n• ★位置线索 vs 距离线索（PPT L21_s10 莱布斯实验）：蒙眼记住原终点后换新起点复现——A 组移向【原终点位置】（原距离失效）比 B 组移动\n  【原距离】（原位置失效）误差显著更小 ➔ 证明【位置信息（位置线索）对于动作技能学习与记忆更重要】！","fs":13,"lh":1.38},{"t":"arrow","x":1080,"y":357.8,"w":1,"h":56.0,"sc":"#5f3dc4","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":918605,"rd":1,"pts":[[0,0.0],[0,56.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":779.5,"y":372.8,"w":601,"h":21,"sc":"#5f3dc4","bg":"#f3f0ff","sw":1,"ss":"solid","r":0,"sd":926524,"rd":1},{"t":"text","x":785.5,"y":375.8,"w":589,"h":15,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":934443,"rd":0,"tx":"间歇后的特殊现象（8.1 重头戏）：明明已经熟练掌握的技能，为什么暂停或中场休息回来突然不会打了？","fs":12,"lh":1.25},{"t":"rectangle","x":40,"y":413.8,"w":2080,"h":257.8,"sc":"#5f3dc4","bg":"#faf8ff","sw":2,"ss":"dashed","r":1,"sd":1061147,"rd":1},{"t":"rectangle","x":56,"y":399.8,"w":1099,"h":31,"sc":"#5f3dc4","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1069066,"rd":1},{"t":"text","x":68,"y":403.8,"w":1075,"h":23,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1076985,"rd":0,"tx":"第二层（8.1 热身损耗专题）：五大案例(陈梦/樊振东/德约) · 亚当斯5天转盘实验 · 定势假说(运动区兴奋性) · 非利手与月亮球对策","fs":17,"lh":1.3},{"t":"rectangle","x":65,"y":451.8,"w":680,"h":197.8,"sc":"#5f3dc4","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":942362,"rd":1},{"t":"rectangle","x":67,"y":453.8,"w":676,"h":35.5,"sc":"transparent","bg":"#f3f0ff","sw":1,"ss":"solid","r":0,"sd":950281,"rd":1},{"t":"line","x":73,"y":489.4,"w":664,"h":1,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":958200,"rd":1,"pts":[[0,0.0],[664,0.0]],"sa":null,"ea":null},{"t":"text","x":78,"y":460.2,"w":483,"h":20,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":966119,"rd":0,"tx":"③ 热身损耗界定 & 课堂五大经典赛场案例（陈梦 · 樊振东 · 德约）","fs":15,"lh":1.3},{"t":"text","x":78,"y":496.5,"w":504,"h":144,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":974038,"rd":0,"tx":"• 标准定义：已经掌握的运动技能，在间歇后不能立刻恢复到原有表现水平的\n  特殊运动成绩下降现象，叫【热身损耗（warm-up decrement）】。\n• PPT ＋ 录音五大鲜活赛场实例：\n  1. 网球刚上场前几拍平淡，最精彩球往往出现在后面越打越上劲时；\n  2. 足球中场休息完，下半场刚上去总有一段达不到上半场末水平；\n  3. 樊振东巴黎奥运对张本智和开局 0:2 慢热落后，随后渐入佳境大逆转；\n  4. ★陈梦决胜局 5:1 领先萨马拉，对手叫暂停后陈梦急转直下 2:3 惜败；\n  5. ★德约科维奇遇对手势不可挡时常叫耗时长（包扎冰敷）的【医疗暂停】逆转。","fs":13,"lh":1.38},{"t":"rectangle","x":770,"y":451.8,"w":650,"h":197.8,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":981957,"rd":1},{"t":"rectangle","x":772,"y":453.8,"w":646,"h":35.5,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":989876,"rd":1},{"t":"line","x":778,"y":489.4,"w":634,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":99795,"rd":1,"pts":[[0,0.0],[634,0.0]],"sa":null,"ea":null},{"t":"text","x":783,"y":460.2,"w":442,"h":20,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1005714,"rd":0,"tx":"④ 亚当斯 5 天转盘追踪实验 & 「定势假说」（运动区兴奋性）","fs":15,"lh":1.3},{"t":"text","x":783,"y":496.5,"w":513,"h":144,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1013633,"rd":0,"tx":"• 实验室实证——亚当斯（Adams, 1952, 1961）5 天转盘追踪实验（图 7-4）：\n  一大组被试连练 5 天、每天 30 次、每次 30 秒。每天内成绩随练习上升（如\n  第 1 天末升至 7 分），但隔天再来开头立刻掉到 6 分，每天间歇后重练都掉分。\n• 为什么会发生热身损耗？（PPT L21_s08 两种解释对比）：\n  - 解释 1【遗忘】：认为休息期发生了原技能遗忘 ➔ 难解释陈梦等顶尖选手；\n  - 解释 2【★定势假说（主流公认）】：由暂时性的内部状态或定势受损受阻引\n    起，与【中枢神经运动区（顶叶/运动皮层）的兴奋性】有关——暂停使运动\n    皮层刚积累好的最佳兴奋性下降，重新上场需再打几拍才能把兴奋性拉回。","fs":13,"lh":1.38},{"t":"rectangle","x":1445,"y":451.8,"w":650,"h":197.8,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1021552,"rd":1},{"t":"rectangle","x":1447,"y":453.8,"w":646,"h":35.5,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":1029471,"rd":1},{"t":"line","x":1453,"y":489.4,"w":634,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1037390,"rd":1,"pts":[[0,0.0],[634,0.0]],"sa":null,"ea":null},{"t":"text","x":1458,"y":460.2,"w":448,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1045309,"rd":0,"tx":"⑤ 热身损耗三大实战策略（非利手热身 · 暂停与月亮球破定势）","fs":15,"lh":1.3},{"t":"text","x":1458,"y":496.5,"w":477,"h":144,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1053228,"rd":0,"tx":"• I. 认真做专项化准备活动：心理学上热身不只防肌肉肌腱粘连，更能拉高\n  中枢神经运动区兴奋性；动作结构、频率应尽量与正式比赛动作技能相似。\n• II. 间歇期巧用【非利手、非利脚】热身：如右手乒乓球手一直拿右利手热身\n  易肌肉疲劳，改用左（非利）手做专项热身，既防利手疲劳又保运动区兴奋！\n• III. 主动打乱势不可挡对手的定势：果断叫暂停、故意拍球推迟发球；\n  ★录音实战绝招（无暂停权时）：网球对手抽球手感火热时挑高慢【月亮球】\n  到超远底线，羽毛球（如林丹比赛）互抽时突然【吊球】，迫使对手没法继续\n  发力猛抽，瞬间打破对方极佳定势！","fs":13,"lh":1.38},{"t":"arrow","x":1080,"y":671.6,"w":1,"h":56.0,"sc":"#2f9e44","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1084904,"rd":1,"pts":[[0,0.0],[0,56.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":761.0,"y":686.6,"w":638,"h":21,"sc":"#2f9e44","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1092823,"rd":1},{"t":"text","x":767.0,"y":689.6,"w":626,"h":15,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1100742,"rd":0,"tx":"拉长时间尺度（8.2 长时运动记忆）：几个月甚至几年不练，为什么骑车游泳忘不掉，外语、标枪与网球却忘光？","fs":12,"lh":1.25},{"t":"rectangle","x":40,"y":727.6,"w":2080,"h":241.8,"sc":"#2f9e44","bg":"#f6fef8","sw":2,"ss":"dashed","r":1,"sd":1187851,"rd":1},{"t":"rectangle","x":56,"y":713.6,"w":1070,"h":31,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1195770,"rd":1},{"t":"text","x":68,"y":717.6,"w":1046,"h":23,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1203689,"rd":0,"tx":"第三层（8.2 长时运动记忆与遗忘积极作用）：连续vs分立保持实验 · 外语与武术追问 · 高原体能vs苏炳添改步法 · 记正确忘错误","fs":17,"lh":1.3},{"t":"rectangle","x":65,"y":765.6,"w":1215,"h":179.8,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1108661,"rd":1},{"t":"rectangle","x":67,"y":767.6,"w":1211,"h":35.5,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1116580,"rd":1},{"t":"line","x":73,"y":803.1,"w":1199,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1124499,"rd":1,"pts":[[0,0.0],[1199,0.0]],"sa":null,"ea":null},{"t":"text","x":78,"y":774.1,"w":636,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1132418,"rd":0,"tx":"⑥ 8.2 连续 vs 分立技能长时记忆 · 外语与武术两问 · 国家队高原练体能 vs 改步法思辨","fs":15,"lh":1.3},{"t":"text","x":78,"y":810.3,"w":919,"h":126,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1140337,"rd":0,"tx":"• 连续技能（无明确起止，重复韵律持续数分钟，如骑车/游泳/跑步/滑冰）vs 分立技能（有明确起止且极短暂，如网球发球/标枪/踢球/扣球）：\n  - 连续技能极耐忘：弗里什曼等三维追踪实验（图 7-6）隔【9、12、24 个月】几乎无差异（2 年组仅第 1 次略生，第 2 次即恢复）；\n  - 分立技能极易忘：纽曼等开关实验（图 7-8）隔【1 分/20 分/2 天/7 周/1 年】差距悬殊，1 年近乎归零（王老师小学标枪全校第一退化例、\n    同事“学网球 5 年每年只练 1 次每次从零重教”例；新学武术套路 3 个月不练就忘亦因属串联分立动作且初学巩固不足）。\n• 为何 3 年不碰外语（大二四级单词忘光例）忘大半，3 年不游泳仍会？① 日常语言干扰极多而水中动作干扰少；② 运动靠视听触平衡动觉多通道编码。\n• ★录音深度思辨：连续技能忘不掉，孙杨等游泳/长跑国家队为何天天泡泳池、上【高原训练】？练的不是防遗忘，而是【心肺有氧耐力等身体素质】\n  （网球等重在练动作与常看动作视频攒技战术，联动第 7 章；特例：苏炳添、刘翔中途【改步法】时必须重练技能，初期下滑、改顺后突飞猛进）！","fs":13,"lh":1.38},{"t":"rectangle","x":1310,"y":765.6,"w":785,"h":161.8,"sc":"#c92a2a","bg":"#fff5f5","sw":2,"ss":"solid","r":1,"sd":1148256,"rd":1},{"t":"rectangle","x":1312,"y":767.6,"w":781,"h":35.5,"sc":"transparent","bg":"#ffc9c9","sw":1,"ss":"solid","r":0,"sd":1156175,"rd":1},{"t":"line","x":1318,"y":803.1,"w":769,"h":1,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1164094,"rd":1,"pts":[[0,0.0],[769,0.0]],"sa":null,"ea":null},{"t":"text","x":1323,"y":774.1,"w":527,"h":20,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1172013,"rd":0,"tx":"📝 遗忘积极作用压轴金句 & 备注（考纲边界 · 《心理学报》样本量彩蛋）","fs":15,"lh":1.3},{"t":"text","x":1323,"y":810.3,"w":725,"h":108,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1179932,"rd":0,"tx":"• ★注意遗忘的积极作用（PPT L21_s13 & s15）：记忆与遗忘是一体两面——① 选择最重要事件加以记忆是智力发展的\n  表现；② 筛选信息、遗忘冗余干扰是积极作用；③ 压轴金句：【动作技能提高＝记忆积极因素(正确动作)＋遗忘消极\n  因素(错误动作)的过程】！\n• 📌 复习边界与科研彩蛋：本版已整合第 21 课全部 PPT 与 55 分钟完整录音。课末答疑王老师点明认知神经实验控制\n  个体差异靠「严控同质性＋大样本（《心理学报》要求 ≥50 人）」。旧版课本里的前摄干扰、运动表象与象棋组块在\n  本章 PPT 未单列，按“只考新教材与 PPT 交集”原则抓牢上述主线即可。","fs":13,"lh":1.38}];
+    let scale = 0.48, ox = 16, oy = 12, drag = false, lx = 0, ly = 0;
+    const vp = document.getElementById('vp'), cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+    const MAX_X = 2160, MAX_Y = 1010;
+
+    function jit(v, s, a) { const h = Math.sin(s * 12.9898) * 43758.5453; return v + ((h - Math.floor(h)) - 0.5) * a; }
+    function rrect(x, y, w, h, r) {
+      const d = Math.min(r, w/2, h/2);
+      ctx.beginPath(); ctx.moveTo(x+d, y); ctx.arcTo(x+w, y, x+w, y+h, d); ctx.arcTo(x+w, y+h, x, y+h, d); ctx.arcTo(x, y+h, x, y, d); ctx.arcTo(x, y, x+w, y, d); ctx.closePath();
+    }
+    function fitView() {
+      const r = vp.getBoundingClientRect();
+      scale = Math.min((r.width - 24) / MAX_X, (r.height - 24) / MAX_Y);
+      ox = (r.width - MAX_X * scale) / 2;
+      oy = Math.max(8, (r.height - MAX_Y * scale) / 2);
+      draw();
+    }
+    function focusZone(zx, zy, zw, zh) {
+      const r = vp.getBoundingClientRect();
+      scale = Math.min(1.4, Math.min((r.width - 40) / zw, (r.height - 40) / zh));
+      ox = (r.width - zw * scale) / 2 - zx * scale;
+      oy = (r.height - zh * scale) / 2 - zy * scale;
+      draw();
+    }
+    function zoomBy(f, cx, cy) {
+      const r = vp.getBoundingClientRect();
+      const px = cx !== undefined ? cx : r.width / 2;
+      const py = cy !== undefined ? cy : r.height / 2;
+      const ns = Math.min(2.6, Math.max(0.25, scale * f));
+      ox = px - (px - ox) * (ns / scale);
+      oy = py - (py - oy) * (ns / scale);
+      scale = ns;
+      draw();
+    }
+    function draw() {
+      const r = vp.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+      cv.width = r.width * dpr; cv.height = r.height * dpr;
+      cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
+      document.getElementById('zl').textContent = Math.round(scale * 100) + '%';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, r.width, r.height);
+      ctx.save(); ctx.translate(ox, oy); ctx.scale(scale, scale);
+      ctx.fillStyle = '#e9ecef';
+      for (let gx = 0; gx < MAX_X; gx += 24) for (let gy = 0; gy < MAX_Y; gy += 24) ctx.fillRect(gx-0.8, gy-0.8, 1.6, 1.6);
+      for (const el of ELS) {
+        ctx.save();
+        if (el.t === 'rectangle') {
+          const rad = el.rd ? Math.min(10, Math.min(el.w, el.h)*0.15) : 0;
+          if (el.bg && el.bg !== 'transparent') { ctx.fillStyle = el.bg; rrect(el.x, el.y, el.w, el.h, rad); ctx.fill(); }
+          if (el.sc && el.sc !== 'transparent') {
+            ctx.strokeStyle = el.sc; ctx.lineWidth = el.sw; ctx.setLineDash(el.ss === 'dashed' ? [8,6] : []);
+            rrect(el.x, el.y, el.w, el.h, rad); ctx.stroke();
+            if (el.r > 0 && el.ss === 'solid') { ctx.globalAlpha = 0.5; ctx.lineWidth = el.sw*0.65; rrect(jit(el.x,el.sd,1.2), jit(el.y,el.sd+1,1.2), jit(el.w,el.sd+2,1.2), jit(el.h,el.sd+3,1.2), rad); ctx.stroke(); }
+          }
+        } else if (el.t === 'line' || el.t === 'arrow') {
+          ctx.strokeStyle = el.sc; ctx.lineWidth = el.sw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.setLineDash(el.ss === 'dashed' ? [7,5] : []);
+          ctx.beginPath(); ctx.moveTo(el.x+el.pts[0][0], el.y+el.pts[0][1]);
+          for (let i=1; i<el.pts.length; i++) ctx.lineTo(el.x+el.pts[i][0], el.y+el.pts[i][1]);
+          ctx.stroke();
+          if (el.t === 'arrow' && el.ea === 'arrow') {
+            const n = el.pts.length, x1 = el.x+el.pts[n-2][0], y1 = el.y+el.pts[n-2][1], x2 = el.x+el.pts[n-1][0], y2 = el.y+el.pts[n-1][1];
+            const a = Math.atan2(y2-y1, x2-x1); ctx.setLineDash([]);
+            ctx.beginPath(); ctx.moveTo(x2-11*Math.cos(a-0.48), y2-11*Math.sin(a-0.48)); ctx.lineTo(x2, y2); ctx.lineTo(x2-11*Math.cos(a+0.48), y2-11*Math.sin(a+0.48)); ctx.stroke();
+          }
+        } else if (el.t === 'text') {
+          ctx.fillStyle = el.sc; ctx.font = `500 ${el.fs}px "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif`; ctx.textBaseline = 'top';
+          const ls = el.tx.split('\n'), st = el.fs * (el.lh || 1.35);
+          for (let i=0; i<ls.length; i++) ctx.fillText(ls[i], el.x, el.y + i*st + 1);
+        }
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+    function exportEx() {
+      const els = ELS.map((e, i) => {
+        const b = { id:`el_${i+100}`, type:e.t, x:e.x, y:e.y, width:e.w, height:e.h, angle:0, strokeColor:e.sc, backgroundColor:e.bg, fillStyle:"solid", strokeWidth:e.sw, strokeStyle:e.ss, roughness:e.r, opacity:100, groupIds:[], frameId:null, roundness:e.rd?{type:e.t==='rectangle'?3:2}:null, seed:e.sd, version:1, versionNonce:e.sd+17, isDeleted:false, boundElements:[], updated:1763313600000, link:null, locked:false };
+        if (e.t==='text') Object.assign(b, { text:e.tx, fontSize:e.fs, fontFamily:1, textAlign:"left", verticalAlign:"top", containerId:null, originalText:e.tx, lineHeight:e.lh||1.35 });
+        else if (e.t==='line'||e.t==='arrow') Object.assign(b, { points:e.pts, lastCommittedPoint:null, startBinding:null, endBinding:null, startArrowhead:e.sa||null, endArrowhead:e.ea||null });
+        return b;
+      });
+      const blob = new Blob([JSON.stringify({ type:"excalidraw", version:2, source:"https://excalidraw.com", elements:els, appState:{gridSize:null,viewBackgroundColor:"#ffffff"}, files:{} }, null, 2)], {type:"application/json"});
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "运动心理学-第8章运动活动的记忆过程-全图总览.excalidraw"; a.click();
+    }
+    vp.addEventListener('mousedown', e => { drag=true; lx=e.clientX; ly=e.clientY; });
+    window.addEventListener('mousemove', e => { if(!drag) return; ox+=e.clientX-lx; oy+=e.clientY-ly; lx=e.clientX; ly=e.clientY; draw(); });
+    window.addEventListener('mouseup', () => drag=false);
+    vp.addEventListener('wheel', e => { e.preventDefault(); const r=vp.getBoundingClientRect(); zoomBy(e.deltaY<0?1.12:1/1.12, e.clientX-r.left, e.clientY-r.top); }, {passive:false});
+    window.addEventListener('resize', fitView);
+    window.addEventListener('themechange', draw);
+    setTimeout(fitView, 30);
+  
+    // Touch pan, two-finger pinch-zoom & ?zone=N / ?style=s1|s2 URL deep-linking
+    (function(){
+      const el = document.getElementById('vp') || document.getElementById('viewport');
+      if (el) {
+        let tMode = 0, tx = 0, ty = 0, startDist = 0;
+        function dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+        function mid(t, r) { return [(t[0].clientX + t[1].clientX)/2 - r.left, (t[0].clientY + t[1].clientY)/2 - r.top]; }
+        el.addEventListener('touchstart', e => {
+          if (e.touches.length === 1) { tMode = 1; tx = e.touches[0].clientX; ty = e.touches[0].clientY; }
+          else if (e.touches.length === 2) { tMode = 2; startDist = dist(e.touches); }
+        }, {passive: false});
+        el.addEventListener('touchmove', e => {
+          e.preventDefault();
+          if (tMode === 1 && e.touches.length === 1) {
+            const dx = e.touches[0].clientX - tx, dy = e.touches[0].clientY - ty;
+            tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+            ox += dx; oy += dy; draw();
+          } else if (tMode === 2 && e.touches.length === 2) {
+            const nd = dist(e.touches);
+            if (startDist > 5) {
+              const f = nd / startDist; startDist = nd;
+              const r = el.getBoundingClientRect(), [cx, cy] = mid(e.touches, r);
+              if (typeof zoomBy === 'function') { zoomBy(f, cx, cy); }
+              else if (typeof sc !== 'undefined') {
+                const ns = Math.min(2.8, Math.max(0.25, sc * f));
+                ox = cx - (cx - ox) * (ns / sc); oy = cy - (cy - oy) * (ns / sc); sc = ns; draw();
+              }
+            }
+          }
+        }, {passive: false});
+        el.addEventListener('touchend', () => { tMode = 0; });
+      }
+      // Auto-focus target zone or style from URL query (?zone=1 or ?style=s2)
+      setTimeout(() => {
+        const params = new URLSearchParams(location.search);
+        const st = params.get('style');
+        if (st && typeof sw === 'function') sw(st);
+        const zn = params.get('zone');
+        if (zn !== null) {
+          const zBtns = Array.from(document.querySelectorAll('button[onclick^="focusZone"]'));
+          const idx = parseInt(zn, 10) - 1;
+          if (zBtns[idx]) {
+            zBtns.forEach(b => b.classList.remove('active-zone'));
+            zBtns[idx].classList.add('active-zone');
+            zBtns[idx].click();
+          }
+        } else if (window.innerWidth < 640) {
+          // On narrow mobile portrait screens, default focus first layer so text is immediately legible!
+          const zBtns = Array.from(document.querySelectorAll('button[onclick^="focusZone"]'));
+          if (zBtns[0] && !params.has('overview')) { zBtns[0].click(); }
+        }
+      }, 60);
+    })();
+
+  </script>
+</body>
+</html>
