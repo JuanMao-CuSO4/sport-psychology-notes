@@ -2,7 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>第六章《运动员的人格特征》｜双画风切换白板</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <style>
     :root {
       --background: #f8fafc; --foreground: #0f172a; --card: #ffffff;
@@ -24,36 +25,34 @@
       padding: 6px 10px; display: flex; flex-wrap: wrap; align-items: center;
       justify-content: space-between; gap: 6px; font-size: 12px; flex-shrink: 0;
     }
-    body > div > div:first-child > div {
-      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
-    }
+    body > div > div:first-child > div { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     button {
       font-family: inherit; font-size: 12px; line-height: 1.25; white-space: nowrap;
       padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border);
       background: var(--card); color: var(--foreground); cursor: pointer; font-weight: 500;
     }
     button:hover { background: #f1f5f9; }
-    button.bg-\[var\(--primary\)\], button.active-zone {
+    button.active-btn, button.active-zone {
       background: var(--primary) !important; color: var(--primary-foreground) !important;
       border-color: var(--primary) !important; font-weight: 600;
     }
-    button.bg-\[var\(--secondary\)\] {
+    button.sec-btn {
       background: var(--secondary) !important; color: var(--secondary-foreground) !important;
       border-color: #bfdbfe !important; font-weight: 600;
     }
-    #vp, #viewport {
-      position: relative; width: 100%; flex: 1; min-height: 0; height: auto !important;
+    #vp {
+      position: relative; width: 100%; flex: 1; min-height: 0;
       border-radius: 10px; border: 1px solid var(--border); background: #ffffff;
       overflow: hidden; cursor: grab; touch-action: none;
     }
-    #vp:active, #viewport:active { cursor: grabbing; }
-    #vp > div, #viewport > div {
+    #vp:active { cursor: grabbing; }
+    #vp > .tip {
       position: absolute; bottom: 8px; left: 8px; right: 8px; width: fit-content; max-width: calc(100% - 16px);
       padding: 4px 9px; border-radius: 7px; background: rgba(255,255,255,0.92);
       border: 1px solid var(--border); font-size: 11px; color: var(--muted-foreground);
       pointer-events: none;
     }
-    #zl, #zoom-label { font-family: ui-monospace, monospace; min-width: 40px; text-align: center; color: var(--muted-foreground); }
+    #zl { font-family: ui-monospace, monospace; min-width: 42px; text-align: center; color: var(--muted-foreground); }
     @media (max-width: 680px) {
       body { padding: 5px; }
       body > div { gap: 5px; }
@@ -64,101 +63,105 @@
       body > div > div:first-child::-webkit-scrollbar { display: none; }
       body > div > div:first-child > div { flex-wrap: nowrap; flex-shrink: 0; }
       button { padding: 4px 8px; font-size: 11.5px; }
-      #vp > div, #viewport > div { font-size: 10.5px; padding: 3px 7px; }
+      #vp > .tip { font-size: 10.5px; padding: 3px 7px; }
     }
   </style>
 </head>
-<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0 select-none">
-  <div class="py-1.5 space-y-2">
-    <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[var(--card-border)] text-xs">
-      <div class="flex items-center gap-1.5">
-        <button id="b-s1" onclick="sw('s1')" class="px-2.5 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
-          画风 1：单点深挖风（摩根心理健康模式 × POMS「冰山图像」）
-        </button>
-        <button id="b-s2" onclick="sw('s2')" class="px-2.5 py-1 rounded-md font-semibold border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-          画风 2：全章一图风（四步追问推导图）
-        </button>
+<body>
+  <div>
+    <div>
+      <div>
+        <button id="b-s1" onclick="sw('s1')" class="active-btn">画风 1：POMS 紫红虚线冰山与交互卡</button>
+        <button id="b-s2" onclick="sw('s2')">画风 2：三步自然推导图</button>
       </div>
-      <div class="flex items-center gap-1.5">
-        <button onclick="fit()" class="px-2 py-0.5 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">适配</button>
-        <button onclick="dl()" class="px-2.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium hover:opacity-90">⬇ 导出 .excalidraw</button>
+      <div>
+        <button onclick="zoomBy(1.2)">＋</button>
+        <span id="zl">100%</span>
+        <button onclick="zoomBy(1/1.2)">－</button>
+        <button onclick="fit()">适配</button>
+        <button onclick="dl()" class="sec-btn">⬇ 导出 .excalidraw</button>
       </div>
     </div>
-    <div id="vp" class="w-full h-[375px] rounded-lg border border-[var(--card-border)] overflow-hidden cursor-grab active:cursor-grabbing">
+    <div id="vp">
       <canvas id="cv"></canvas>
+      <div class="tip">💡 单指/鼠标拖拽 · 双指/滚轮缩放 · 顶部切换双画风</div>
     </div>
   </div>
   <script>
     const DATA = {
-      s1: {"w":1685,"h":497,"name":"第6章人格特征_画风1_冰山图像与交互作用卡.excalidraw","els":[{"t":"text","x":50,"y":28,"w":724,"h":30,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":791901,"rd":0,"tx":"优秀运动员的心理面貌长什么样？—— 摩根心理健康模式与「冰山图像」","fs":22,"lh":1.35},{"t":"text","x":50,"y":60,"w":609,"h":18,"sc":"#6c757d","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":799820,"rd":0,"tx":"一句话抓核心：成功运动员普遍「高活力、高外向」，其余焦虑、紧张、抑郁、疲劳等消极指标均较低","fs":13,"lh":1.35},{"t":"rectangle","x":50,"y":102,"w":435,"h":107.8,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":807739,"rd":1},{"t":"rectangle","x":52,"y":104,"w":431,"h":35.5,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":815658,"rd":1},{"t":"line","x":58,"y":139.6,"w":419,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":823577,"rd":1,"pts":[[0,0.0],[419,0.0]],"sa":null,"ea":null},{"t":"text","x":63,"y":110.5,"w":267,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":831496,"rd":0,"tx":"① 摩根心理健康模式（积极心理图像）","fs":15,"lh":1.3},{"t":"text","x":63,"y":146.7,"w":294,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":839415,"rd":0,"tx":"• 较高指标：活力 ↑ 、外向* ↑\n• 较低指标：状态焦虑、特质焦虑*、神经质*，\n  以及紧张、抑郁、气愤、疲劳、困惑 均较低 ↓","fs":13,"lh":1.38},{"t":"rectangle","x":50,"y":298,"w":435,"h":107.8,"sc":"#d9480f","bg":"#fffcf8","sw":2,"ss":"solid","r":1,"sd":847334,"rd":1},{"t":"rectangle","x":52,"y":300,"w":431,"h":35.5,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":855253,"rd":1},{"t":"line","x":58,"y":335.6,"w":419,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":863172,"rd":1,"pts":[[0,0.0],[419,0.0]],"sa":null,"ea":null},{"t":"text","x":63,"y":306.4,"w":339,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":871091,"rd":0,"tx":"② 单看人格为什么不够？（第 8 课交互作用观）","fs":15,"lh":1.3},{"t":"text","x":63,"y":342.7,"w":377,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":879010,"rd":0,"tx":"• 课上公式：人格＋情境 ➔ 共同影响行为（如训练 vs 决赛）\n• 分析表现须同时看：人格因素、情境因素、\n  个人与环境的交互作用，以及身体能力与运动技能","fs":13,"lh":1.38},{"t":"arrow","x":267.5,"y":209.8,"w":1,"h":88.2,"sc":"#d9480f","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":886929,"rd":1,"pts":[[0.0,0.0],[0.0,88.2]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":211.5,"y":240.9,"w":112,"h":21,"sc":"#d9480f","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":894848,"rd":1},{"t":"text","x":217.5,"y":243.9,"w":100,"h":15,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":902767,"rd":0,"tx":"但单看人格够吗？","fs":12,"lh":1.25},{"t":"rectangle","x":580,"y":102,"w":545,"h":355,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":910686,"rd":1},{"t":"rectangle","x":582,"y":104,"w":541,"h":34,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":918605,"rd":1},{"t":"line","x":588,"y":138,"w":529,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":926524,"rd":1,"pts":[[0,0],[529,0]],"sa":null,"ea":null},{"t":"text","x":594,"y":110,"w":366,"h":21,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":934443,"rd":0,"tx":"③ POMS 心境状态「冰山图像」（第 7/8 课核心图）","fs":15,"lh":1.35},{"t":"arrow","x":638,"y":346,"w":1,"h":190,"sc":"#495057","bg":"transparent","sw":1.5,"ss":"solid","r":1,"sd":942362,"rd":1,"pts":[[0,0],[0,-190]],"sa":null,"ea":"arrow"},{"t":"arrow","x":638,"y":346,"w":448,"h":1,"sc":"#495057","bg":"transparent","sw":1.5,"ss":"solid","r":1,"sd":950281,"rd":1,"pts":[[0,0],[448,0]],"sa":null,"ea":"arrow"},{"t":"text","x":594,"y":156,"w":30,"h":30,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":958200,"rd":0,"tx":"T分数\n 70","fs":11,"lh":1.35},{"t":"text","x":602,"y":242,"w":23,"h":30,"sc":"#868e96","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":966119,"rd":0,"tx":"50\n常模","fs":11,"lh":1.35},{"t":"text","x":608,"y":320,"w":13,"h":15,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":974038,"rd":0,"tx":"35","fs":11,"lh":1.35},{"t":"line","x":638,"y":250,"w":440,"h":1,"sc":"#adb5bd","bg":"transparent","sw":1.5,"ss":"dashed","r":0,"sd":981957,"rd":1,"pts":[[0,0],[440,0]],"sa":null,"ea":null},{"t":"text","x":666,"y":353,"w":25,"h":17,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":989876,"rd":0,"tx":"紧张","fs":12,"lh":1.35},{"t":"text","x":740,"y":353,"w":25,"h":17,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":997795,"rd":0,"tx":"抑郁","fs":12,"lh":1.35},{"t":"text","x":814,"y":353,"w":25,"h":17,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1005714,"rd":0,"tx":"气愤","fs":12,"lh":1.35},{"t":"text","x":890,"y":353,"w":32,"h":17,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1013633,"rd":0,"tx":"★活力","fs":12,"lh":1.35},{"t":"text","x":968,"y":353,"w":25,"h":17,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1021552,"rd":0,"tx":"疲劳","fs":12,"lh":1.35},{"t":"text","x":1042,"y":353,"w":25,"h":17,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1029471,"rd":0,"tx":"困惑","fs":12,"lh":1.35},{"t":"line","x":680,"y":245,"w":374,"h":14,"sc":"#1971c2","bg":"transparent","sw":2,"ss":"dashed","r":0,"sd":1037390,"rd":1,"pts":[[0,0],[74,-3],[148,4],[226,10],[300,-4],[374,1]],"sa":null,"ea":null},{"t":"text","x":962,"y":222,"w":116,"h":15,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1045309,"rd":0,"tx":"不成功的运动员(平缓)","fs":11,"lh":1.35},{"t":"line","x":680,"y":292,"w":374,"h":130,"sc":"#5f3dc4","bg":"transparent","sw":3.5,"ss":"solid","r":1,"sd":1053228,"rd":1,"pts":[[0,0],[74,8],[148,-6],[226,-122],[300,-2],[374,4]],"sa":null,"ea":null},{"t":"text","x":852,"y":148,"w":145,"h":17,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1061147,"rd":0,"tx":"成功的运动员：活力高峰↑","fs":12,"lh":1.35},{"t":"text","x":596,"y":378,"w":507,"h":35,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1069066,"rd":0,"tx":"成功运动员（紫色实线）只在「活力」处高高突起成唯一高峰，其余 5 项均低，状如冰山；\n不成功运动员（蓝色虚线）活力不高、消极心境偏高，整条曲线较为平缓。","fs":12,"lh":1.42},{"t":"rectangle","x":1205,"y":190,"w":440,"h":128.4,"sc":"#c92a2a","bg":"#fff5f5","sw":2,"ss":"solid","r":1,"sd":1076985,"rd":1},{"t":"rectangle","x":1207,"y":192,"w":436,"h":36.9,"sc":"transparent","bg":"#ffc9c9","sw":1,"ss":"solid","r":0,"sd":1084904,"rd":1},{"t":"line","x":1213,"y":228.9,"w":424,"h":1,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1092823,"rd":1,"pts":[[0,0.0],[424,0.0]],"sa":null,"ea":null},{"t":"text","x":1219,"y":199.1,"w":56,"h":20,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1100742,"rd":0,"tx":"📝 备注","fs":15,"lh":1.3},{"t":"text","x":1219,"y":236.6,"w":393,"h":72,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1108661,"rd":0,"tx":"摩根模式里只有带*的外向、特质焦虑、神经质属于心理特质，\n而 POMS 测的其实是随状态波动的「心境」（正文虽提低焦虑，\n但横轴只列上述 6 项）；如老师课上所强调，冰山图只是群体\n典型趋势而非夺冠标准，一次心境测量也不能替代完整人格评价。","fs":13,"lh":1.38},{"t":"arrow","x":485,"y":155.9,"w":95,"h":1,"sc":"#2f9e44","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1116580,"rd":1,"pts":[[0,0.0],[95,0.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":489.0,"y":134.9,"w":87,"h":21,"sc":"#2f9e44","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":1124499,"rd":1},{"t":"text","x":495.0,"y":137.9,"w":75,"h":15,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1132418,"rd":0,"tx":"画成心境曲线","fs":12,"lh":1.25},{"t":"arrow","x":1125,"y":254.2,"w":80,"h":1,"sc":"#c92a2a","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1140337,"rd":1,"pts":[[0,0.0],[80,0.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":1146.5,"y":233.2,"w":37,"h":21,"sc":"#c92a2a","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":1148256,"rd":1},{"t":"text","x":1152.5,"y":236.2,"w":25,"h":15,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1156175,"rd":0,"tx":"备注","fs":12,"lh":1.25}]},
-      s2: {"w":1590,"h":532,"name":"第6章人格特征_画风2_全章四问推导图.excalidraw","els":[{"t":"text","x":50,"y":26,"w":518,"h":30,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":791901,"rd":0,"tx":"第六章《运动员的人格特征》—— 四步追问推导全图","fs":22,"lh":1.35},{"t":"rectangle","x":50,"y":76,"w":610,"h":105.2,"sc":"#5f3dc4","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":799820,"rd":1},{"t":"rectangle","x":52,"y":78,"w":606,"h":34.2,"sc":"transparent","bg":"#f3f0ff","sw":1,"ss":"solid","r":0,"sd":807739,"rd":1},{"t":"line","x":58,"y":112.2,"w":594,"h":1,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":815658,"rd":1,"pts":[[0,0.0],[594,0.0]],"sa":null,"ea":null},{"t":"text","x":62,"y":83.8,"w":431,"h":20,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":823577,"rd":0,"tx":"第 1 问：讲完「动机」，为什么还要研究更稳定的「人格」？","fs":15,"lh":1.3},{"t":"text","x":62,"y":118.8,"w":492,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":831496,"rd":0,"tx":"• 人格：个人独特的内在动力组织及其相应的行为模式（气质、性格、自我调控）\n• 三大特征：独特性 · 稳定性 · 统合性\n• 特质(Trait)是测量最小单位（跨情境一致+跨时间稳定）；测验多源于特质学派","fs":13,"lh":1.38},{"t":"rectangle","x":790,"y":76,"w":760,"h":105.2,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":839415,"rd":1},{"t":"rectangle","x":792,"y":78,"w":756,"h":34.2,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":847334,"rd":1},{"t":"line","x":798,"y":112.2,"w":744,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":855253,"rd":1,"pts":[[0,0.0],[744,0.0]],"sa":null,"ea":null},{"t":"text","x":802,"y":83.8,"w":447,"h":20,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":863172,"rd":0,"tx":"第 2 问：看不见摸不着的人格，是用哪几把「尺子」测出来的？","fs":15,"lh":1.3},{"t":"text","x":802,"y":118.8,"w":531,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":871091,"rd":0,"tx":"• 阿尔伯特(共同/个体特质) ➔ 卡特尔(表面/根源特质, 16PF) ➔ 艾森克(E/N/P, EPQ)\n• 大五 OCEAN(神经质N·外向E·开放O·随和A·意识性C ➔ NEO-PI-R)；意识性不属EPQ\n• 体育专用测验：竞赛焦虑 SCAT（马腾斯） · 心理韧性 SMTQ（希尔德） · 李静量表","fs":13,"lh":1.38},{"t":"arrow","x":660,"y":128.6,"w":130,"h":1,"sc":"#1971c2","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":879010,"rd":1,"pts":[[0,0.0],[130,0.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":675.0,"y":101.6,"w":100,"h":21,"sc":"#1971c2","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":886929,"rd":1},{"t":"text","x":681.0,"y":104.6,"w":88,"h":15,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":894848,"rd":0,"tx":"用什么尺子测？","fs":12,"lh":1.25},{"t":"arrow","x":800,"y":181.2,"w":1,"h":46.0,"sc":"#d9480f","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":902767,"rd":1,"pts":[[0,0.0],[0,46.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":596.5,"y":190.2,"w":407,"h":21,"sc":"#d9480f","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":910686,"rd":1},{"t":"text","x":602.5,"y":193.2,"w":395,"h":15,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":918605,"rd":0,"tx":"第 3 问：人格与运动表现是什么关系？（相关非因果，非强预测指标）","fs":12,"lh":1.25},{"t":"rectangle","x":50,"y":231.2,"w":475,"h":105.2,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":926524,"rd":1},{"t":"rectangle","x":52,"y":233.2,"w":471,"h":34.2,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":934443,"rd":1},{"t":"line","x":58,"y":267.4,"w":459,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":942362,"rd":1,"pts":[[0,0.0],[459,0.0]],"sa":null,"ea":null},{"t":"text","x":62,"y":239.0,"w":238,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":950281,"rd":0,"tx":"① 运动员 vs 非运动员：尚无定论","fs":15,"lh":1.3},{"t":"text","x":62,"y":274.0,"w":423,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":958200,"rd":0,"tx":"• 运动员 vs 一般人：结论「尚无定论」（如石岩测焦虑无显著差异）\n• 摩根「性向假设」：稳定、外向者更倾向选运动并经竞争留存\n• 总观点：能说明部分方差，但绝非预测运动成绩的强有力指标","fs":13,"lh":1.38},{"t":"rectangle","x":555,"y":231.2,"w":480,"h":105.2,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":966119,"rd":1},{"t":"rectangle","x":557,"y":233.2,"w":476,"h":34.2,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":974038,"rd":1},{"t":"line","x":563,"y":267.4,"w":464,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":981957,"rd":1,"pts":[[0,0.0],[464,0.0]],"sa":null,"ea":null},{"t":"text","x":567,"y":239.0,"w":158,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":989876,"rd":0,"tx":"② 不同项目与场上位置","fs":15,"lh":1.3},{"t":"text","x":567,"y":274.0,"w":446,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":997795,"rd":0,"tx":"• 项目例子：网球自主恃强 · 体能外向稳定 · 乒乓活泼好强 · 单板敢为\n• 讨论：高空滑板敢于寻求刺激，但并非所有运动员都是寻求刺激者\n• 场上分工：任务不同特征各异（如排球二传手需结合队友对手组织）","fs":13,"lh":1.38},{"t":"rectangle","x":1065,"y":231.2,"w":485,"h":105.2,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1005714,"rd":1},{"t":"rectangle","x":1067,"y":233.2,"w":481,"h":34.2,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":1013633,"rd":1},{"t":"line","x":1073,"y":267.4,"w":469,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1021552,"rd":1,"pts":[[0,0.0],[469,0.0]],"sa":null,"ea":null},{"t":"text","x":1077,"y":239.0,"w":236,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1029471,"rd":0,"tx":"③ 优秀运动员心理面貌：冰山图像","fs":15,"lh":1.3},{"t":"text","x":1077,"y":274.0,"w":421,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1037390,"rd":0,"tx":"• 摩根心理健康模式：成功者通常「活力和外向较高」，消极指标较低\n• POMS 冰山图像：仅「活力」处形成高峰，其余 5 项均位于低水平\n• 备注：冰山图是群体趋势非夺冠标准，单次测心境不能替代人格评价","fs":13,"lh":1.38},{"t":"arrow","x":800,"y":336.4,"w":1,"h":46.0,"sc":"#2f9e44","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1045309,"rd":1,"pts":[[0,0.0],[0,46.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":617.5,"y":345.4,"w":365,"h":21,"sc":"#2f9e44","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1053228,"rd":1},{"t":"text","x":623.5,"y":348.4,"w":353,"h":15,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1061147,"rd":0,"tx":"第 4 问：人格研究有什么用？80 年代后又转向哪两个新动向？","fs":12,"lh":1.25},{"t":"rectangle","x":50,"y":386.4,"w":730,"h":105.2,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1069066,"rd":1},{"t":"rectangle","x":52,"y":388.4,"w":726,"h":34.2,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1076985,"rd":1},{"t":"line","x":58,"y":422.6,"w":714,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1084904,"rd":1,"pts":[[0,0.0],[714,0.0]],"sa":null,"ea":null},{"t":"text","x":62,"y":394.2,"w":308,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1092823,"rd":0,"tx":"🎯 6.3 两大实际作用：心理选材与心理咨询","fs":15,"lh":1.3},{"t":"text","x":62,"y":429.2,"w":484,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1100742,"rd":0,"tx":"• 心理选材：结合专项关键指标作纵向预测参照（如乒乓球三级队追踪研究）\n• 心理咨询：辅助了解选手心理状况（如 160 名女子柔道运动员心理疲劳研究）\n• 历史转折：80年代后浅层描述研究退出主流（理论匮乏、缺因果、指导有限）","fs":13,"lh":1.38},{"t":"rectangle","x":820,"y":386.4,"w":730,"h":105.2,"sc":"#c92a2a","bg":"#fff5f5","sw":2,"ss":"solid","r":1,"sd":1108661,"rd":1},{"t":"rectangle","x":822,"y":388.4,"w":726,"h":34.2,"sc":"transparent","bg":"#ffc9c9","sw":1,"ss":"solid","r":0,"sd":1116580,"rd":1},{"t":"line","x":828,"y":422.6,"w":714,"h":1,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1124499,"rd":1,"pts":[[0,0.0],[714,0.0]],"sa":null,"ea":null},{"t":"text","x":832,"y":394.2,"w":323,"h":20,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1132418,"rd":0,"tx":"🔬 6.5 两大研究动向（第 8 课 10:17 PPT）","fs":15,"lh":1.3},{"t":"text","x":832,"y":429.2,"w":532,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1140337,"rd":0,"tx":"• ① 重视纵向研究：如 12/15/18 岁追踪以推测因果，须考虑【被试量与追踪时间】\n• ② 采用交互作用观点：人格＋情境共同影响行为（如平时训练 vs 奥运决赛表现不同）\n• 表现四因素：人格因素 ＋ 情境因素 ＋ 二者交互作用 ＋ 身体能力与运动技能","fs":13,"lh":1.38}]}
+      s1: {"w":1664,"h":520,"name":"第6章人格特征_画风1_冰山图像与交互作用卡.excalidraw","els":[{"t":"text","x":44,"y":24,"w":824,"h":29,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":791901,"rd":0,"tx":"第六章《运动员的人格特征》核心卡：POMS 冰山图像（紫红虚线修正版）与交互作用","fs":21,"lh":1.35},{"t":"text","x":44,"y":54,"w":624,"h":18,"sc":"#6c757d","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":799820,"rd":0,"tx":"严格对齐第 7–8 课 PPT P24–P27：成功组为「紫红色虚线」活力一峰独起，不成功组为「深蓝色实线」","fs":13,"lh":1.35},{"t":"rectangle","x":44,"y":92,"w":430,"h":118.2,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":807739,"rd":1},{"t":"rectangle","x":46,"y":94,"w":426,"h":34.2,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":815658,"rd":1},{"t":"line","x":52,"y":128.2,"w":414,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":823577,"rd":1,"pts":[[0,0.0],[414,0.0]],"sa":null,"ea":null},{"t":"text","x":56,"y":99.8,"w":232,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":831496,"rd":0,"tx":"① 摩根积极心理图像（PPT P24）","fs":15,"lh":1.3},{"t":"text","x":56,"y":134.8,"w":301,"h":67,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":839415,"rd":0,"tx":"• 较高指标（2项）：活力 ↑ 、外向* ↑\n• 较低指标：状态焦虑、特质焦虑*、神经质*，\n  以及紧张、抑郁、气愤、疲劳、困惑 均较低 ↓\n• 注意两种因果：好心境促成赢球，或赢球带来好心境","fs":12,"lh":1.38},{"t":"rectangle","x":44,"y":286,"w":430,"h":134.2,"sc":"#d9480f","bg":"#fffcf8","sw":2,"ss":"solid","r":1,"sd":847334,"rd":1},{"t":"rectangle","x":46,"y":288,"w":426,"h":34.2,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":855253,"rd":1},{"t":"line","x":52,"y":322.2,"w":414,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":863172,"rd":1,"pts":[[0,0.0],[414,0.0]],"sa":null,"ea":null},{"t":"text","x":56,"y":293.8,"w":317,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":871091,"rd":0,"tx":"② 单看人格够吗？第 8 课交互作用观（P27）","fs":15,"lh":1.3},{"t":"text","x":56,"y":328.8,"w":277,"h":83,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":879010,"rd":0,"tx":"• 核心等式：人格 ＋ 情境 ➔ 共同影响运动行为\n• 分析表现看四块：人格因素 · 情境因素 ·\n  个人与环境交互作用 · 身体能力与运动技能\n• 实务底线：不能凭“内向”淘汰选材；咨询要追问\n  运动员平时怎样面对失败，看跨情境稳定反应","fs":12,"lh":1.38},{"t":"arrow","x":259.0,"y":210.2,"w":1,"h":75.8,"sc":"#d9480f","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":886929,"rd":1,"pts":[[0.0,0.0],[0.0,75.8]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":209.0,"y":235.1,"w":100,"h":21,"sc":"#d9480f","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":894848,"rd":1},{"t":"text","x":215.0,"y":238.1,"w":88,"h":15,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":902767,"rd":0,"tx":"只看特质不够！","fs":12,"lh":1.25},{"t":"rectangle","x":568,"y":92,"w":560,"h":388,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":910686,"rd":1},{"t":"rectangle","x":570,"y":94,"w":556,"h":34,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":918605,"rd":1},{"t":"line","x":576,"y":128,"w":544,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":926524,"rd":1,"pts":[[0,0],[544,0]],"sa":null,"ea":null},{"t":"text","x":582,"y":100,"w":400,"h":21,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":934443,"rd":0,"tx":"③ POMS 心境状态「冰山图像」（对齐 PPT P25 原线型）","fs":15,"lh":1.35},{"t":"arrow","x":620,"y":350,"w":1,"h":202,"sc":"#495057","bg":"transparent","sw":1.5,"ss":"solid","r":1,"sd":942362,"rd":1,"pts":[[0,0],[0,-202]],"sa":null,"ea":"arrow"},{"t":"arrow","x":620,"y":350,"w":470,"h":1,"sc":"#495057","bg":"transparent","sw":1.5,"ss":"solid","r":1,"sd":950281,"rd":1,"pts":[[0,0],[470,0]],"sa":null,"ea":"arrow"},{"t":"text","x":580,"y":148,"w":13,"h":17,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":958200,"rd":0,"tx":"高","fs":12,"lh":1.35},{"t":"text","x":580,"y":328,"w":13,"h":17,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":966119,"rd":0,"tx":"低","fs":12,"lh":1.35},{"t":"text","x":646,"y":358,"w":25,"h":17,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":974038,"rd":0,"tx":"紧张","fs":12,"lh":1.35},{"t":"text","x":724,"y":358,"w":25,"h":17,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":981957,"rd":0,"tx":"抑郁","fs":12,"lh":1.35},{"t":"text","x":802,"y":358,"w":25,"h":17,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":989876,"rd":0,"tx":"气愤","fs":12,"lh":1.35},{"t":"text","x":880,"y":358,"w":32,"h":17,"sc":"#ae3ec9","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":997795,"rd":0,"tx":"★活力","fs":12,"lh":1.35},{"t":"text","x":960,"y":358,"w":25,"h":17,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1005714,"rd":0,"tx":"疲劳","fs":12,"lh":1.35},{"t":"text","x":1038,"y":358,"w":25,"h":17,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1013633,"rd":0,"tx":"困惑","fs":12,"lh":1.35},{"t":"line","x":660,"y":214,"w":392,"h":74,"sc":"#1864ab","bg":"transparent","sw":2.8,"ss":"solid","r":0,"sd":1021552,"rd":1,"pts":[[0,0],[78,-8],[156,-2],[234,30],[314,30],[392,66]],"sa":null,"ea":null},{"t":"text","x":956,"y":210,"w":125,"h":17,"sc":"#1864ab","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1029471,"rd":0,"tx":"不成功组（深蓝实线）","fs":12,"lh":1.35},{"t":"line","x":660,"y":298,"w":392,"h":142,"sc":"#ae3ec9","bg":"transparent","sw":3.6,"ss":"dashed","r":0,"sd":1037390,"rd":1,"pts":[[0,0],[78,10],[156,-10],[234,-132],[314,-8],[392,6]],"sa":null,"ea":null},{"t":"text","x":816,"y":140,"w":214,"h":17,"sc":"#ae3ec9","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1045309,"rd":0,"tx":"成功组（紫红虚线）：活力一峰独起 ↑","fs":12,"lh":1.35},{"t":"text","x":584,"y":384,"w":446,"h":53,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1053228,"rd":0,"tx":"• 课堂看图口令：直接找「紫红色虚线」——只在「活力」高高突起成冰山！\n• 其余 5 项（紧张、抑郁、气愤、疲劳、困惑）均低；深蓝实线则消极项偏高。\n• 提醒：冰山图是群体典型趋势，不能拿一次测验分数直接认定谁能夺冠。","fs":12,"lh":1.45},{"t":"rectangle","x":1214,"y":152,"w":410,"h":150.2,"sc":"#c92a2a","bg":"#fff5f5","sw":2,"ss":"solid","r":1,"sd":1061147,"rd":1},{"t":"rectangle","x":1216,"y":154,"w":406,"h":33.2,"sc":"transparent","bg":"#ffc9c9","sw":1,"ss":"solid","r":0,"sd":1069066,"rd":1},{"t":"line","x":1222,"y":187.2,"w":394,"h":1,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1076985,"rd":1,"pts":[[0,0.0],[394,0.0]],"sa":null,"ea":null},{"t":"text","x":1226,"y":159.8,"w":222,"h":19,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1084904,"rd":0,"tx":"④ 课堂关键辨析：两个“16”与心境","fs":14,"lh":1.3},{"t":"text","x":1226,"y":193.8,"w":252,"h":100,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1092823,"rd":0,"tx":"• 两个“16”神辨析（第 8 课重磅提醒）：\n  外向性 49 分 vs 51 分在 50 分切两类，\n  实际只差 2 分——MBTI 数「类型」，\n  卡特尔 16PF 数 16 个连续「维度」\n• 带 * 的外向/特质焦虑/神经质属特质，\n  POMS 测的是随状态波动的「心境」","fs":12,"lh":1.38},{"t":"arrow","x":474,"y":151.1,"w":94,"h":1,"sc":"#2f9e44","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1100742,"rd":1,"pts":[[0,0.0],[94,0.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":490.0,"y":130.1,"w":62,"h":21,"sc":"#2f9e44","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":1108661,"rd":1},{"t":"text","x":496.0,"y":133.1,"w":50,"h":15,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1116580,"rd":0,"tx":"画成曲线","fs":12,"lh":1.25},{"t":"arrow","x":1128,"y":227.1,"w":86,"h":1,"sc":"#c92a2a","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1124499,"rd":1,"pts":[[0,0.0],[86,0.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":1152.5,"y":206.1,"w":37,"h":21,"sc":"#c92a2a","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":1132418,"rd":1},{"t":"text","x":1158.5,"y":209.1,"w":25,"h":15,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1140337,"rd":0,"tx":"辨析","fs":12,"lh":1.25}]},
+      s2: {"w":1264,"h":550,"name":"第6章人格特征_画风2_全章四问推导图.excalidraw","els":[{"t":"text","x":44,"y":24,"w":632,"h":30,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":791901,"rd":0,"tx":"第六章《运动员的人格特征》—— 按课堂真实节奏的三步推导图","fs":22,"lh":1.35},{"t":"text","x":44,"y":54,"w":638,"h":18,"sc":"#6c757d","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":799820,"rd":0,"tx":"不硬凑四问：先看人（稳定倾向）➔ 再看分（四套并列模型与测验）➔ 最后看比赛（四观点、冰山与交互）","fs":13,"lh":1.35},{"t":"rectangle","x":44,"y":88,"w":1180,"h":101.2,"sc":"#5f3dc4","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":807739,"rd":1},{"t":"rectangle","x":46,"y":90,"w":1176,"h":34.2,"sc":"transparent","bg":"#f3f0ff","sw":1,"ss":"solid","r":0,"sd":815658,"rd":1},{"t":"line","x":52,"y":124.2,"w":1164,"h":1,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":823577,"rd":1,"pts":[[0,0.0],[1164,0.0]],"sa":null,"ea":null},{"t":"text","x":56,"y":95.8,"w":359,"h":20,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":831496,"rd":0,"tx":"第一步｜先看人：一张庆祝照或摔拍能看出人格吗？","fs":15,"lh":1.3},{"t":"text","x":56,"y":130.8,"w":501,"h":50,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":839415,"rd":0,"tx":"• 夺冠握拳与输球摔拍：单次情绪动作不足以定人格，须看跨时间稳定、跨情境一致的倾向\n• 定义：个人独特的内在动力组织及相应行为模式（包含气质、性格、自我调控）\n• 三大特征：独特性 · 稳定性 · 统合性；「特质（Trait）」是测量人格的最小单元","fs":12,"lh":1.38},{"t":"rectangle","x":44,"y":231.2,"w":1180,"h":118.2,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":847334,"rd":1},{"t":"rectangle","x":46,"y":233.2,"w":1176,"h":34.2,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":855253,"rd":1},{"t":"line","x":52,"y":267.4,"w":1164,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":863172,"rd":1,"pts":[[0,0.0],[1164,0.0]],"sa":null,"ea":null},{"t":"text","x":56,"y":239.0,"w":359,"h":20,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":871091,"rd":0,"tx":"第二步｜再看分：看不见的人格怎么变成维度得分？","fs":15,"lh":1.3},{"t":"text","x":56,"y":274.0,"w":628,"h":67,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":879010,"rd":0,"tx":"• 四套特质模型（并列呈现，非 16→3→5 单线演变）：Allport（共同/个体［首要·中心·次要］）、\n  卡特尔（表面/根源，16PF）、艾森克（EPQ：内外向E·神经质N·精神质P，不含意识性）、大五（OCEAN）\n• 大五记忆锚点：神经质N · 外向性E · 开放性O · 随和/亲和性A · 意识/尽责性C（海岛五人配训练场＋互评）\n• 测验提醒：MBTI 数类型（49 vs 51 一刀切）vs 16PF 数维度；体育专用 SCAT/SMTQ/李静量表互补不替代","fs":12,"lh":1.38},{"t":"rectangle","x":44,"y":391.4,"w":1180,"h":118.2,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":886929,"rd":1},{"t":"rectangle","x":46,"y":393.4,"w":1176,"h":34.2,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":894848,"rd":1},{"t":"line","x":52,"y":427.6,"w":1164,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":902767,"rd":1,"pts":[[0,0.0],[1164,0.0]],"sa":null,"ea":null},{"t":"text","x":56,"y":399.2,"w":375,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":910686,"rd":0,"tx":"第三步｜最后看比赛：人格能挑冠军、能预测输赢吗？","fs":15,"lh":1.3},{"t":"text","x":56,"y":434.2,"w":677,"h":67,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":918605,"rd":0,"tx":"• 成绩四观点：有相关难断因果 · 高手常有别人也有 · 只解释「部分」方差 · 单靠人格难预测比赛表现\n• 摩根 vs 石岩分歧与性向假设（高考类比）：既有先天差异影响留存，也有长期训练经历反过来塑造人\n• 项目与位置：高空滑板 vs 射击有差异；排球二传重注意分析，但不同位置绝大部分人格特征仍较接近\n• 摩根 POMS 冰山图（紫红虚线成功组活力一峰独起）+ 纵向跟踪(12/15/18岁) + 人格×情境交互作用；练习 1A/2D/3对","fs":12,"lh":1.38},{"t":"arrow","x":634.0,"y":189.2,"w":1,"h":42.0,"sc":"#1971c2","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":926524,"rd":1,"pts":[[0.0,0.0],[0.0,42.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":659.0,"y":197.2,"w":100,"h":21,"sc":"#1971c2","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":934443,"rd":1},{"t":"text","x":665.0,"y":200.2,"w":88,"h":15,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":942362,"rd":0,"tx":"特质怎么量化？","fs":12,"lh":1.25},{"t":"arrow","x":634.0,"y":349.4,"w":1,"h":42.0,"sc":"#2f9e44","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":950281,"rd":1,"pts":[[0.0,0.0],[0.0,42.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":654.0,"y":357.4,"w":150,"h":21,"sc":"#2f9e44","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":958200,"rd":1},{"t":"text","x":660.0,"y":360.4,"w":138,"h":15,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":966119,"rd":0,"tx":"分数能预测赛场表现吗？","fs":12,"lh":1.25}]}
     };
     let cur='s1',sc=0.6,ox=8,oy=8,drag=false,lx=0,ly=0;
-    const vp=document.getElementById('vp'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+    const vp=document.getElementById('vp'),cv=document.getElementById('cv'),ctx=cv.getContext('2d'),zl=document.getElementById('zl');
     function jit(v,s,a){const h=Math.sin(s*12.9898)*43758.5453;return v+((h-Math.floor(h))-0.5)*a;}
     function rr(x,y,w,h,r){const d=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+d,y);ctx.arcTo(x+w,y,x+w,y+h,d);ctx.arcTo(x+w,y+h,x,y+h,d);ctx.arcTo(x,y+h,x,y,d);ctx.arcTo(x,y,x+w,y,d);ctx.closePath();}
-    function sw(k){cur=k;const act="px-2.5 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]",idl="px-2.5 py-1 rounded-md font-semibold border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]";document.getElementById('b-s1').className=k==='s1'?act:idl;document.getElementById('b-s2').className=k==='s2'?act:idl;fit();}
-    function fit(){const r=vp.getBoundingClientRect(),d=DATA[cur];sc=Math.min((r.width-16)/d.w,(r.height-16)/d.h);ox=(r.width-d.w*sc)/2;oy=Math.max(6,(r.height-d.h*sc)/2);draw();}
-    function draw(){const r=vp.getBoundingClientRect(),dpr=window.devicePixelRatio||1,d=DATA[cur];cv.width=r.width*dpr;cv.height=r.height*dpr;cv.style.width=r.width+'px';cv.style.height=r.height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#ffffff';ctx.fillRect(0,0,r.width,r.height);ctx.save();ctx.translate(ox,oy);ctx.scale(sc,sc);ctx.fillStyle='#e9ecef';for(let x=0;x<d.w;x+=24)for(let y=0;y<d.h;y+=24)ctx.fillRect(x-0.7,y-0.7,1.4,1.4);for(const e of d.els){ctx.save();if(e.t==='rectangle'){const rad=e.rd?8:0;if(e.bg&&e.bg!=='transparent'){ctx.fillStyle=e.bg;rr(e.x,e.y,e.w,e.h,rad);ctx.fill();}if(e.sc&&e.sc!=='transparent'){ctx.strokeStyle=e.sc;ctx.lineWidth=e.sw;ctx.setLineDash(e.ss==='dashed'?[7,5]:[]);rr(e.x,e.y,e.w,e.h,rad);ctx.stroke();if(e.r>0&&e.ss==='solid'){ctx.globalAlpha=0.5;ctx.lineWidth=e.sw*0.65;rr(jit(e.x,e.sd,1.1),jit(e.y,e.sd+1,1.1),jit(e.w,e.sd+2,1.1),jit(e.h,e.sd+3,1.1),rad);ctx.stroke();}}}else if(e.t==='line'||e.t==='arrow'){ctx.strokeStyle=e.sc;ctx.lineWidth=e.sw;ctx.lineCap='round';ctx.setLineDash(e.ss==='dashed'?[6,5]:[]);ctx.beginPath();ctx.moveTo(e.x+e.pts[0][0],e.y+e.pts[0][1]);for(let i=1;i<e.pts.length;i++)ctx.lineTo(e.x+e.pts[i][0],e.y+e.pts[i][1]);ctx.stroke();if(e.t==='arrow'&&e.ea==='arrow'){const n=e.pts.length,x1=e.x+e.pts[n-2][0],y1=e.y+e.pts[n-2][1],x2=e.x+e.pts[n-1][0],y2=e.y+e.pts[n-1][1],a=Math.atan2(y2-y1,x2-x1);ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(x2-10*Math.cos(a-0.48),y2-10*Math.sin(a-0.48));ctx.lineTo(x2,y2);ctx.lineTo(x2-10*Math.cos(a+0.48),y2-10*Math.sin(a+0.48));ctx.stroke();}}else if(e.t==='text'){ctx.fillStyle=e.sc;ctx.font=`500 ${e.fs}px "PingFang SC", system-ui, sans-serif`;ctx.textBaseline='top';const ls=e.tx.split('\n'),st=e.fs*(e.lh||1.35);for(let i=0;i<ls.length;i++)ctx.fillText(ls[i],e.x,e.y+i*st+1);}ctx.restore();}ctx.restore();}
-    function dl(){const d=DATA[cur];const els=d.els.map((e,i)=>{const b={id:`g_${i}`,type:e.t,x:e.x,y:e.y,width:e.w,height:e.h,angle:0,strokeColor:e.sc,backgroundColor:e.bg,fillStyle:"solid",strokeWidth:e.sw,strokeStyle:e.ss,roughness:e.r,opacity:100,groupIds:[],frameId:null,roundness:e.rd?{type:3}:null,seed:e.sd,version:1,versionNonce:e.sd+9,isDeleted:false,boundElements:[],updated:1763313600000,link:null,locked:false};if(e.t==='text')Object.assign(b,{text:e.tx,fontSize:e.fs,fontFamily:1,textAlign:"left",verticalAlign:"top",containerId:null,originalText:e.tx,lineHeight:e.lh});else if(e.pts)Object.assign(b,{points:e.pts,lastCommittedPoint:null,startBinding:null,endBinding:null,startArrowhead:null,endArrowhead:e.ea||null});return b;});const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({type:"excalidraw",version:2,source:"https://excalidraw.com",elements:els,appState:{gridSize:null,viewBackgroundColor:"#ffffff"},files:{}},null,2)],{type:"application/json"}));a.download=d.name;a.click();}
-    vp.addEventListener('mousedown',e=>{drag=true;lx=e.clientX;ly=e.clientY;});window.addEventListener('mousemove',e=>{if(!drag)return;ox+=e.clientX-lx;oy+=e.clientY-ly;lx=e.clientX;ly=e.clientY;draw();});window.addEventListener('mouseup',()=>drag=false);
-    vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top,ns=Math.min(2.2,Math.max(0.35,sc*(e.deltaY<0?1.12:0.89)));ox=cx-(cx-ox)*(ns/sc);oy=cy-(cy-oy)*(ns/sc);sc=ns;draw();},{passive:false});
-    window.addEventListener('resize',fit);window.addEventListener('themechange',draw);setTimeout(fit,25);
-  
-    // Touch pan, two-finger pinch-zoom & ?zone=N / ?style=s1|s2 URL deep-linking
-    (function(){
-      const el = document.getElementById('vp') || document.getElementById('viewport');
-      if (el) {
-        let tMode = 0, tx = 0, ty = 0, startDist = 0;
-        function dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
-        function mid(t, r) { return [(t[0].clientX + t[1].clientX)/2 - r.left, (t[0].clientY + t[1].clientY)/2 - r.top]; }
-        el.addEventListener('touchstart', e => {
-          if (e.touches.length === 1) { tMode = 1; tx = e.touches[0].clientX; ty = e.touches[0].clientY; }
-          else if (e.touches.length === 2) { tMode = 2; startDist = dist(e.touches); }
-        }, {passive: false});
-        el.addEventListener('touchmove', e => {
-          e.preventDefault();
-          if (tMode === 1 && e.touches.length === 1) {
-            const dx = e.touches[0].clientX - tx, dy = e.touches[0].clientY - ty;
-            tx = e.touches[0].clientX; ty = e.touches[0].clientY;
-            ox += dx; oy += dy; draw();
-          } else if (tMode === 2 && e.touches.length === 2) {
-            const nd = dist(e.touches);
-            if (startDist > 5) {
-              const f = nd / startDist; startDist = nd;
-              const r = el.getBoundingClientRect(), [cx, cy] = mid(e.touches, r);
-              if (typeof zoomBy === 'function') { zoomBy(f, cx, cy); }
-              else if (typeof sc !== 'undefined') {
-                const ns = Math.min(2.8, Math.max(0.25, sc * f));
-                ox = cx - (cx - ox) * (ns / sc); oy = cy - (cy - oy) * (ns / sc); sc = ns; draw();
-              }
-            }
+    function drawHead(x1,y1,x2,y2){const a=Math.atan2(y2-y1,x2-x1);ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(x2-10*Math.cos(a-0.48),y2-10*Math.sin(a-0.48));ctx.lineTo(x2,y2);ctx.lineTo(x2-10*Math.cos(a+0.48),y2-10*Math.sin(a+0.48));ctx.stroke();}
+    function renderEls(els,bw,bh,sc,ox,oy){
+      const dpr=window.devicePixelRatio||1,r=vp.getBoundingClientRect();
+      cv.width=Math.max(1,Math.floor(r.width*dpr));cv.height=Math.max(1,Math.floor(r.height*dpr));
+      cv.style.width=r.width+'px';cv.style.height=r.height+'px';
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#ffffff';ctx.fillRect(0,0,r.width,r.height);
+      ctx.save();ctx.translate(ox,oy);ctx.scale(sc,sc);
+      ctx.fillStyle='#e9ecef';for(let x=0;x<bw+80;x+=28){for(let y=0;y<bh+80;y+=28){ctx.fillRect(x,y,1.4,1.4);}}
+      for(const e of els){
+        ctx.save();
+        if(e.t==='rectangle'){
+          const rad=e.rd?Math.min(10,Math.min(e.w,e.h)*0.15):0;
+          if(e.bg&&e.bg!=='transparent'){ctx.fillStyle=e.bg;rr(e.x,e.y,e.w,e.h,rad);ctx.fill();}
+          if(e.sc&&e.sc!=='transparent'){
+            ctx.strokeStyle=e.sc;ctx.lineWidth=e.sw;ctx.setLineDash(e.ss==='dashed'?[7,5]:[]);
+            rr(e.x,e.y,e.w,e.h,rad);ctx.stroke();
+            if(e.r>0&&e.ss==='solid'){ctx.globalAlpha=0.5;ctx.lineWidth=e.sw*0.65;rr(jit(e.x,e.sd,1.1),jit(e.y,e.sd+1,1.1),jit(e.w,e.sd+2,1.1),jit(e.h,e.sd+3,1.1),rad);ctx.stroke();}
           }
-        }, {passive: false});
-        el.addEventListener('touchend', () => { tMode = 0; });
-      }
-      // Auto-focus target zone or style from URL query (?zone=1 or ?style=s2)
-      setTimeout(() => {
-        const params = new URLSearchParams(location.search);
-        const st = params.get('style');
-        if (st && typeof sw === 'function') sw(st);
-        const zn = params.get('zone');
-        if (zn !== null) {
-          const zBtns = Array.from(document.querySelectorAll('button[onclick^="focusZone"]'));
-          const idx = parseInt(zn, 10) - 1;
-          if (zBtns[idx]) {
-            zBtns.forEach(b => b.classList.remove('active-zone'));
-            zBtns[idx].classList.add('active-zone');
-            zBtns[idx].click();
+        }else if(e.t==='line'||e.t==='arrow'){
+          ctx.strokeStyle=e.sc;ctx.lineWidth=e.sw;ctx.lineCap='round';ctx.lineJoin='round';
+          ctx.setLineDash(e.ss==='dashed'?[6,5]:[]);
+          ctx.beginPath();ctx.moveTo(e.x+e.pts[0][0],e.y+e.pts[0][1]);
+          for(let i=1;i<e.pts.length;i++)ctx.lineTo(e.x+e.pts[i][0],e.y+e.pts[i][1]);
+          ctx.stroke();
+          if(e.t==='arrow'&&e.pts.length>=2){
+            const n=e.pts.length;
+            if(e.ea==='arrow') drawHead(e.x+e.pts[n-2][0],e.y+e.pts[n-2][1],e.x+e.pts[n-1][0],e.y+e.pts[n-1][1]);
+            if(e.sa==='arrow') drawHead(e.x+e.pts[1][0],e.y+e.pts[1][1],e.x+e.pts[0][0],e.y+e.pts[0][1]);
           }
-        } else if (window.innerWidth < 640) {
-          // On narrow mobile portrait screens, default focus first layer so text is immediately legible!
-          const zBtns = Array.from(document.querySelectorAll('button[onclick^="focusZone"]'));
-          if (zBtns[0] && !params.has('overview')) { zBtns[0].click(); }
+        }else if(e.t==='text'){
+          ctx.fillStyle=e.sc;ctx.font=`500 ${e.fs}px "PingFang SC", system-ui, sans-serif`;ctx.textBaseline='top';
+          const ls=e.tx.split('\n'),st=e.fs*(e.lh||1.35);
+          for(let i=0;i<ls.length;i++)ctx.fillText(ls[i],e.x,e.y+i*st+1);
         }
-      }, 60);
-    })();
-
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+    function exportPayload(d){
+      const els=d.els.map((e,i)=>{
+        const b={id:`g_${i}`,type:e.t,x:e.x,y:e.y,width:e.w,height:e.h,angle:0,strokeColor:e.sc,backgroundColor:e.bg,fillStyle:"solid",strokeWidth:e.sw,strokeStyle:e.ss,roughness:e.r,opacity:100,groupIds:[],frameId:null,roundness:e.rd?{type:3}:null,seed:e.sd,version:1,versionNonce:e.sd+9,isDeleted:false,boundElements:[],updated:1763313600000,link:null,locked:false};
+        if(e.t==='text')Object.assign(b,{text:e.tx,fontSize:e.fs,fontFamily:1,textAlign:"left",verticalAlign:"top",containerId:null,originalText:e.tx,lineHeight:e.lh});
+        else if(e.pts)Object.assign(b,{points:e.pts,lastCommittedPoint:null,startBinding:null,endBinding:null,startArrowhead:e.sa||null,endArrowhead:e.ea||null});
+        return b;
+      });
+      const a=document.createElement("a");
+      a.href=URL.createObjectURL(new Blob([JSON.stringify({type:"excalidraw",version:2,source:"https://excalidraw.com",elements:els,appState:{gridSize:null,viewBackgroundColor:"#ffffff"},files:{}},null,2)],{type:"application/json"}));
+      a.download=d.name;a.click();
+    }
+    function draw(){const d=DATA[cur];renderEls(d.els,d.w,d.h,sc,ox,oy);zl.textContent=Math.round(sc*100)+'%';}
+    function fit(){const d=DATA[cur],r=vp.getBoundingClientRect();sc=Math.min((r.width-20)/d.w,(r.height-20)/d.h,1.2);ox=(r.width-d.w*sc)/2;oy=Math.max(10,(r.height-d.h*sc)/2);draw();}
+    function zoomBy(f,cx,cy){const r=vp.getBoundingClientRect();cx=cx??r.width/2;cy=cy??r.height/2;const ns=Math.min(2.8,Math.max(0.25,sc*f));ox=cx-(cx-ox)*(ns/sc);oy=cy-(cy-oy)*(ns/sc);sc=ns;draw();}
+    function sw(k){cur=k;document.getElementById('b-s1').className=k==='s1'?'active-btn':'';document.getElementById('b-s2').className=k==='s2'?'active-btn':'';fit();}
+    function dl(){exportPayload(DATA[cur]);}
+    vp.addEventListener('mousedown',e=>{drag=true;lx=e.clientX;ly=e.clientY;});
+    window.addEventListener('mousemove',e=>{if(!drag)return;ox+=e.clientX-lx;oy+=e.clientY-ly;lx=e.clientX;ly=e.clientY;draw();});
+    window.addEventListener('mouseup',()=>drag=false);
+    vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect();zoomBy(e.deltaY<0?1.12:0.89,e.clientX-r.left,e.clientY-r.top);},{passive:false});
+    let tMode=0,tx=0,ty=0,startDist=0;
+    function tDist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);}
+    function tMid(t,r){return [(t[0].clientX+t[1].clientX)/2-r.left,(t[0].clientY+t[1].clientY)/2-r.top];}
+    vp.addEventListener('touchstart',e=>{if(e.touches.length===1){tMode=1;tx=e.touches[0].clientX;ty=e.touches[0].clientY;}else if(e.touches.length===2){tMode=2;startDist=tDist(e.touches);}},{passive:false});
+    vp.addEventListener('touchmove',e=>{e.preventDefault();if(tMode===1&&e.touches.length===1){ox+=e.touches[0].clientX-tx;oy+=e.touches[0].clientY-ty;tx=e.touches[0].clientX;ty=e.touches[0].clientY;draw();}else if(tMode===2&&e.touches.length===2){const nd=tDist(e.touches);if(startDist>5){const r=vp.getBoundingClientRect(),[cx,cy]=tMid(e.touches,r);zoomBy(nd/startDist,cx,cy);startDist=nd;}}},{passive:false});
+    vp.addEventListener('touchend',()=>tMode=0);
+    window.addEventListener('resize',fit);
+    setTimeout(()=>{const p=new URLSearchParams(location.search);const st=p.get('style');if(st==='s2')sw('s2');else fit();},30);
   </script>
 </body>
 </html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>第九章《运动活动的思维过程》｜双画风切换白板</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style>
+    :root {
+      --background: #f8fafc; --foreground: #0f172a; --card: #ffffff;
+      --card-border: #e2e8f0; --border: #cbd5e1; --muted-foreground: #64748b;
+      --primary: #2563eb; --primary-foreground: #ffffff;
+      --secondary: #eff6ff; --secondary-foreground: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: var(--background); color: var(--foreground);
+      -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none;
+    }
+    body { padding: 8px; display: flex; flex-direction: column; }
+    body > div { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; height: 100%; }
+    body > div > div:first-child {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px 10px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 6px; font-size: 12px; flex-shrink: 0;
+    }
+    body > div > div:first-child > div { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    button {
+      font-family: inherit; font-size: 12px; line-height: 1.25; white-space: nowrap;
+      padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--card); color: var(--foreground); cursor: pointer; font-weight: 500;
+    }
+    button:hover { background: #f1f5f9; }
+    button.active-btn, button.active-zone {
+      background: var(--primary) !important; color: var(--primary-foreground) !important;
+      border-color: var(--primary) !important; font-weight: 600;
+    }
+    button.sec-btn {
+      background: var(--secondary) !important; color: var(--secondary-foreground) !important;
+      border-color: #bfdbfe !important; font-weight: 600;
+    }
+    #vp {
+      position: relative; width: 100%; flex: 1; min-height: 0;
+      border-radius: 10px; border: 1px solid var(--border); background: #ffffff;
+      overflow: hidden; cursor: grab; touch-action: none;
+    }
+    #vp:active { cursor: grabbing; }
+    #vp > .tip {
+      position: absolute; bottom: 8px; left: 8px; right: 8px; width: fit-content; max-width: calc(100% - 16px);
+      padding: 4px 9px; border-radius: 7px; background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border); font-size: 11px; color: var(--muted-foreground);
+      pointer-events: none;
+    }
+    #zl { font-family: ui-monospace, monospace; min-width: 42px; text-align: center; color: var(--muted-foreground); }
+    @media (max-width: 680px) {
+      body { padding: 5px; }
+      body > div { gap: 5px; }
+      body > div > div:first-child {
+        flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        padding: 5px 8px; justify-content: flex-start; scrollbar-width: none;
+      }
+      body > div > div:first-child::-webkit-scrollbar { display: none; }
+      body > div > div:first-child > div { flex-wrap: nowrap; flex-shrink: 0; }
+      button { padding: 4px 8px; font-size: 11.5px; }
+      #vp > .tip { font-size: 10.5px; padding: 3px 7px; }
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <div>
+      <div>
+        <button id="b-s1" onclick="sw('s1')" class="active-btn">画风 1：操作思维·100L 双油箱·直觉决策卡</button>
+        <button id="b-s2" onclick="sw('s2')">画风 2：全章四问推导图</button>
+      </div>
+      <div>
+        <button onclick="zoomBy(1.2)">＋</button>
+        <span id="zl">100%</span>
+        <button onclick="zoomBy(1/1.2)">－</button>
+        <button onclick="fit()">适配</button>
+        <button onclick="dl()" class="sec-btn">⬇ 导出 .excalidraw</button>
+      </div>
+    </div>
+    <div id="vp">
+      <canvas id="cv"></canvas>
+      <div class="tip">💡 单指/鼠标拖拽 · 双指/滚轮缩放 · 顶部切换双画风</div>
+    </div>
+  </div>
+  <script>
+    const DATA = {
+      s1: {"w":1865,"h":514,"name":"第9章思维过程_画风1_操作思维工作记忆与直觉决策卡.excalidraw","els":[{"t":"text","x":50,"y":28,"w":893,"h":30,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":791901,"rd":0,"tx":"场上千钧一发怎么「想」与「决」？从操作思维、工作记忆双任务到动作预测与直觉决策","fs":22,"lh":1.35},{"t":"text","x":50,"y":60,"w":1002,"h":18,"sc":"#6c757d","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":799820,"rd":0,"tx":"黑板总纲：运动认知 ➔ 感知 · 记忆 · 思维 · 注意 · 运动预测 · 决策/创造｜主线：9.1 操作思维 ➔ 9.2 问题解决(双任务/预测曲线/直觉决策) ➔ 9.3 创造思维","fs":13,"lh":1.35},{"t":"rectangle","x":50,"y":102,"w":500,"h":226,"sc":"#5f3dc4","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":807739,"rd":1},{"t":"rectangle","x":52,"y":104,"w":496,"h":34,"sc":"transparent","bg":"#f3f0ff","sw":1,"ss":"solid","r":0,"sd":815658,"rd":1},{"t":"line","x":58,"y":138,"w":484,"h":1,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":823577,"rd":1,"pts":[[0,0],[484,0]],"sa":null,"ea":null},{"t":"text","x":63,"y":110,"w":373,"h":21,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":831496,"rd":0,"tx":"① 9.1 运动员的操作思维 & 三个筹码测验（华容道）","fs":15,"lh":1.35},{"t":"rectangle","x":64,"y":146,"w":472,"h":22,"sc":"#5f3dc4","bg":"#f3f0ff","sw":1,"ss":"solid","r":0,"sd":839415,"rd":1},{"t":"text","x":72,"y":149,"w":378,"h":16,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":847334,"rd":0,"tx":"定义：反映【肌肉动作】与操作对象关系规律的思维（拧魔方/拼乐高）","fs":11.5,"lh":1.35},{"t":"text","x":68,"y":176,"w":92,"h":16,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":855253,"rd":0,"tx":"比较维度 / 题次","fs":11.5,"lh":1.35},{"t":"text","x":198,"y":176,"w":139,"h":16,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":863172,"rd":0,"tx":"核心数据（步数 / 用时）","fs":11.5,"lh":1.35},{"t":"text","x":364,"y":176,"w":108,"h":16,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":871091,"rd":0,"tx":"实证结论与机制原因","fs":11.5,"lh":1.35},{"t":"line","x":64,"y":194,"w":472,"h":1,"sc":"#dee2e6","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":879010,"rd":1,"pts":[[0,0],[472,0]],"sa":null,"ea":null},{"t":"rectangle","x":62,"y":197,"w":476,"h":20,"sc":"#1971c2","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":886929,"rd":1},{"t":"text","x":68,"y":199,"w":84,"h":16,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":894848,"rd":0,"tx":"三个筹码最佳步","fs":11.5,"lh":1.35},{"t":"text","x":198,"y":199,"w":166,"h":16,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":902767,"rd":0,"tx":"第1盘7步·第2盘8步·第3盘10步","fs":11.5,"lh":1.35},{"t":"text","x":364,"y":199,"w":181,"h":16,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":910686,"rd":0,"tx":"步越少时越短越好(可加限时压力)","fs":11.5,"lh":1.35},{"t":"text","x":68,"y":222,"w":72,"h":16,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":918605,"rd":0,"tx":"同项不同水平","fs":11.5,"lh":1.35},{"t":"text","x":198,"y":222,"w":171,"h":16,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":926524,"rd":0,"tx":"专业篮球 > 体院篮球班 > 非体","fs":11.5,"lh":1.35},{"t":"text","x":364,"y":222,"w":144,"h":16,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":934443,"rd":0,"tx":"预测效度高于一般智力测验","fs":11.5,"lh":1.35},{"t":"rectangle","x":62,"y":243,"w":476,"h":20,"sc":"#d9480f","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":942362,"rd":1},{"t":"text","x":68,"y":245,"w":72,"h":16,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":950281,"rd":0,"tx":"对抗球类项目","fs":11.5,"lh":1.35},{"t":"text","x":198,"y":245,"w":162,"h":16,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":958200,"rd":0,"tx":"乒乓8.17步/7.5s·篮球8.21步","fs":11.5,"lh":1.35},{"t":"text","x":364,"y":245,"w":174,"h":16,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":966119,"rd":0,"tx":"人际器械不确定性高·决策极频繁","fs":11.5,"lh":1.35},{"t":"text","x":68,"y":268,"w":79,"h":16,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":974038,"rd":0,"tx":"非对抗/周期类","fs":11.5,"lh":1.35},{"t":"text","x":198,"y":268,"w":168,"h":16,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":981957,"rd":0,"tx":"游泳17.0步/19s·中长跑18.9步","fs":11.5,"lh":1.35},{"t":"text","x":364,"y":268,"w":174,"h":16,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":989876,"rd":0,"tx":"赛前定好配速节奏·临场变招较少","fs":11.5,"lh":1.35},{"t":"text","x":66,"y":298,"w":378,"h":17,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":997795,"rd":0,"tx":"• 实验拓展：把不限时计时改为「限1分钟➔限30秒」加时间压力变量","fs":12,"lh":1.35},{"t":"rectangle","x":50,"y":352,"w":500,"h":103.2,"sc":"#2f9e44","bg":"#fffcf8","sw":2,"ss":"solid","r":1,"sd":1005714,"rd":1},{"t":"rectangle","x":52,"y":354,"w":496,"h":34.2,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1013633,"rd":1},{"t":"line","x":58,"y":388.2,"w":484,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1021552,"rd":1,"pts":[[0,0.0],[484,0.0]],"sa":null,"ea":null},{"t":"text","x":62,"y":359.8,"w":406,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1029471,"rd":0,"tx":"③ 认知vs直觉决策 & 9.3 创造思维（国乒/鲨鱼皮/高原）","fs":15,"lh":1.3},{"t":"text","x":62,"y":394.8,"w":459,"h":52,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1037390,"rd":0,"tx":"• 认知决策(逻辑/分析型/棋类) vs 直觉决策(高压快速或然/整体型/球类)\n• 9.3 创造6领域：技术(背越式)·战术(2过1)·理论·手段(高原)·器材(鲨鱼皮)\n• 陈小蓉：78.72%创新源于【竞赛压力】；创新教练强在思维/设计/预见力","fs":12.5,"lh":1.38},{"t":"rectangle","x":635,"y":102,"w":655,"h":372,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1045309,"rd":1},{"t":"rectangle","x":637,"y":104,"w":651,"h":34,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":1053228,"rd":1},{"t":"line","x":643,"y":138,"w":639,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1061147,"rd":1,"pts":[[0,0],[639,0]],"sa":null,"ea":null},{"t":"text","x":649,"y":110,"w":397,"h":21,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1069066,"rd":0,"tx":"② 9.2 问题解决双核心（第 23 课右黑板大幅板书还原）","fs":15,"lh":1.35},{"t":"rectangle","x":651,"y":150,"w":623,"h":150,"sc":"#1971c2","bg":"#f8fbff","sw":1.8,"ss":"solid","r":1,"sd":1076985,"rd":1},{"t":"text","x":663,"y":158,"w":463,"h":19,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1084904,"rd":0,"tx":"⛽ 巴德利工作记忆「100L 双油箱」与两套双任务实验（板书中&左上）","fs":14,"lh":1.35},{"t":"text","x":663,"y":184,"w":536,"h":69,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1092823,"rd":0,"tx":"• 三分结构：语音环路(100L，算前三拍战术) · 中央执行器(注意分油) · 视空间模板(100L)\n• 国际象棋双任务(罗宾斯)：按3×3外围8键(抑视空)与报随机数(抑中央)大跌，抑语音不跌\n• ★王老师团队乒乓双任务(主任务判落点)：对比①视空3点 ②上肢动作词 ③下肢动作词\n  ④无干扰 ➔ 意外发现【记上肢动作语词时正确率最低】(专项动作言语同样抢占预判资源!)","fs":12.3,"lh":1.4},{"t":"rectangle","x":651,"y":312,"w":623,"h":148,"sc":"#d9480f","bg":"#fff9db","sw":1.8,"ss":"solid","r":1,"sd":1100742,"rd":1},{"t":"text","x":663,"y":320,"w":515,"h":19,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1108661,"rd":0,"tx":"📈 动作预测（预测比反应更重要）× 逐帧时间遮蔽 ACC 拐点曲线（板书左下）","fs":14,"lh":1.35},{"t":"text","x":663,"y":346,"w":545,"h":69,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1116580,"rd":0,"tx":"• 网球发球定格(Jones & Miles)：触拍后 1/3 秒两组相同；触拍后 1/8 秒高手显著优于新手\n• ★黑板逐帧曲线测法：把射门视频截停在第 1,2,3…帧测判断正确率(ACC)，找曲线首次\n  升至平台(如100%拐点，假定脚触球帧)向下锁定关键帧，比对前几帧揪出新增运动学线索\n• 运动直觉 5 特征：快速性 · 直接性 · 或然性(可能猜错) · 情境性 · 信息受限性","fs":12.3,"lh":1.4},{"t":"rectangle","x":1375,"y":165,"w":450,"h":182.4,"sc":"#c92a2a","bg":"#fff5f5","sw":2,"ss":"solid","r":1,"sd":1124499,"rd":1},{"t":"rectangle","x":1377,"y":167,"w":446,"h":36.9,"sc":"transparent","bg":"#ffc9c9","sw":1,"ss":"solid","r":0,"sd":1132418,"rd":1},{"t":"line","x":1383,"y":203.9,"w":434,"h":1,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1140337,"rd":1,"pts":[[0,0.0],[434,0.0]],"sa":null,"ea":null},{"t":"text","x":1389,"y":174.1,"w":56,"h":20,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1148256,"rd":0,"tx":"📝 备注","fs":15,"lh":1.3},{"t":"text","x":1389,"y":211.6,"w":368,"h":126,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1156175,"rd":0,"tx":"本章完整覆盖第 22 课末尾与第 23 课全部 19 页 PPT 及右\n黑板三大手绘板书（工作记忆双油箱、乒乓球上肢词双任\n务、时间遮蔽 ACC 拐点曲线）。章末单选真题“快速运动、\n时间压力大、结果不确定情境中的思维过程”直接选 B 直\n觉决策；若期末论述大题从“思维”切入运动认知，务必紧\n扣对手不确定性、场上技战术问题解决以及如何用限时筹\n码、双任务干扰或逐帧时间遮蔽范式加以测量。","fs":13,"lh":1.38},{"t":"arrow","x":550,"y":215.0,"w":85,"h":1,"sc":"#1971c2","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1164094,"rd":1,"pts":[[0,0.0],[85,0.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":549.0,"y":194.0,"w":87,"h":21,"sc":"#1971c2","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":1172013,"rd":1},{"t":"text","x":555.0,"y":197.0,"w":75,"h":15,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1179932,"rd":0,"tx":"战术问题解决","fs":12,"lh":1.25},{"t":"arrow","x":635,"y":403.6,"w":85,"h":1,"sc":"#2f9e44","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1187851,"rd":1,"pts":[[0,0.0],[-85,0.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":555.0,"y":382.6,"w":75,"h":21,"sc":"#2f9e44","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":1195770,"rd":1},{"t":"text","x":561.0,"y":385.6,"w":63,"h":15,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1203689,"rd":0,"tx":"决策与创新","fs":12,"lh":1.25},{"t":"arrow","x":1290,"y":256.2,"w":85,"h":1,"sc":"#c92a2a","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1211608,"rd":1,"pts":[[0,0.0],[85,0.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":1314.0,"y":235.2,"w":37,"h":21,"sc":"#c92a2a","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":1219527,"rd":1},{"t":"text","x":1320.0,"y":238.2,"w":25,"h":15,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1227446,"rd":0,"tx":"备注","fs":12,"lh":1.25}]},
+      s2: {"w":1760,"h":532,"name":"第9章思维过程_画风2_全章四问推导图.excalidraw","els":[{"t":"text","x":50,"y":26,"w":701,"h":30,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":791901,"rd":0,"tx":"第九章（课本第十章）《运动活动的思维过程》—— 四步追问推导全图","fs":22,"lh":1.35},{"t":"rectangle","x":50,"y":76,"w":775,"h":105.2,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":799820,"rd":1},{"t":"rectangle","x":52,"y":78,"w":771,"h":34.2,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":807739,"rd":1},{"t":"line","x":58,"y":112.2,"w":759,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":815658,"rd":1,"pts":[[0,0.0],[759,0.0]],"sa":null,"ea":null},{"t":"text","x":62,"y":83.8,"w":618,"h":20,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":823577,"rd":0,"tx":"第 1 问：运动员头脑简单吗？什么是「操作思维」，「三个筹码测验」测出了什么规律？","fs":15,"lh":1.3},{"t":"text","x":62,"y":118.8,"w":637,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":831496,"rd":0,"tx":"• 操作思维定义：反映肌肉动作与操作对象相互关系及规律(拧魔方/拼乐高：先想顺序再动手)\n• 三个筹码测验(华容道)：三盘最佳步数 7、8、10 步；专业篮球 > 体院篮球班 > 非体育系\n• 项目差异与加压：对抗球类(乒乓/篮球约8步)远优于跑泳(17–19步)，因人际不确定性高；可加30秒限时","fs":13,"lh":1.38},{"t":"rectangle","x":945,"y":76,"w":775,"h":105.2,"sc":"#5f3dc4","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":839415,"rd":1},{"t":"rectangle","x":947,"y":78,"w":771,"h":34.2,"sc":"transparent","bg":"#f3f0ff","sw":1,"ss":"solid","r":0,"sd":847334,"rd":1},{"t":"line","x":953,"y":112.2,"w":759,"h":1,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":855253,"rd":1,"pts":[[0,0.0],[759,0.0]],"sa":null,"ea":null},{"t":"text","x":957,"y":83.8,"w":634,"h":20,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":863172,"rd":0,"tx":"第 2 问：工作记忆「双油箱」怎么解释赛场抗干扰？棋手与乒乓球双任务实验发现了什么？","fs":15,"lh":1.3},{"t":"text","x":957,"y":118.8,"w":673,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":871091,"rd":0,"tx":"• 瞬间问题解决5步：命名特征➔探测线索(冰球门将盯球杆)➔定模式➔调注意➔决策\n• 巴德利工作记忆双油箱(板书)：语音环路(100L)·中央执行器(注意分油)·视空间模板(100L)；高手省油抗干扰\n• 两套双任务：棋手抑视空(按3×3外围8键)与抑中央大跌；王老师乒乓判落点在【记上肢动作词】时最差！","fs":13,"lh":1.38},{"t":"arrow","x":825,"y":128.6,"w":120,"h":1,"sc":"#5f3dc4","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":879010,"rd":1,"pts":[[0,0.0],[120,0.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":841.5,"y":101.6,"w":87,"h":21,"sc":"#5f3dc4","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":886929,"rd":1},{"t":"text","x":847.5,"y":104.6,"w":75,"h":15,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":894848,"rd":0,"tx":"瞬时资源调配","fs":12,"lh":1.25},{"t":"arrow","x":885,"y":181.2,"w":1,"h":46.0,"sc":"#d9480f","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":902767,"rd":1,"pts":[[0,0.0],[0,46.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":600.5,"y":190.2,"w":569,"h":21,"sc":"#d9480f","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":910686,"rd":1},{"t":"text","x":606.5,"y":193.2,"w":557,"h":15,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":918605,"rd":0,"tx":"第 3 问：为何说「预测往往比反应更重要」？怎么画逐帧曲线找线索？认知决策与直觉决策差在哪？","fs":12,"lh":1.25},{"t":"rectangle","x":50,"y":231.2,"w":505,"h":105.2,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":926524,"rd":1},{"t":"rectangle","x":52,"y":233.2,"w":501,"h":34.2,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":934443,"rd":1},{"t":"line","x":58,"y":267.4,"w":489,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":942362,"rd":1,"pts":[[0,0.0],[489,0.0]],"sa":null,"ea":null},{"t":"text","x":62,"y":239.0,"w":245,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":950281,"rd":0,"tx":"① 动作预测与网球定格实验（P10）","fs":15,"lh":1.3},{"t":"text","x":62,"y":274.0,"w":267,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":958200,"rd":0,"tx":"• 依靠不完整先行信息预判(点球触球即扑)\n• 网球定格：触拍后1/8秒高手显著优于新手\n• 熟悉对手突改削球打破预期会额外耗资源","fs":13,"lh":1.38},{"t":"rectangle","x":632,"y":231.2,"w":505,"h":105.2,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":966119,"rd":1},{"t":"rectangle","x":634,"y":233.2,"w":501,"h":34.2,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":974038,"rd":1},{"t":"line","x":640,"y":267.4,"w":489,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":981957,"rd":1,"pts":[[0,0.0],[489,0.0]],"sa":null,"ea":null},{"t":"text","x":644,"y":239.0,"w":278,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":989876,"rd":0,"tx":"② 黑板独家：逐帧 ACC 拐点曲线找线索","fs":15,"lh":1.3},{"t":"text","x":644,"y":274.0,"w":271,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":997795,"rd":0,"tx":"• 射门视频逐帧截停(1,2,3…帧)测正确率ACC\n• 找曲线首次升至高平台拐点(如脚触球帧)\n• 比对前几帧揪出新增运动学线索指导注意","fs":13,"lh":1.38},{"t":"rectangle","x":1215,"y":231.2,"w":505,"h":105.2,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1005714,"rd":1},{"t":"rectangle","x":1217,"y":233.2,"w":501,"h":34.2,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":1013633,"rd":1},{"t":"line","x":1223,"y":267.4,"w":489,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1021552,"rd":1,"pts":[[0,0.0],[489,0.0]],"sa":null,"ea":null},{"t":"text","x":1227,"y":239.0,"w":280,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1029471,"rd":0,"tx":"③ 运动直觉 5 特征 & 两类决策 6 区别","fs":15,"lh":1.3},{"t":"text","x":1227,"y":274.0,"w":308,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1037390,"rd":0,"tx":"• 运动直觉5特征：快速/直接/或然/情境/受限\n• 认知决策：逻辑概率·分析型·可详述(棋/高尔夫)\n• 直觉决策：高压不确定·整体型·极快(1.2–1.4s)","fs":13,"lh":1.38},{"t":"arrow","x":555,"y":283.8,"w":77,"h":1,"sc":"#d9480f","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1045309,"rd":1,"pts":[[0,0.0],[77,0.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":550.0,"y":256.8,"w":87,"h":21,"sc":"#d9480f","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":1053228,"rd":1},{"t":"text","x":556.0,"y":259.8,"w":75,"h":15,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1061147,"rd":0,"tx":"时间遮蔽曲线","fs":12,"lh":1.25},{"t":"arrow","x":1137,"y":283.8,"w":78,"h":1,"sc":"#d9480f","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1069066,"rd":1,"pts":[[0,0.0],[78,0.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":1132.5,"y":256.8,"w":87,"h":21,"sc":"#d9480f","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":1076985,"rd":1},{"t":"text","x":1138.5,"y":259.8,"w":75,"h":15,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1084904,"rd":0,"tx":"预判走向决策","fs":12,"lh":1.25},{"t":"arrow","x":885,"y":336.4,"w":1,"h":46.0,"sc":"#2f9e44","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1092823,"rd":1,"pts":[[0,0.0],[0,46.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":619.0,"y":345.4,"w":532,"h":21,"sc":"#2f9e44","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1100742,"rd":1},{"t":"text","x":625.0,"y":348.4,"w":520,"h":15,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1108661,"rd":0,"tx":"第 4 问：竞技体育的「创造思维」体现在哪（如国乒长盛不衰）？什么压力最催生体育创新？","fs":12,"lh":1.25},{"t":"rectangle","x":50,"y":386.4,"w":810,"h":105.2,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1116580,"rd":1},{"t":"rectangle","x":52,"y":388.4,"w":806,"h":34.2,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1124499,"rd":1},{"t":"line","x":58,"y":422.6,"w":794,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1132418,"rd":1,"pts":[[0,0.0],[794,0.0]],"sa":null,"ea":null},{"t":"text","x":62,"y":394.2,"w":505,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1140337,"rd":0,"tx":"🚀 9.3 创造思维定义与竞技体育 6 大创新领域（国乒思考题答题框架）","fs":15,"lh":1.3},{"t":"text","x":62,"y":429.2,"w":537,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1148256,"rd":0,"tx":"• 定义：在大量已知信息基础上产生不因循守旧、具个人或社会价值新产品的思维\n• 竞技创新 6 大领域：技术(背越式跳高)·战术(足球2过1)·理论(超量恢复)·训练手段\n  (青海多巴海拔2391m高原训练/电刺激)·器材设备(08奥运鲨鱼皮泳装)·测试(遥测心率)","fs":13,"lh":1.38},{"t":"rectangle","x":910,"y":386.4,"w":810,"h":105.2,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1156175,"rd":1},{"t":"rectangle","x":912,"y":388.4,"w":806,"h":34.2,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1164094,"rd":1},{"t":"line","x":918,"y":422.6,"w":794,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1172013,"rd":1,"pts":[[0,0.0],[794,0.0]],"sa":null,"ea":null},{"t":"text","x":922,"y":394.2,"w":453,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1179932,"rd":0,"tx":"📝 竞赛压力动因（78.72%） · 创新教练三强项 · 章末真题答案","fs":15,"lh":1.3},{"t":"text","x":922,"y":429.2,"w":585,"h":54,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1187851,"rd":0,"tx":"• 陈小蓉(1994)动因研究：78.72% 创新源于【竞赛相关压力】，好奇仅占 0.64%\n• 有无创新成果教练对比：观察/情报分析/记忆无差异；【创新思维·创新设计·预见力】显著占优\n• 章末真题：快速运动、时间压力大、结果不确定复杂情境中的思维 ➔ 选 B 直觉决策","fs":13,"lh":1.38}]}
+    };
+    let cur='s1',sc=0.6,ox=8,oy=8,drag=false,lx=0,ly=0;
+    const vp=document.getElementById('vp'),cv=document.getElementById('cv'),ctx=cv.getContext('2d'),zl=document.getElementById('zl');
+    function jit(v,s,a){const h=Math.sin(s*12.9898)*43758.5453;return v+((h-Math.floor(h))-0.5)*a;}
+    function rr(x,y,w,h,r){const d=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+d,y);ctx.arcTo(x+w,y,x+w,y+h,d);ctx.arcTo(x+w,y+h,x,y+h,d);ctx.arcTo(x,y+h,x,y,d);ctx.arcTo(x,y,x+w,y,d);ctx.closePath();}
+    function drawHead(x1,y1,x2,y2){const a=Math.atan2(y2-y1,x2-x1);ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(x2-10*Math.cos(a-0.48),y2-10*Math.sin(a-0.48));ctx.lineTo(x2,y2);ctx.lineTo(x2-10*Math.cos(a+0.48),y2-10*Math.sin(a+0.48));ctx.stroke();}
+    function renderEls(els,bw,bh,sc,ox,oy){
+      const dpr=window.devicePixelRatio||1,r=vp.getBoundingClientRect();
+      cv.width=Math.max(1,Math.floor(r.width*dpr));cv.height=Math.max(1,Math.floor(r.height*dpr));
+      cv.style.width=r.width+'px';cv.style.height=r.height+'px';
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#ffffff';ctx.fillRect(0,0,r.width,r.height);
+      ctx.save();ctx.translate(ox,oy);ctx.scale(sc,sc);
+      ctx.fillStyle='#e9ecef';for(let x=0;x<bw+80;x+=28){for(let y=0;y<bh+80;y+=28){ctx.fillRect(x,y,1.4,1.4);}}
+      for(const e of els){
+        ctx.save();
+        if(e.t==='rectangle'){
+          const rad=e.rd?Math.min(10,Math.min(e.w,e.h)*0.15):0;
+          if(e.bg&&e.bg!=='transparent'){ctx.fillStyle=e.bg;rr(e.x,e.y,e.w,e.h,rad);ctx.fill();}
+          if(e.sc&&e.sc!=='transparent'){
+            ctx.strokeStyle=e.sc;ctx.lineWidth=e.sw;ctx.setLineDash(e.ss==='dashed'?[7,5]:[]);
+            rr(e.x,e.y,e.w,e.h,rad);ctx.stroke();
+            if(e.r>0&&e.ss==='solid'){ctx.globalAlpha=0.5;ctx.lineWidth=e.sw*0.65;rr(jit(e.x,e.sd,1.1),jit(e.y,e.sd+1,1.1),jit(e.w,e.sd+2,1.1),jit(e.h,e.sd+3,1.1),rad);ctx.stroke();}
+          }
+        }else if(e.t==='line'||e.t==='arrow'){
+          ctx.strokeStyle=e.sc;ctx.lineWidth=e.sw;ctx.lineCap='round';ctx.lineJoin='round';
+          ctx.setLineDash(e.ss==='dashed'?[6,5]:[]);
+          ctx.beginPath();ctx.moveTo(e.x+e.pts[0][0],e.y+e.pts[0][1]);
+          for(let i=1;i<e.pts.length;i++)ctx.lineTo(e.x+e.pts[i][0],e.y+e.pts[i][1]);
+          ctx.stroke();
+          if(e.t==='arrow'&&e.pts.length>=2){
+            const n=e.pts.length;
+            if(e.ea==='arrow') drawHead(e.x+e.pts[n-2][0],e.y+e.pts[n-2][1],e.x+e.pts[n-1][0],e.y+e.pts[n-1][1]);
+            if(e.sa==='arrow') drawHead(e.x+e.pts[1][0],e.y+e.pts[1][1],e.x+e.pts[0][0],e.y+e.pts[0][1]);
+          }
+        }else if(e.t==='text'){
+          ctx.fillStyle=e.sc;ctx.font=`500 ${e.fs}px "PingFang SC", system-ui, sans-serif`;ctx.textBaseline='top';
+          const ls=e.tx.split('\n'),st=e.fs*(e.lh||1.35);
+          for(let i=0;i<ls.length;i++)ctx.fillText(ls[i],e.x,e.y+i*st+1);
+        }
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+    function exportPayload(d){
+      const els=d.els.map((e,i)=>{
+        const b={id:`g_${i}`,type:e.t,x:e.x,y:e.y,width:e.w,height:e.h,angle:0,strokeColor:e.sc,backgroundColor:e.bg,fillStyle:"solid",strokeWidth:e.sw,strokeStyle:e.ss,roughness:e.r,opacity:100,groupIds:[],frameId:null,roundness:e.rd?{type:3}:null,seed:e.sd,version:1,versionNonce:e.sd+9,isDeleted:false,boundElements:[],updated:1763313600000,link:null,locked:false};
+        if(e.t==='text')Object.assign(b,{text:e.tx,fontSize:e.fs,fontFamily:1,textAlign:"left",verticalAlign:"top",containerId:null,originalText:e.tx,lineHeight:e.lh});
+        else if(e.pts)Object.assign(b,{points:e.pts,lastCommittedPoint:null,startBinding:null,endBinding:null,startArrowhead:e.sa||null,endArrowhead:e.ea||null});
+        return b;
+      });
+      const a=document.createElement("a");
+      a.href=URL.createObjectURL(new Blob([JSON.stringify({type:"excalidraw",version:2,source:"https://excalidraw.com",elements:els,appState:{gridSize:null,viewBackgroundColor:"#ffffff"},files:{}},null,2)],{type:"application/json"}));
+      a.download=d.name;a.click();
+    }
+    function draw(){const d=DATA[cur];renderEls(d.els,d.w,d.h,sc,ox,oy);zl.textContent=Math.round(sc*100)+'%';}
+    function fit(){const d=DATA[cur],r=vp.getBoundingClientRect();sc=Math.min((r.width-20)/d.w,(r.height-20)/d.h,1.2);ox=(r.width-d.w*sc)/2;oy=Math.max(10,(r.height-d.h*sc)/2);draw();}
+    function zoomBy(f,cx,cy){const r=vp.getBoundingClientRect();cx=cx??r.width/2;cy=cy??r.height/2;const ns=Math.min(2.8,Math.max(0.25,sc*f));ox=cx-(cx-ox)*(ns/sc);oy=cy-(cy-oy)*(ns/sc);sc=ns;draw();}
+    function sw(k){cur=k;document.getElementById('b-s1').className=k==='s1'?'active-btn':'';document.getElementById('b-s2').className=k==='s2'?'active-btn':'';fit();}
+    function dl(){exportPayload(DATA[cur]);}
+    vp.addEventListener('mousedown',e=>{drag=true;lx=e.clientX;ly=e.clientY;});
+    window.addEventListener('mousemove',e=>{if(!drag)return;ox+=e.clientX-lx;oy+=e.clientY-ly;lx=e.clientX;ly=e.clientY;draw();});
+    window.addEventListener('mouseup',()=>drag=false);
+    vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect();zoomBy(e.deltaY<0?1.12:0.89,e.clientX-r.left,e.clientY-r.top);},{passive:false});
+    let tMode=0,tx=0,ty=0,startDist=0;
+    function tDist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);}
+    function tMid(t,r){return [(t[0].clientX+t[1].clientX)/2-r.left,(t[0].clientY+t[1].clientY)/2-r.top];}
+    vp.addEventListener('touchstart',e=>{if(e.touches.length===1){tMode=1;tx=e.touches[0].clientX;ty=e.touches[0].clientY;}else if(e.touches.length===2){tMode=2;startDist=tDist(e.touches);}},{passive:false});
+    vp.addEventListener('touchmove',e=>{e.preventDefault();if(tMode===1&&e.touches.length===1){ox+=e.touches[0].clientX-tx;oy+=e.touches[0].clientY-ty;tx=e.touches[0].clientX;ty=e.touches[0].clientY;draw();}else if(tMode===2&&e.touches.length===2){const nd=tDist(e.touches);if(startDist>5){const r=vp.getBoundingClientRect(),[cx,cy]=tMid(e.touches,r);zoomBy(nd/startDist,cx,cy);startDist=nd;}}},{passive:false});
+    vp.addEventListener('touchend',()=>tMode=0);
+    window.addEventListener('resize',fit);
+    setTimeout(()=>{const p=new URLSearchParams(location.search);const st=p.get('style');if(st==='s2')sw('s2');else fit();},30);
+  </script>
+</body>
+</html>

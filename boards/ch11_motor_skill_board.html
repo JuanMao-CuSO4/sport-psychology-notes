@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>第十一章《动作技能的形成过程》｜全图交互白板</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style>
+    :root {
+      --background: #f8fafc; --foreground: #0f172a; --card: #ffffff;
+      --card-border: #e2e8f0; --border: #cbd5e1; --muted-foreground: #64748b;
+      --primary: #2563eb; --primary-foreground: #ffffff;
+      --secondary: #eff6ff; --secondary-foreground: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: var(--background); color: var(--foreground);
+      -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none;
+    }
+    body { padding: 8px; display: flex; flex-direction: column; }
+    body > div { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; height: 100%; }
+    body > div > div:first-child {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px 10px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 6px; font-size: 12px; flex-shrink: 0;
+    }
+    body > div > div:first-child > div { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    button {
+      font-family: inherit; font-size: 12px; line-height: 1.25; white-space: nowrap;
+      padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--card); color: var(--foreground); cursor: pointer; font-weight: 500;
+    }
+    button:hover { background: #f1f5f9; }
+    button.active-btn, button.active-zone {
+      background: var(--primary) !important; color: var(--primary-foreground) !important;
+      border-color: var(--primary) !important; font-weight: 600;
+    }
+    button.sec-btn {
+      background: var(--secondary) !important; color: var(--secondary-foreground) !important;
+      border-color: #bfdbfe !important; font-weight: 600;
+    }
+    #vp {
+      position: relative; width: 100%; flex: 1; min-height: 0;
+      border-radius: 10px; border: 1px solid var(--border); background: #ffffff;
+      overflow: hidden; cursor: grab; touch-action: none;
+    }
+    #vp:active { cursor: grabbing; }
+    #vp > .tip {
+      position: absolute; bottom: 8px; left: 8px; right: 8px; width: fit-content; max-width: calc(100% - 16px);
+      padding: 4px 9px; border-radius: 7px; background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border); font-size: 11px; color: var(--muted-foreground);
+      pointer-events: none;
+    }
+    #zl { font-family: ui-monospace, monospace; min-width: 42px; text-align: center; color: var(--muted-foreground); }
+    @media (max-width: 680px) {
+      body { padding: 5px; }
+      body > div { gap: 5px; }
+      body > div > div:first-child {
+        flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        padding: 5px 8px; justify-content: flex-start; scrollbar-width: none;
+      }
+      body > div > div:first-child::-webkit-scrollbar { display: none; }
+      body > div > div:first-child > div { flex-wrap: nowrap; flex-shrink: 0; }
+      button { padding: 4px 8px; font-size: 11.5px; }
+      #vp > .tip { font-size: 10.5px; padding: 3px 7px; }
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <div>
+      <div>
+        <span style="font-weight:600;color:var(--muted-foreground);margin-right:4px;">快速定位：</span>
+        <button onclick="fitView(this)" class="active-zone">全图总览</button>
+        <button onclick="focusZone(30, 100, 2100, 261, this)">第一层（11.1 概述与三大横向分类）：为什…</button>
+        <button onclick="focusZone(30, 353, 2100, 297, this)">第二层（11.2–11.3 纵向演进、形成理…</button>
+        <button onclick="focusZone(30, 643, 2100, 279, this)">第三层（11.3–11.4 高效学习条件、正…</button>
+      </div>
+      <div>
+        <button onclick="zoomBy(1.2)">＋</button>
+        <span id="zl">100%</span>
+        <button onclick="zoomBy(1/1.2)">－</button>
+        <button onclick="exportEx()" class="active-btn">⬇ 导出 .excalidraw</button>
+      </div>
+    </div>
+    <div id="vp">
+      <canvas id="cv"></canvas>
+      <div class="tip">💡 单指/鼠标拖拽 · 双指/滚轮缩放 · 顶部按钮一键跳模块</div>
+    </div>
+  </div>
+  <script>
+    const DATA = {"w":2160,"h":952,"name":"运动心理学-第11章动作技能的形成过程-全图总览.excalidraw","els":[{"t":"text","x":50,"y":28,"w":964,"h":36,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":791901,"rd":0,"tx":"运动心理学 · 课件第十一章（课本第十二章）《动作技能的形成过程》全图总览","fs":26,"lh":1.35},{"t":"text","x":50,"y":68,"w":1034,"h":19,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":799820,"rd":0,"tx":"依据：2026-12-22 第 26–27 课双路视频 GPT-6.3 Astra 完整识别（主课件 48 页精讲 + 3 块右黑板板书 + 30% 小论文作业要求）｜动作技能 = 运动技能","fs":14,"lh":1.35},{"t":"rectangle","x":40,"y":122,"w":2080,"h":227.8,"sc":"#1971c2","bg":"#f4f9ff","sw":2,"ss":"dashed","r":1,"sd":886929,"rd":1},{"t":"rectangle","x":56,"y":108,"w":896,"h":31,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":894848,"rd":1},{"t":"text","x":68,"y":112,"w":872,"h":23,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":902767,"rd":0,"tx":"第一层（11.1 概述与三大横向分类）：为什么学动作技能 + 分类如何对接记忆、注意、情绪唤醒与小论文选题","fs":17,"lh":1.3},{"t":"rectangle","x":65,"y":164,"w":1000,"h":161.8,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":807739,"rd":1},{"t":"rectangle","x":67,"y":166,"w":996,"h":35.5,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":815658,"rd":1},{"t":"line","x":73,"y":201.6,"w":984,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":823577,"rd":1,"pts":[[0,0.0],[984,0.0]],"sa":null,"ea":null},{"t":"text","x":78,"y":172.4,"w":638,"h":20,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":831496,"rd":0,"tx":"① 11.1 动作技能概述：4 大研究起点 · 定义与建构主义 · 动力定型 · 动作 vs 智力技能","fs":15,"lh":1.3},{"t":"text","x":78,"y":208.7,"w":930,"h":108,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":839415,"rd":0,"tx":"• 历史 4 节点：Woodworth(1899)快速上肢动作揭开肢体间迁移；Bryan & Harter(1897/1899，PPT印Hatter/1999)收发摩尔斯电码发现【高原现象】；\n  Hill & Thorndike(1913/1934/1957)打字停练 25 年仍有保持效应；二战飞行员选拔训练推动运动技能学习爆发。\n• 技能定义（骑车经验 ➔ 学摩托 ➔ 熟练掌握；建构主义盖楼比喻）：运用知识经验 + 【经过练习】 + 完成任务的动作方式或心智活动。\n  反例验证：眨眼(眼轮匝肌)、抖腿、吸吮虽有肌肉参与，但【不经练习就会】，故不属于动作技能！\n• 技巧与自动化：技巧是技能的高级阶段；反复练习在大脑皮层形成按序触发的暂时联系系统即【动力定型】（技能动作自动化）。\n• 动作技能 vs 智力技能：前者借神经与骨骼肌肉系统执行动作；后者借内部言语在头脑中进行心智/战术设计操作，实战中紧密结合。","fs":13,"lh":1.38},{"t":"rectangle","x":1095,"y":164,"w":1000,"h":143.8,"sc":"#0c8599","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":847334,"rd":1},{"t":"rectangle","x":1097,"y":166,"w":996,"h":35.5,"sc":"transparent","bg":"#e3fafc","sw":1,"ss":"solid","r":0,"sd":855253,"rd":1},{"t":"line","x":1103,"y":201.6,"w":984,"h":1,"sc":"#0c8599","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":863172,"rd":1,"pts":[[0,0.0],[984,0.0]],"sa":null,"ea":null},{"t":"text","x":1108,"y":172.4,"w":652,"h":20,"sc":"#0c8599","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":871091,"rd":0,"tx":"② 11.1 动作技能三大分类：连续/分立 · 开放/闭锁（含勘误与选题） · 大小肌群 6 峰倒 U","fs":15,"lh":1.3},{"t":"text","x":1108,"y":208.7,"w":962,"h":90,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":879010,"rd":0,"tx":"• (1) 连续技能 vs 分立技能：连续无明确起止、循环重复(打字/游泳/骑车，长时耐忘，游泳天天练为提体能)；分立有明确起止短暂(正手击球/铅球，易退)。\n• (2) 开放技能 vs 闭锁技能：开放随外界环境/对手瞬变调整(乒羽网/足篮排，外部注意)；闭锁基本不因外界变(游泳/田径/罚球，内部注意)。\n  ⚠️ 勘误提醒：PPT 把“反馈主要来自本体感受器”误排在开放下，按课本 p.186 本体感受器反馈属闭锁技能！作业可比开放 vs 闭锁对情绪/脑可塑性差异。\n• (3) 小肌肉群 vs 大肌肉群（右黑板 6 峰倒 U 图！）：小肌群细微精巧(射击/射箭/键鼠)，最佳唤醒靠左偏低(击发前闭眼静心但保注意)；\n  大肌群粗放大型(举重/拳击)，最佳唤醒靠右偏高(75kg级举重上场大喊、教练使劲拍背提唤醒)——每个项目有各自最佳唤醒峰，不能一刀切！","fs":13,"lh":1.38},{"t":"rectangle","x":40,"y":375.8,"w":2080,"h":263.8,"sc":"#d9480f","bg":"#fffbf5","sw":2,"ss":"dashed","r":1,"sd":1029471,"rd":1},{"t":"rectangle","x":56,"y":361.8,"w":898,"h":31,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1037390,"rd":1},{"t":"text","x":68,"y":365.8,"w":874,"h":23,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1045309,"rd":0,"tx":"第二层（11.2–11.3 纵向演进、形成理论与练习曲线）：从三阶段、五特征到桑代克【练习＋反馈】与高原突破","fs":17,"lh":1.3},{"t":"rectangle","x":65,"y":417.8,"w":685,"h":197.8,"sc":"#5f3dc4","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":910686,"rd":1},{"t":"rectangle","x":67,"y":419.8,"w":681,"h":35.5,"sc":"transparent","bg":"#f3f0ff","sw":1,"ss":"solid","r":0,"sd":918605,"rd":1},{"t":"line","x":73,"y":455.4,"w":669,"h":1,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":926524,"rd":1,"pts":[[0,0.0],[669,0.0]],"sa":null,"ea":null},{"t":"text","x":78,"y":426.2,"w":365,"h":20,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":934443,"rd":0,"tx":"③ 11.2 形成三阶段（赛艇纠错案）与 5 大学习特征","fs":15,"lh":1.3},{"t":"text","x":78,"y":462.5,"w":602,"h":144,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":942362,"rd":0,"tx":"• 人为划分三阶段（界线因人而异，核心在教法与练法随期改变）：\n  ① 认知(泛化)阶段：大脑皮质内抑制未建，不协调多余错多 ➔ 正确示范+形象讲解；\n  ② 联结(分化)阶段：兴奋抑制时空日趋精确，多余减少渐准 ➔ 逐一纠错+多球抠细节；\n  ③ 自动化(巩固)阶段：建巩固动力定型，省注意看全局 ➔ 坚持练+查质量精益求精。\n• 冠军班赛艇亚军例：省市夺冠小将动作不标准，比赛总回弹旧动作——因旧动作已自动化\n  焊死，推倒重走三阶段耗时极长且担成绩风险(苏炳添/刘翔改步例)，纠错务必抓紧前两期！\n• 学习 5 特征：①进步速度递减(空间/细度/兴趣动机下降) ②协调省能耗(初开车如挨打)\n  ③新协调模式稳定 ④参与肌群优化重组(网球核心转体甩鞭≠光抡臂) ⑤注意分配优化(改键位变蠢)。","fs":13,"lh":1.38},{"t":"rectangle","x":775,"y":417.8,"w":705,"h":197.8,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":950281,"rd":1},{"t":"rectangle","x":777,"y":419.8,"w":701,"h":35.5,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":958200,"rd":1},{"t":"line","x":783,"y":455.4,"w":689,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":966119,"rd":1,"pts":[[0,0.0],[689,0.0]],"sa":null,"ea":null},{"t":"text","x":788,"y":426.2,"w":546,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":974038,"rd":0,"tx":"④ 11.2 动作技能形成四大理论（桑代克练习＋反馈 · 信息加工 · 程序图示）","fs":15,"lh":1.3},{"t":"text","x":788,"y":462.5,"w":609,"h":144,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":981957,"rd":0,"tx":"• ★核心问答：同等练习量下，为何请教练教比看费德勒视频自学更好？\n  1. 桑代克联结主义学习论（猫迷箱实验，从550s乱抓降至<100s）：学习实质是经【试误】\n     在刺激与反应间形成 S-R 联结；【效果律】指出联结加强或减弱受反应结果(奖赏/反馈)影响。\n  2. 右黑板顶栏金句【练习 ＋ 反馈】：视频不会观察你的动作细节，自学虽有镜子或球进界内\n     的模糊反馈，却不知哪处代偿；教练在试误瞬间给精准细节纠错与正强化(“对，记住这感觉”)。\n• 另两大理论：① 信息加工理论(环境➔感受器➔登记➔短/长时记忆➔反应生成，配羽毛球7帧发球)；\n  ② 动作程序与图示(图式)理论：一般动作程序由【不变特征】(相对时机/相对力量/动作顺序)与\n     【可变参数】(整体时间/整体力量/肌肉选择)组成，练习使参数与结果稳定对应成动作图示。","fs":13,"lh":1.38},{"t":"rectangle","x":1505,"y":417.8,"w":590,"h":197.8,"sc":"#e8590c","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":989876,"rd":1},{"t":"rectangle","x":1507,"y":419.8,"w":586,"h":35.5,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":997795,"rd":1},{"t":"line","x":1513,"y":455.4,"w":574,"h":1,"sc":"#e8590c","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1005714,"rd":1,"pts":[[0,0.0],[574,0.0]],"sa":null,"ea":null},{"t":"text","x":1518,"y":426.2,"w":356,"h":20,"sc":"#e8590c","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1013633,"rd":0,"tx":"⑤ 11.3 练习曲线（百米拐点板书）与高原现象突破","fs":15,"lh":1.3},{"t":"text","x":1518,"y":462.5,"w":411,"h":144,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1021552,"rd":0,"tx":"• 练习曲线定义：练习次数与成绩关系图（A工作量对时间、B单次\n  用时对次数、C错误数对次数）。\n• 右黑板百米例：13s➔12.9s➔10s遇大坎拐点，后续分三支：\n  继续降(继续原计划√)、横平(停滞)、翘起(退步×须查因改计划)。\n• 4 种一般趋势（PPT连追问“产生原因？”）：\n  ① 先快后慢 ② 先慢后快 ③ 【高原现象】 ④ 时起时伏。\n• 高原现象突破：成绩停滞期≠地理高原！耐力项目可借高原训练\n  提心肺，乒乓球卡在平台可先转练【灵敏素质】再回技术。","fs":13,"lh":1.38},{"t":"rectangle","x":40,"y":665.6,"w":2080,"h":245.8,"sc":"#2f9e44","bg":"#f6fef8","sw":2,"ss":"dashed","r":1,"sd":1132418,"rd":1},{"t":"rectangle","x":56,"y":651.6,"w":932,"h":31,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1140337,"rd":1},{"t":"text","x":68,"y":655.6,"w":908,"h":23,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1148256,"rd":0,"tx":"第三层（11.3–11.4 高效学习条件、正负迁移与 30% 小论文作业红线）：四种练习法不考 · 迁移选材 · 论文防雷","fs":17,"lh":1.3},{"t":"rectangle","x":65,"y":707.6,"w":1225,"h":161.8,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1053228,"rd":1},{"t":"rectangle","x":67,"y":709.6,"w":1221,"h":35.5,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":1061147,"rd":1},{"t":"line","x":73,"y":745.1,"w":1209,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1069066,"rd":1,"pts":[[0,0.0],[1209,0.0]],"sa":null,"ea":null},{"t":"text","x":78,"y":716.1,"w":548,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1076985,"rd":0,"tx":"⑥ 11.3 高效学习四条件（含免考边界） · 11.4 动作技能正负迁移与转项选材","fs":15,"lh":1.3},{"t":"text","x":78,"y":752.3,"w":1084,"h":108,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1084904,"rd":0,"tx":"• 11.3 高效率学习动作技能的 4 条件：① 建立明确目的和要求(有目的练习≠机械重复)；② 正确选用部分练习法与整体练习法；\n  ③ 合理安排练习时间（集中练习 vs 分布练习）；④ 及时了解练习效果（巩固正确、纠正错误——强化）。⚠️ 王老师明确声明：部分/整体、集中/分布这四种练习法本课考卷不考！\n• 11.4 动作技能的相互作用——迁移（已经形成的技能对另一种技能掌握的影响）：\n  - 【正向迁移（促进）】新 ↔ 原：篮球 ➔ 手球（同为持球类、触压觉促进）、网球 ➔ 匹克球、体操 ➔ 跳水（陈芋汐转项选材的科学依据）；\n  - 【负向迁移（干扰）】原 － 新：网球 ➔ 羽毛球（王老师手腕示范：网球要求手腕前臂固定如钢板，羽毛球要求灵活用腕发力，旧习惯干扰新动作）；\n  - 注：两项技能间也可能没有明显迁移（如学生提及马拉松与百米，视动作结构而定）。","fs":13,"lh":1.38},{"t":"rectangle","x":1320,"y":707.6,"w":775,"h":179.8,"sc":"#c92a2a","bg":"#fff5f5","sw":2,"ss":"solid","r":1,"sd":1092823,"rd":1},{"t":"rectangle","x":1322,"y":709.6,"w":771,"h":35.5,"sc":"transparent","bg":"#ffc9c9","sw":1,"ss":"solid","r":0,"sd":1100742,"rd":1},{"t":"line","x":1328,"y":745.1,"w":759,"h":1,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1108661,"rd":1,"pts":[[0,0.0],[759,0.0]],"sa":null,"ea":null},{"t":"text","x":1333,"y":716.1,"w":364,"h":20,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1116580,"rd":0,"tx":"📝 30% 小论文作业五条红线 · 期末考情边界与辟谣","fs":15,"lh":1.3},{"t":"text","x":1333,"y":752.3,"w":588,"h":126,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1124499,"rd":0,"tx":"• ★30% 小论文作业（12月29日第17周周二上课当堂交，过时不候！）：\n  A4 纸质版(打印/手写皆可，必写姓名+学号)；字数不限，须引用真实论文(期刊/年份/题目)\n  或科普文章(来源/年份/题目)并文内标注；【有任何AI痕迹或假文献一律0分】！\n• 高分秘诀：严禁写宽泛大题“运动对心理健康的作用”(最高砍半只给15分)，务必聚焦单一维度\n  (如锻炼成瘾机制、或对比开放技能 vs 闭锁技能对抑郁/焦虑/脑可塑性的差异及机制)。\n• 考情与辟谣：下周讲最后一章《第十二章 心理技能》；第27节片尾52:52黑板“开卷考”系王老师\n  离场后他人补写，不能作为官方开卷依据！","fs":13,"lh":1.38}]};
+    let sc=0.5,ox=12,oy=12,drag=false,lx=0,ly=0;
+    const vp=document.getElementById('vp'),cv=document.getElementById('cv'),ctx=cv.getContext('2d'),zl=document.getElementById('zl');
+    function jit(v,s,a){const h=Math.sin(s*12.9898)*43758.5453;return v+((h-Math.floor(h))-0.5)*a;}
+    function rr(x,y,w,h,r){const d=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+d,y);ctx.arcTo(x+w,y,x+w,y+h,d);ctx.arcTo(x+w,y+h,x,y+h,d);ctx.arcTo(x,y+h,x,y,d);ctx.arcTo(x,y,x+w,y,d);ctx.closePath();}
+    function drawHead(x1,y1,x2,y2){const a=Math.atan2(y2-y1,x2-x1);ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(x2-10*Math.cos(a-0.48),y2-10*Math.sin(a-0.48));ctx.lineTo(x2,y2);ctx.lineTo(x2-10*Math.cos(a+0.48),y2-10*Math.sin(a+0.48));ctx.stroke();}
+    function renderEls(els,bw,bh,sc,ox,oy){
+      const dpr=window.devicePixelRatio||1,r=vp.getBoundingClientRect();
+      cv.width=Math.max(1,Math.floor(r.width*dpr));cv.height=Math.max(1,Math.floor(r.height*dpr));
+      cv.style.width=r.width+'px';cv.style.height=r.height+'px';
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#ffffff';ctx.fillRect(0,0,r.width,r.height);
+      ctx.save();ctx.translate(ox,oy);ctx.scale(sc,sc);
+      ctx.fillStyle='#e9ecef';for(let x=0;x<bw+80;x+=28){for(let y=0;y<bh+80;y+=28){ctx.fillRect(x,y,1.4,1.4);}}
+      for(const e of els){
+        ctx.save();
+        if(e.t==='rectangle'){
+          const rad=e.rd?Math.min(10,Math.min(e.w,e.h)*0.15):0;
+          if(e.bg&&e.bg!=='transparent'){ctx.fillStyle=e.bg;rr(e.x,e.y,e.w,e.h,rad);ctx.fill();}
+          if(e.sc&&e.sc!=='transparent'){
+            ctx.strokeStyle=e.sc;ctx.lineWidth=e.sw;ctx.setLineDash(e.ss==='dashed'?[7,5]:[]);
+            rr(e.x,e.y,e.w,e.h,rad);ctx.stroke();
+            if(e.r>0&&e.ss==='solid'){ctx.globalAlpha=0.5;ctx.lineWidth=e.sw*0.65;rr(jit(e.x,e.sd,1.1),jit(e.y,e.sd+1,1.1),jit(e.w,e.sd+2,1.1),jit(e.h,e.sd+3,1.1),rad);ctx.stroke();}
+          }
+        }else if(e.t==='line'||e.t==='arrow'){
+          ctx.strokeStyle=e.sc;ctx.lineWidth=e.sw;ctx.lineCap='round';ctx.lineJoin='round';
+          ctx.setLineDash(e.ss==='dashed'?[6,5]:[]);
+          ctx.beginPath();ctx.moveTo(e.x+e.pts[0][0],e.y+e.pts[0][1]);
+          for(let i=1;i<e.pts.length;i++)ctx.lineTo(e.x+e.pts[i][0],e.y+e.pts[i][1]);
+          ctx.stroke();
+          if(e.t==='arrow'&&e.pts.length>=2){
+            const n=e.pts.length;
+            if(e.ea==='arrow') drawHead(e.x+e.pts[n-2][0],e.y+e.pts[n-2][1],e.x+e.pts[n-1][0],e.y+e.pts[n-1][1]);
+            if(e.sa==='arrow') drawHead(e.x+e.pts[1][0],e.y+e.pts[1][1],e.x+e.pts[0][0],e.y+e.pts[0][1]);
+          }
+        }else if(e.t==='text'){
+          ctx.fillStyle=e.sc;ctx.font=`500 ${e.fs}px "PingFang SC", system-ui, sans-serif`;ctx.textBaseline='top';
+          const ls=e.tx.split('\n'),st=e.fs*(e.lh||1.35);
+          for(let i=0;i<ls.length;i++)ctx.fillText(ls[i],e.x,e.y+i*st+1);
+        }
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+    function exportPayload(d){
+      const els=d.els.map((e,i)=>{
+        const b={id:`g_${i}`,type:e.t,x:e.x,y:e.y,width:e.w,height:e.h,angle:0,strokeColor:e.sc,backgroundColor:e.bg,fillStyle:"solid",strokeWidth:e.sw,strokeStyle:e.ss,roughness:e.r,opacity:100,groupIds:[],frameId:null,roundness:e.rd?{type:3}:null,seed:e.sd,version:1,versionNonce:e.sd+9,isDeleted:false,boundElements:[],updated:1763313600000,link:null,locked:false};
+        if(e.t==='text')Object.assign(b,{text:e.tx,fontSize:e.fs,fontFamily:1,textAlign:"left",verticalAlign:"top",containerId:null,originalText:e.tx,lineHeight:e.lh});
+        else if(e.pts)Object.assign(b,{points:e.pts,lastCommittedPoint:null,startBinding:null,endBinding:null,startArrowhead:e.sa||null,endArrowhead:e.ea||null});
+        return b;
+      });
+      const a=document.createElement("a");
+      a.href=URL.createObjectURL(new Blob([JSON.stringify({type:"excalidraw",version:2,source:"https://excalidraw.com",elements:els,appState:{gridSize:null,viewBackgroundColor:"#ffffff"},files:{}},null,2)],{type:"application/json"}));
+      a.download=d.name;a.click();
+    }
+    function setActive(btn){document.querySelectorAll('button[onclick^="focusZone"],button[onclick^="fitView"]').forEach(b=>b.classList.remove('active-zone'));if(btn)btn.classList.add('active-zone');}
+    function draw(){renderEls(DATA.els,DATA.w,DATA.h,sc,ox,oy);zl.textContent=Math.round(sc*100)+'%';}
+    function fitView(btn){if(btn)setActive(btn);const r=vp.getBoundingClientRect();sc=Math.min((r.width-24)/DATA.w,(r.height-24)/DATA.h,1.1);ox=(r.width-DATA.w*sc)/2;oy=Math.max(10,(r.height-DATA.h*sc)/2);draw();}
+    function focusZone(zx,zy,zw,zh,btn){if(btn)setActive(btn);const r=vp.getBoundingClientRect();sc=Math.min(1.5,Math.min((r.width-32)/zw,(r.height-32)/zh));ox=(r.width-zw*sc)/2-zx*sc;oy=(r.height-zh*sc)/2-zy*sc;draw();}
+    function zoomBy(f,cx,cy){const r=vp.getBoundingClientRect();cx=cx??r.width/2;cy=cy??r.height/2;const ns=Math.min(2.8,Math.max(0.22,sc*f));ox=cx-(cx-ox)*(ns/sc);oy=cy-(cy-oy)*(ns/sc);sc=ns;draw();}
+    function exportEx(){exportPayload(DATA);}
+    vp.addEventListener('mousedown',e=>{drag=true;lx=e.clientX;ly=e.clientY;});
+    window.addEventListener('mousemove',e=>{if(!drag)return;ox+=e.clientX-lx;oy+=e.clientY-ly;lx=e.clientX;ly=e.clientY;draw();});
+    window.addEventListener('mouseup',()=>drag=false);
+    vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect();zoomBy(e.deltaY<0?1.12:0.89,e.clientX-r.left,e.clientY-r.top);},{passive:false});
+    let tMode=0,tx=0,ty=0,startDist=0;
+    function tDist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);}
+    function tMid(t,r){return [(t[0].clientX+t[1].clientX)/2-r.left,(t[0].clientY+t[1].clientY)/2-r.top];}
+    vp.addEventListener('touchstart',e=>{if(e.touches.length===1){tMode=1;tx=e.touches[0].clientX;ty=e.touches[0].clientY;}else if(e.touches.length===2){tMode=2;startDist=tDist(e.touches);}},{passive:false});
+    vp.addEventListener('touchmove',e=>{e.preventDefault();if(tMode===1&&e.touches.length===1){ox+=e.touches[0].clientX-tx;oy+=e.touches[0].clientY-ty;tx=e.touches[0].clientX;ty=e.touches[0].clientY;draw();}else if(tMode===2&&e.touches.length===2){const nd=tDist(e.touches);if(startDist>5){const r=vp.getBoundingClientRect(),[cx,cy]=tMid(e.touches,r);zoomBy(nd/startDist,cx,cy);startDist=nd;}}},{passive:false});
+    vp.addEventListener('touchend',()=>tMode=0);
+    window.addEventListener('resize',()=>fitView());
+    setTimeout(()=>{
+      const p=new URLSearchParams(location.search);
+      const zn=p.get('zone');
+      const zBtns=Array.from(document.querySelectorAll('button[onclick^="focusZone"]'));
+      if(zn!==null&&zBtns[parseInt(zn,10)-1]){zBtns[parseInt(zn,10)-1].click();}
+      else if(window.innerWidth<640&&zBtns[0]&&!p.has('overview')){zBtns[0].click();}
+      else{fitView();}
+    },40);
+  </script>
+</body>
+</html>

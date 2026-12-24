@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>第十章《运动活动的注意状态》｜双画风切换白板</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style>
+    :root {
+      --background: #f8fafc; --foreground: #0f172a; --card: #ffffff;
+      --card-border: #e2e8f0; --border: #cbd5e1; --muted-foreground: #64748b;
+      --primary: #2563eb; --primary-foreground: #ffffff;
+      --secondary: #eff6ff; --secondary-foreground: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: var(--background); color: var(--foreground);
+      -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none;
+    }
+    body { padding: 8px; display: flex; flex-direction: column; }
+    body > div { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; height: 100%; }
+    body > div > div:first-child {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px 10px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 6px; font-size: 12px; flex-shrink: 0;
+    }
+    body > div > div:first-child > div { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    button {
+      font-family: inherit; font-size: 12px; line-height: 1.25; white-space: nowrap;
+      padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--card); color: var(--foreground); cursor: pointer; font-weight: 500;
+    }
+    button:hover { background: #f1f5f9; }
+    button.active-btn, button.active-zone {
+      background: var(--primary) !important; color: var(--primary-foreground) !important;
+      border-color: var(--primary) !important; font-weight: 600;
+    }
+    button.sec-btn {
+      background: var(--secondary) !important; color: var(--secondary-foreground) !important;
+      border-color: #bfdbfe !important; font-weight: 600;
+    }
+    #vp {
+      position: relative; width: 100%; flex: 1; min-height: 0;
+      border-radius: 10px; border: 1px solid var(--border); background: #ffffff;
+      overflow: hidden; cursor: grab; touch-action: none;
+    }
+    #vp:active { cursor: grabbing; }
+    #vp > .tip {
+      position: absolute; bottom: 8px; left: 8px; right: 8px; width: fit-content; max-width: calc(100% - 16px);
+      padding: 4px 9px; border-radius: 7px; background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border); font-size: 11px; color: var(--muted-foreground);
+      pointer-events: none;
+    }
+    #zl { font-family: ui-monospace, monospace; min-width: 42px; text-align: center; color: var(--muted-foreground); }
+    @media (max-width: 680px) {
+      body { padding: 5px; }
+      body > div { gap: 5px; }
+      body > div > div:first-child {
+        flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        padding: 5px 8px; justify-content: flex-start; scrollbar-width: none;
+      }
+      body > div > div:first-child::-webkit-scrollbar { display: none; }
+      body > div > div:first-child > div { flex-wrap: nowrap; flex-shrink: 0; }
+      button { padding: 4px 8px; font-size: 11.5px; }
+      #vp > .tip { font-size: 10.5px; padding: 3px 7px; }
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <div>
+      <div>
+        <button id="b-s1" onclick="sw('s1')" class="active-btn">画风 1：四象限·100L 资源·纸筒与三定向卡</button>
+        <button id="b-s2" onclick="sw('s2')">画风 2：全章六步串讲图</button>
+      </div>
+      <div>
+        <button onclick="zoomBy(1.2)">＋</button>
+        <span id="zl">100%</span>
+        <button onclick="zoomBy(1/1.2)">－</button>
+        <button onclick="fit()">适配</button>
+        <button onclick="dl()" class="sec-btn">⬇ 导出 .excalidraw</button>
+      </div>
+    </div>
+    <div id="vp">
+      <canvas id="cv"></canvas>
+      <div class="tip">💡 单指/鼠标拖拽 · 双指/滚轮缩放 · 顶部切换双画风</div>
+    </div>
+  </div>
+  <script>
+    const DATA = {
+      s1: {"w":1282,"h":670,"name":"第10章注意状态_画风1_100L资源四注意方式与反应延迟卡.excalidraw","els":[{"t":"text","x":44,"y":24,"w":938,"h":29,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":791901,"rd":0,"tx":"第十章《运动活动的注意状态》核心原理卡：四注意方式 · 100L 资源与双任务 · 纸筒与三定向","fs":21,"lh":1.35},{"t":"text","x":44,"y":54,"w":581,"h":18,"sc":"#6c757d","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":799820,"rd":0,"tx":"对齐王老师第 24–25 课 45 页 PPT 与右黑板两组板书（100L 容量圆 + 球桌大斜角反应延迟）","fs":13,"lh":1.35},{"t":"rectangle","x":44,"y":90,"w":560,"h":410,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":807739,"rd":1},{"t":"rectangle","x":46,"y":92,"w":556,"h":34,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":815658,"rd":1},{"t":"line","x":52,"y":126,"w":544,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":823577,"rd":1,"pts":[[0,0],[544,0]],"sa":null,"ea":null},{"t":"text","x":58,"y":98,"w":365,"h":21,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":831496,"rd":0,"tx":"① 奈德弗 4 种注意方式（范围广/窄 × 方向外/内）","fs":15,"lh":1.35},{"t":"arrow","x":324,"y":458,"w":1,"h":306,"sc":"#495057","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":839415,"rd":1,"pts":[[0,0],[0,-306]],"sa":"arrow","ea":"arrow"},{"t":"arrow","x":74,"y":308,"w":500,"h":1,"sc":"#495057","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":847334,"rd":1,"pts":[[0,0],[500,0]],"sa":"arrow","ea":"arrow"},{"t":"text","x":300,"y":132,"w":50,"h":17,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":855253,"rd":0,"tx":"外部信息","fs":12,"lh":1.35},{"t":"text","x":300,"y":462,"w":50,"h":17,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":863172,"rd":0,"tx":"内部信息","fs":12,"lh":1.35},{"t":"text","x":58,"y":286,"w":25,"h":17,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":871091,"rd":0,"tx":"广阔","fs":12,"lh":1.35},{"t":"text","x":560,"y":286,"w":25,"h":17,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":879010,"rd":0,"tx":"狭窄","fs":12,"lh":1.35},{"t":"rectangle","x":70,"y":162,"w":232,"h":118,"sc":"#2f9e44","bg":"#ebfbee","sw":1.5,"ss":"solid","r":1,"sd":886929,"rd":1},{"t":"text","x":80,"y":170,"w":147,"h":69,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":894848,"rd":0,"tx":"广阔—外部注意\n• 同时扫全场复杂变化\n• 例：足球/篮球传球前看\n  10队友+11对手，预测强","fs":12,"lh":1.42},{"t":"rectangle","x":346,"y":162,"w":232,"h":118,"sc":"#d9480f","bg":"#fff4e6","sw":1.5,"ss":"solid","r":1,"sd":902767,"rd":1},{"t":"text","x":356,"y":170,"w":151,"h":69,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":910686,"rd":0,"tx":"狭窄—外部注意\n• 反应瞬间盯少数外部信号\n• 例：守门员防点球、\n  棒球击球手盯来球瞬间","fs":12,"lh":1.42},{"t":"rectangle","x":70,"y":330,"w":232,"h":118,"sc":"#5f3dc4","bg":"#f3f0ff","sw":1.5,"ss":"solid","r":1,"sd":918605,"rd":1},{"t":"text","x":80,"y":338,"w":151,"h":69,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":926524,"rd":0,"tx":"广阔—内部注意\n• 脑中搜索分析多种可能\n• 例：棋手调取棋谱、\n  教练制定战术与训练计划","fs":12,"lh":1.42},{"t":"rectangle","x":346,"y":330,"w":232,"h":118,"sc":"#c92a2a","bg":"#fff5f5","sw":1.5,"ss":"solid","r":1,"sd":934443,"rd":1},{"t":"text","x":356,"y":338,"w":151,"h":69,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":942362,"rd":0,"tx":"狭窄—内部注意\n• 敏感把握单一身体感觉\n• 例：射击稳住身体执行、\n  跳水体操逐项体会动作感","fs":12,"lh":1.42},{"t":"rectangle","x":632,"y":90,"w":610,"h":250,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":950281,"rd":1},{"t":"rectangle","x":634,"y":92,"w":606,"h":34,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":958200,"rd":1},{"t":"line","x":640,"y":126,"w":594,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":966119,"rd":1,"pts":[[0,0],[594,0]],"sa":null,"ea":null},{"t":"text","x":646,"y":98,"w":412,"h":21,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":974038,"rd":0,"tx":"② 右黑板「100L 油箱」：注意容量有限 + 双任务范式测量","fs":15,"lh":1.35},{"t":"line","x":756.0,"y":208.0,"w":92.0,"h":84.0,"sc":"#2f9e44","bg":"transparent","sw":2.5,"ss":"solid","r":1,"sd":981957,"rd":1,"pts":[[0.0,0.0],[-0.7,7.3],[-2.8,14.4],[-6.2,21.0],[-10.8,27.0],[-16.4,32.2],[-23.0,36.4],[-30.3,39.5],[-38.0,41.4],[-46.0,42.0],[-54.0,41.4],[-61.7,39.5],[-69.0,36.4],[-75.6,32.2],[-81.2,27.0],[-85.8,21.0],[-89.2,14.4],[-91.3,7.3],[-92.0,0.0],[-91.3,-7.3],[-89.2,-14.4],[-85.8,-21.0],[-81.2,-27.0],[-75.6,-32.2],[-69.0,-36.4],[-61.7,-39.5],[-54.0,-41.4],[-46.0,-42.0],[-38.0,-41.4],[-30.3,-39.5],[-23.0,-36.4],[-16.4,-32.2],[-10.8,-27.0],[-6.2,-21.0],[-2.8,-14.4],[-0.7,-7.3],[0.0,0.0]],"sa":null,"ea":null},{"t":"text","x":686,"y":144,"w":36,"h":22,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":989876,"rd":0,"tx":"100L","fs":16,"lh":1.35},{"t":"text","x":676,"y":196,"w":50,"h":17,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":997795,"rd":0,"tx":"有限容量","fs":12,"lh":1.35},{"t":"text","x":770,"y":162,"w":64,"h":70,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1005714,"rd":0,"tx":"运球\n进攻\n防守\n思考(计划)","fs":12,"lh":1.45},{"t":"rectangle","x":857,"y":138,"w":368,"h":92,"sc":"#2f9e44","bg":"#f8f9fa","sw":1.5,"ss":"solid","r":1,"sd":1013633,"rd":1},{"t":"text","x":867,"y":144,"w":290,"h":53,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1021552,"rd":0,"tx":"同样大小的两个圆（P29 篮球双饼图）：\n• 新手：运球占约 7 成，计划/攻/防各剩 ~1 成\n• 高手：运球高度熟练仅占 ~1 成，余力观察与计划","fs":12,"lh":1.45},{"t":"rectangle","x":857,"y":238,"w":368,"h":90,"sc":"#d9480f","bg":"#fff9db","sw":1.5,"ss":"solid","r":1,"sd":1029471,"rd":1},{"t":"text","x":867,"y":244,"w":283,"h":53,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1037390,"rd":0,"tx":"双任务范式（主任务运动 + 次任务简单反应时）：\n① 固定动作换人 ➔ 测熟练度（省油者次任务快）\n② 固定人换阶段 ➔ 探明动作哪一时期最费注意","fs":12,"lh":1.45},{"t":"rectangle","x":632,"y":356,"w":610,"h":274,"sc":"#c92a2a","bg":"#fffcf8","sw":2,"ss":"solid","r":1,"sd":1045309,"rd":1},{"t":"rectangle","x":634,"y":358,"w":606,"h":34,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":1053228,"rd":1},{"t":"line","x":640,"y":392,"w":594,"h":1,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1061147,"rd":1,"pts":[[0,0],[594,0]],"sa":null,"ea":null},{"t":"text","x":646,"y":364,"w":382,"h":21,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1069066,"rd":0,"tx":"③ 压力窄化(纸筒) · 心理不应期(球桌) · 比赛三定向","fs":15,"lh":1.35},{"t":"rectangle","x":646,"y":404,"w":282,"h":102,"sc":"#c92a2a","bg":"#fff5f5","sw":1.5,"ss":"solid","r":1,"sd":1076985,"rd":1},{"t":"text","x":656,"y":410,"w":197,"h":69,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1084904,"rd":0,"tx":"高唤醒「纸筒窄化」与 Choking：\n• 重要赛/关键分/关键人围观\n• 生理紧张 + 注意内转/变窄/僵化\n• 漏看有效线索 ➔ 表现受损","fs":12,"lh":1.42},{"t":"rectangle","x":940,"y":404,"w":288,"h":102,"sc":"#5f3dc4","bg":"#f3f0ff","sw":1.5,"ss":"solid","r":1,"sd":1092823,"rd":1},{"t":"text","x":950,"y":410,"w":231,"h":69,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1100742,"rd":0,"tx":"警觉 · 警戒 · 心理不应期(PRP)：\n• 警觉(短时:跳水) vs 警戒(长时:守门)\n• 右黑板球桌：短间隔连打同一大斜角\n• 两刺激间隔短 ➔ 第二反应时间延长","fs":12,"lh":1.42},{"t":"rectangle","x":646,"y":516,"w":582,"h":100,"sc":"#1971c2","bg":"#e7f5ff","sw":1.5,"ss":"solid","r":1,"sd":1108661,"rd":1},{"t":"text","x":656,"y":522,"w":501,"h":70,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1116580,"rd":0,"tx":"★ 比赛心理定向三句话（10.4 赛场落地，记住三个人物）：\n• 过程定向（做什么）：盯可控动作与技战术，不空想名次（朱启南一枪一枪打对）\n• 当前定向（哪一刻）：比一场甩一场，呼吸/微笑/表象拉回当下（纳达尔忘上一分）\n• 主位定向（谁可控）：盯自己体能战术，不盯追兵与裁判（反例：萨维丽回头看吃红牌）","fs":12,"lh":1.44},{"t":"rectangle","x":44,"y":514,"w":560,"h":97.6,"sc":"#5f3dc4","bg":"#f8f9fa","sw":2,"ss":"solid","r":1,"sd":1124499,"rd":1},{"t":"rectangle","x":46,"y":516,"w":556,"h":31.9,"sc":"transparent","bg":"#f3f0ff","sw":1,"ss":"solid","r":0,"sd":1132418,"rd":1},{"t":"line","x":52,"y":547.9,"w":544,"h":1,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1140337,"rd":1,"pts":[[0,0.0],[544,0.0]],"sa":null,"ea":null},{"t":"text","x":55,"y":521.1,"w":366,"h":19,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1148256,"rd":0,"tx":"★ 易混提醒：项目不钉死在一角，看当前时刻在注意什么","fs":14,"lh":1.3},{"t":"text","x":55,"y":553.9,"w":344,"h":50,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1156175,"rd":0,"tx":"• 同一项目要动态切换：足球扫全场找空当(广外) ➔ 防点球\n  盯球脚(窄外) ➔ 暂停比战术(广内) ➔ 调射门发力感(窄内)\n• 射击为何先画问号？瞄靶属外部，但击发稳身体重狭窄内部","fs":12,"lh":1.38}]},
+      s2: {"w":1344,"h":518,"name":"第10章注意状态_画风2_全章六步串讲图.excalidraw","els":[{"t":"text","x":44,"y":24,"w":609,"h":30,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":791901,"rd":0,"tx":"第十章《运动活动的注意状态》—— 按课堂推进的六步串讲图","fs":22,"lh":1.35},{"t":"text","x":44,"y":54,"w":619,"h":18,"sc":"#6c757d","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":799820,"rd":0,"tx":"顺着「为什么难集中 ➔ 分四格 ➔ 压力窄化 ➔ 100L与双任务 ➔ 警觉/不应期 ➔ 赛场三定向」一遍记牢","fs":13,"lh":1.35},{"t":"rectangle","x":44,"y":86,"w":560,"h":101.2,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":807739,"rd":1},{"t":"rectangle","x":46,"y":88,"w":556,"h":34.2,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":815658,"rd":1},{"t":"line","x":52,"y":122.2,"w":544,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":823577,"rd":1,"pts":[[0,0.0],[544,0.0]],"sa":null,"ea":null},{"t":"text","x":56,"y":93.8,"w":323,"h":20,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":831496,"rd":0,"tx":"第 1 步：教练喊“集中注意力”到底少了什么？","fs":15,"lh":1.3},{"t":"text","x":56,"y":128.8,"w":426,"h":50,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":839415,"rd":0,"tx":"• 反例：打乒乓同时记上肢动作词也互相抢油；外科医生熟练能边手术边聊天\n• 贪玩小孩比喻：硬喊“专心比赛”反而占满脑子，长时间高度集中极耗精力\n• 三个核心动作：快速关注有效线索 · 迅速切换专注点 · 阻断内外干扰","fs":12,"lh":1.38},{"t":"rectangle","x":724,"y":86,"w":580,"h":101.2,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":847334,"rd":1},{"t":"rectangle","x":726,"y":88,"w":576,"h":34.2,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":855253,"rd":1},{"t":"line","x":732,"y":122.2,"w":564,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":863172,"rd":1,"pts":[[0,0.0],[564,0.0]],"sa":null,"ea":null},{"t":"text","x":736,"y":93.8,"w":395,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":871091,"rd":0,"tx":"第 2 步：10.1 注意拆成两问变四格，怎么测又怎么练？","fs":15,"lh":1.3},{"t":"text","x":736,"y":128.8,"w":469,"h":50,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":879010,"rd":0,"tx":"• 范围（广/窄）× 方向（外/内）➔ 奈德弗 4 种注意方式（环境变快重外部）\n• TAIS 17 分量表 144 题（6 个注意分量表：BET/OET/BIT/OIT/NAR/RED，了解）\n• 测就是为了干预：接双落球（窄外盯释放）与多目标追踪 MOT（100球追10亮球）","fs":12,"lh":1.38},{"t":"arrow","x":604,"y":136.6,"w":120,"h":1,"sc":"#1971c2","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":886929,"rd":1,"pts":[[0,0.0],[120,0.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":620.5,"y":115.6,"w":87,"h":21,"sc":"#1971c2","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":894848,"rd":1},{"t":"text","x":626.5,"y":118.6,"w":75,"h":15,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":902767,"rd":0,"tx":"拆解注意结构","fs":12,"lh":1.25},{"t":"rectangle","x":44,"y":231.2,"w":560,"h":101.2,"sc":"#c92a2a","bg":"#fff5f5","sw":2,"ss":"solid","r":1,"sd":910686,"rd":1},{"t":"rectangle","x":46,"y":233.2,"w":556,"h":34.2,"sc":"transparent","bg":"#ffc9c9","sw":1,"ss":"solid","r":0,"sd":918605,"rd":1},{"t":"line","x":52,"y":267.4,"w":544,"h":1,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":926524,"rd":1,"pts":[[0,0.0],[544,0.0]],"sa":null,"ea":null},{"t":"text","x":56,"y":239.0,"w":421,"h":20,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":934443,"rd":0,"tx":"第 3 步：紧张为何让高手也犯低级错（纸筒与 Choking）？","fs":15,"lh":1.3},{"t":"text","x":56,"y":274.0,"w":447,"h":50,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":942362,"rd":0,"tx":"• 吵架听不见劝、领奖没见祝贺 ➔ 高唤醒导致注意范围缩小（像透过卫生纸筒）\n• Choking：重要赛/关键分/围观 ➔ 生理紧绷 + 注意内转窄化僵化 ➔ 表现受损\n• 辨析：点球主动缩窄看关键点是好事；高压下把该看的线索漏掉才致命","fs":12,"lh":1.38},{"t":"rectangle","x":724,"y":231.2,"w":580,"h":101.2,"sc":"#d9480f","bg":"#fffcf8","sw":2,"ss":"solid","r":1,"sd":950281,"rd":1},{"t":"rectangle","x":726,"y":233.2,"w":576,"h":34.2,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":958200,"rd":1},{"t":"line","x":732,"y":267.4,"w":564,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":966119,"rd":1,"pts":[[0,0.0],[564,0.0]],"sa":null,"ea":null},{"t":"text","x":736,"y":239.0,"w":437,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":974038,"rd":0,"tx":"第 4 步：10.2 同样 100L，高手多出来的油从哪来、怎么量？","fs":15,"lh":1.3},{"t":"text","x":736,"y":274.0,"w":489,"h":50,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":981957,"rd":0,"tx":"• 篮球 100L 容量圆：新手运球占大头，高手运球自动化省油给计划与攻防\n• 双任务范式（主任务 + 简单反应时）：①换人评技能熟练度 ②换阶段找耗注意时段\n• 改进两招：选择性注意（别抗拒白熊，改盯当前动作）+ 模拟适应（熟悉客场喝倒彩）","fs":12,"lh":1.38},{"t":"arrow","x":1014.0,"y":187.2,"w":690.0,"h":44.0,"sc":"#c92a2a","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":989876,"rd":1,"pts":[[0.0,0.0],[0.0,22.0],[-690.0,22.0],[-690.0,44.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":255.5,"y":194.2,"w":137,"h":21,"sc":"#c92a2a","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":997795,"rd":1},{"t":"text","x":261.5,"y":197.2,"w":125,"h":15,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1005714,"rd":0,"tx":"情绪拉高唤醒会怎样？","fs":12,"lh":1.25},{"t":"arrow","x":604,"y":281.8,"w":120,"h":1,"sc":"#d9480f","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1013633,"rd":1,"pts":[[0,0.0],[120,0.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":614.0,"y":260.8,"w":100,"h":21,"sc":"#d9480f","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":1021552,"rd":1},{"t":"text","x":620.0,"y":263.8,"w":88,"h":15,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1029471,"rd":0,"tx":"资源如何分配？","fs":12,"lh":1.25},{"t":"rectangle","x":44,"y":376.4,"w":560,"h":101.2,"sc":"#5f3dc4","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1037390,"rd":1},{"t":"rectangle","x":46,"y":378.4,"w":556,"h":34.2,"sc":"transparent","bg":"#f3f0ff","sw":1,"ss":"solid","r":0,"sd":1045309,"rd":1},{"t":"line","x":52,"y":412.6,"w":544,"h":1,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1053228,"rd":1,"pts":[[0,0.0],[544,0.0]],"sa":null,"ea":null},{"t":"text","x":56,"y":384.2,"w":380,"h":20,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1061147,"rd":0,"tx":"第 5 步：10.3 守多久？第二个信号来得太快会怎样？","fs":15,"lh":1.3},{"t":"text","x":56,"y":419.2,"w":471,"h":50,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1069066,"rd":0,"tx":"• 警觉（短时准备：跳水起跳）vs 警戒（长时准备：守门员持续防射门）\n• 心理不应期（PRP）：两刺激间隔短，第二反应时间延长（疲劳疾病也会延长反应）\n• 右黑板球桌：刚追大斜角回位又打原处更吃力；图 11-7 短间隔第二反应点更高","fs":12,"lh":1.38},{"t":"rectangle","x":724,"y":376.4,"w":580,"h":101.2,"sc":"#0b7285","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1076985,"rd":1},{"t":"rectangle","x":726,"y":378.4,"w":576,"h":34.2,"sc":"transparent","bg":"#e3fafc","sw":1,"ss":"solid","r":0,"sd":1084904,"rd":1},{"t":"line","x":732,"y":412.6,"w":564,"h":1,"sc":"#0b7285","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1092823,"rd":1,"pts":[[0,0.0],[564,0.0]],"sa":null,"ea":null},{"t":"text","x":736,"y":384.2,"w":348,"h":20,"sc":"#0b7285","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1100742,"rd":0,"tx":"第 6 步：10.4 随队心理老师给运动员哪三句话？","fs":15,"lh":1.3},{"t":"text","x":736,"y":419.2,"w":532,"h":50,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1108661,"rd":0,"tx":"• 过程定向（做什么：朱启南盯每一枪动作）· 当前定向（哪一刻：纳达尔甩掉上一分）\n• 主位定向（谁可控：管己方技战术；反例萨维丽回头看王丽萍追兵、想金牌吃红牌）\n• 章末 4 题：练习 1 对 / 练习 2 选 C 注意广度 / 思考 1 一心二用 / 思考 2 双任务设计","fs":12,"lh":1.38},{"t":"arrow","x":1014.0,"y":332.4,"w":690.0,"h":44.0,"sc":"#5f3dc4","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1116580,"rd":1,"pts":[[0.0,0.0],[0.0,22.0],[-690.0,22.0],[-690.0,44.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":261.5,"y":339.4,"w":125,"h":21,"sc":"#5f3dc4","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":1124499,"rd":1},{"t":"text","x":267.5,"y":342.4,"w":113,"h":15,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1132418,"rd":0,"tx":"时间维度与连续刺激","fs":12,"lh":1.25},{"t":"arrow","x":604,"y":427.0,"w":120,"h":1,"sc":"#0b7285","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":1140337,"rd":1,"pts":[[0,0.0],[120,0.0]],"sa":null,"ea":"arrow"},{"t":"rectangle","x":608.0,"y":406.0,"w":112,"h":21,"sc":"#0b7285","bg":"#ffffff","sw":1,"ss":"solid","r":0,"sd":1148256,"rd":1},{"t":"text","x":614.0,"y":409.0,"w":100,"h":15,"sc":"#0b7285","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1156175,"rd":0,"tx":"赛场最佳心理定向","fs":12,"lh":1.25}]}
+    };
+    let cur='s1',sc=0.6,ox=8,oy=8,drag=false,lx=0,ly=0;
+    const vp=document.getElementById('vp'),cv=document.getElementById('cv'),ctx=cv.getContext('2d'),zl=document.getElementById('zl');
+    function jit(v,s,a){const h=Math.sin(s*12.9898)*43758.5453;return v+((h-Math.floor(h))-0.5)*a;}
+    function rr(x,y,w,h,r){const d=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+d,y);ctx.arcTo(x+w,y,x+w,y+h,d);ctx.arcTo(x+w,y+h,x,y+h,d);ctx.arcTo(x,y+h,x,y,d);ctx.arcTo(x,y,x+w,y,d);ctx.closePath();}
+    function drawHead(x1,y1,x2,y2){const a=Math.atan2(y2-y1,x2-x1);ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(x2-10*Math.cos(a-0.48),y2-10*Math.sin(a-0.48));ctx.lineTo(x2,y2);ctx.lineTo(x2-10*Math.cos(a+0.48),y2-10*Math.sin(a+0.48));ctx.stroke();}
+    function renderEls(els,bw,bh,sc,ox,oy){
+      const dpr=window.devicePixelRatio||1,r=vp.getBoundingClientRect();
+      cv.width=Math.max(1,Math.floor(r.width*dpr));cv.height=Math.max(1,Math.floor(r.height*dpr));
+      cv.style.width=r.width+'px';cv.style.height=r.height+'px';
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#ffffff';ctx.fillRect(0,0,r.width,r.height);
+      ctx.save();ctx.translate(ox,oy);ctx.scale(sc,sc);
+      ctx.fillStyle='#e9ecef';for(let x=0;x<bw+80;x+=28){for(let y=0;y<bh+80;y+=28){ctx.fillRect(x,y,1.4,1.4);}}
+      for(const e of els){
+        ctx.save();
+        if(e.t==='rectangle'){
+          const rad=e.rd?Math.min(10,Math.min(e.w,e.h)*0.15):0;
+          if(e.bg&&e.bg!=='transparent'){ctx.fillStyle=e.bg;rr(e.x,e.y,e.w,e.h,rad);ctx.fill();}
+          if(e.sc&&e.sc!=='transparent'){
+            ctx.strokeStyle=e.sc;ctx.lineWidth=e.sw;ctx.setLineDash(e.ss==='dashed'?[7,5]:[]);
+            rr(e.x,e.y,e.w,e.h,rad);ctx.stroke();
+            if(e.r>0&&e.ss==='solid'){ctx.globalAlpha=0.5;ctx.lineWidth=e.sw*0.65;rr(jit(e.x,e.sd,1.1),jit(e.y,e.sd+1,1.1),jit(e.w,e.sd+2,1.1),jit(e.h,e.sd+3,1.1),rad);ctx.stroke();}
+          }
+        }else if(e.t==='line'||e.t==='arrow'){
+          ctx.strokeStyle=e.sc;ctx.lineWidth=e.sw;ctx.lineCap='round';ctx.lineJoin='round';
+          ctx.setLineDash(e.ss==='dashed'?[6,5]:[]);
+          ctx.beginPath();ctx.moveTo(e.x+e.pts[0][0],e.y+e.pts[0][1]);
+          for(let i=1;i<e.pts.length;i++)ctx.lineTo(e.x+e.pts[i][0],e.y+e.pts[i][1]);
+          ctx.stroke();
+          if(e.t==='arrow'&&e.pts.length>=2){
+            const n=e.pts.length;
+            if(e.ea==='arrow') drawHead(e.x+e.pts[n-2][0],e.y+e.pts[n-2][1],e.x+e.pts[n-1][0],e.y+e.pts[n-1][1]);
+            if(e.sa==='arrow') drawHead(e.x+e.pts[1][0],e.y+e.pts[1][1],e.x+e.pts[0][0],e.y+e.pts[0][1]);
+          }
+        }else if(e.t==='text'){
+          ctx.fillStyle=e.sc;ctx.font=`500 ${e.fs}px "PingFang SC", system-ui, sans-serif`;ctx.textBaseline='top';
+          const ls=e.tx.split('\n'),st=e.fs*(e.lh||1.35);
+          for(let i=0;i<ls.length;i++)ctx.fillText(ls[i],e.x,e.y+i*st+1);
+        }
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+    function exportPayload(d){
+      const els=d.els.map((e,i)=>{
+        const b={id:`g_${i}`,type:e.t,x:e.x,y:e.y,width:e.w,height:e.h,angle:0,strokeColor:e.sc,backgroundColor:e.bg,fillStyle:"solid",strokeWidth:e.sw,strokeStyle:e.ss,roughness:e.r,opacity:100,groupIds:[],frameId:null,roundness:e.rd?{type:3}:null,seed:e.sd,version:1,versionNonce:e.sd+9,isDeleted:false,boundElements:[],updated:1763313600000,link:null,locked:false};
+        if(e.t==='text')Object.assign(b,{text:e.tx,fontSize:e.fs,fontFamily:1,textAlign:"left",verticalAlign:"top",containerId:null,originalText:e.tx,lineHeight:e.lh});
+        else if(e.pts)Object.assign(b,{points:e.pts,lastCommittedPoint:null,startBinding:null,endBinding:null,startArrowhead:e.sa||null,endArrowhead:e.ea||null});
+        return b;
+      });
+      const a=document.createElement("a");
+      a.href=URL.createObjectURL(new Blob([JSON.stringify({type:"excalidraw",version:2,source:"https://excalidraw.com",elements:els,appState:{gridSize:null,viewBackgroundColor:"#ffffff"},files:{}},null,2)],{type:"application/json"}));
+      a.download=d.name;a.click();
+    }
+    function draw(){const d=DATA[cur];renderEls(d.els,d.w,d.h,sc,ox,oy);zl.textContent=Math.round(sc*100)+'%';}
+    function fit(){const d=DATA[cur],r=vp.getBoundingClientRect();sc=Math.min((r.width-20)/d.w,(r.height-20)/d.h,1.2);ox=(r.width-d.w*sc)/2;oy=Math.max(10,(r.height-d.h*sc)/2);draw();}
+    function zoomBy(f,cx,cy){const r=vp.getBoundingClientRect();cx=cx??r.width/2;cy=cy??r.height/2;const ns=Math.min(2.8,Math.max(0.25,sc*f));ox=cx-(cx-ox)*(ns/sc);oy=cy-(cy-oy)*(ns/sc);sc=ns;draw();}
+    function sw(k){cur=k;document.getElementById('b-s1').className=k==='s1'?'active-btn':'';document.getElementById('b-s2').className=k==='s2'?'active-btn':'';fit();}
+    function dl(){exportPayload(DATA[cur]);}
+    vp.addEventListener('mousedown',e=>{drag=true;lx=e.clientX;ly=e.clientY;});
+    window.addEventListener('mousemove',e=>{if(!drag)return;ox+=e.clientX-lx;oy+=e.clientY-ly;lx=e.clientX;ly=e.clientY;draw();});
+    window.addEventListener('mouseup',()=>drag=false);
+    vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect();zoomBy(e.deltaY<0?1.12:0.89,e.clientX-r.left,e.clientY-r.top);},{passive:false});
+    let tMode=0,tx=0,ty=0,startDist=0;
+    function tDist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);}
+    function tMid(t,r){return [(t[0].clientX+t[1].clientX)/2-r.left,(t[0].clientY+t[1].clientY)/2-r.top];}
+    vp.addEventListener('touchstart',e=>{if(e.touches.length===1){tMode=1;tx=e.touches[0].clientX;ty=e.touches[0].clientY;}else if(e.touches.length===2){tMode=2;startDist=tDist(e.touches);}},{passive:false});
+    vp.addEventListener('touchmove',e=>{e.preventDefault();if(tMode===1&&e.touches.length===1){ox+=e.touches[0].clientX-tx;oy+=e.touches[0].clientY-ty;tx=e.touches[0].clientX;ty=e.touches[0].clientY;draw();}else if(tMode===2&&e.touches.length===2){const nd=tDist(e.touches);if(startDist>5){const r=vp.getBoundingClientRect(),[cx,cy]=tMid(e.touches,r);zoomBy(nd/startDist,cx,cy);startDist=nd;}}},{passive:false});
+    vp.addEventListener('touchend',()=>tMode=0);
+    window.addEventListener('resize',fit);
+    setTimeout(()=>{const p=new URLSearchParams(location.search);const st=p.get('style');if(st==='s2')sw('s2');else fit();},30);
+  </script>
+</body>
+</html>
