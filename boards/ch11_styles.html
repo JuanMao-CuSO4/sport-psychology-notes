@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>第十一章《动作技能的形成过程》｜双画风切换白板</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style>
+    :root {
+      --background: #f8fafc; --foreground: #0f172a; --card: #ffffff;
+      --card-border: #e2e8f0; --border: #cbd5e1; --muted-foreground: #64748b;
+      --primary: #2563eb; --primary-foreground: #ffffff;
+      --secondary: #eff6ff; --secondary-foreground: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: var(--background); color: var(--foreground);
+      -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none;
+    }
+    body { padding: 8px; display: flex; flex-direction: column; }
+    body > div { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; height: 100%; }
+    body > div > div:first-child {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px 10px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 6px; font-size: 12px; flex-shrink: 0;
+    }
+    body > div > div:first-child > div { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    button {
+      font-family: inherit; font-size: 12px; line-height: 1.25; white-space: nowrap;
+      padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--card); color: var(--foreground); cursor: pointer; font-weight: 500;
+    }
+    button:hover { background: #f1f5f9; }
+    button.active-btn, button.active-zone {
+      background: var(--primary) !important; color: var(--primary-foreground) !important;
+      border-color: var(--primary) !important; font-weight: 600;
+    }
+    button.sec-btn {
+      background: var(--secondary) !important; color: var(--secondary-foreground) !important;
+      border-color: #bfdbfe !important; font-weight: 600;
+    }
+    #vp {
+      position: relative; width: 100%; flex: 1; min-height: 0;
+      border-radius: 10px; border: 1px solid var(--border); background: #ffffff;
+      overflow: hidden; cursor: grab; touch-action: none;
+    }
+    #vp:active { cursor: grabbing; }
+    #vp > .tip {
+      position: absolute; bottom: 8px; left: 8px; right: 8px; width: fit-content; max-width: calc(100% - 16px);
+      padding: 4px 9px; border-radius: 7px; background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border); font-size: 11px; color: var(--muted-foreground);
+      pointer-events: none;
+    }
+    #zl { font-family: ui-monospace, monospace; min-width: 42px; text-align: center; color: var(--muted-foreground); }
+    @media (max-width: 680px) {
+      body { padding: 5px; }
+      body > div { gap: 5px; }
+      body > div > div:first-child {
+        flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        padding: 5px 8px; justify-content: flex-start; scrollbar-width: none;
+      }
+      body > div > div:first-child::-webkit-scrollbar { display: none; }
+      body > div > div:first-child > div { flex-wrap: nowrap; flex-shrink: 0; }
+      button { padding: 4px 8px; font-size: 11.5px; }
+      #vp > .tip { font-size: 10.5px; padding: 3px 7px; }
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <div>
+      <div>
+        <button id="b-s1" onclick="sw('s1')" class="active-btn">画风 1：三阶段·桑代克练习+反馈·迁移卡</button>
+        <button id="b-s2" onclick="sw('s2')">画风 2：全章四问推导图</button>
+      </div>
+      <div>
+        <button onclick="zoomBy(1.2)">＋</button>
+        <span id="zl">100%</span>
+        <button onclick="zoomBy(1/1.2)">－</button>
+        <button onclick="fit()">适配</button>
+        <button onclick="dl()" class="sec-btn">⬇ 导出 .excalidraw</button>
+      </div>
+    </div>
+    <div id="vp">
+      <canvas id="cv"></canvas>
+      <div class="tip">💡 单指/鼠标拖拽 · 双指/滚轮缩放 · 顶部切换双画风</div>
+    </div>
+  </div>
+  <script>
+    const DATA = {
+      s1: {"w":1595,"h":513,"name":"第11章动作技能形成_画风1_三阶段桑代克与正负迁移卡.excalidraw","els":[{"t":"text","x":50,"y":28,"w":819,"h":30,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":791901,"rd":0,"tx":"动作怎么从新手变专家？三阶段 · 桑代克「练习＋反馈」 · 多峰倒U与正负迁移","fs":22,"lh":1.35},{"t":"text","x":50,"y":60,"w":848,"h":18,"sc":"#6c757d","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":799820,"rd":0,"tx":"核心考纲：动作技能=运动技能｜三大分类(连续/开放/大小肌群) ➔ 三阶段(认知/联结/自动化) ➔ 桑代克试误效果律 ➔ 练习曲线与正负迁移","fs":13,"lh":1.35},{"t":"rectangle","x":50,"y":102,"w":500,"h":226,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":807739,"rd":1},{"t":"rectangle","x":52,"y":104,"w":496,"h":34,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":815658,"rd":1},{"t":"line","x":58,"y":138,"w":484,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":823577,"rd":1,"pts":[[0,0],[484,0]],"sa":null,"ea":null},{"t":"text","x":63,"y":110,"w":371,"h":21,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":831496,"rd":0,"tx":"① 11.2 动作技能形成三阶段（纵向演进与教学重点）","fs":15,"lh":1.35},{"t":"rectangle","x":64,"y":146,"w":472,"h":22,"sc":"#1971c2","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":839415,"rd":1},{"t":"text","x":72,"y":149,"w":335,"h":16,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":847334,"rd":0,"tx":"人为划分三阶段，个体界线不同；系统纠错务必抓紧前两阶段！","fs":11.5,"lh":1.35},{"t":"text","x":68,"y":176,"w":48,"h":16,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":855253,"rd":0,"tx":"阶段名称","fs":11.5,"lh":1.35},{"t":"text","x":178,"y":176,"w":108,"h":16,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":863172,"rd":0,"tx":"神经特点与外显表现","fs":11.5,"lh":1.35},{"t":"text","x":370,"y":176,"w":84,"h":16,"sc":"#495057","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":871091,"rd":0,"tx":"教练教学注意点","fs":11.5,"lh":1.35},{"t":"line","x":64,"y":194,"w":472,"h":1,"sc":"#dee2e6","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":879010,"rd":1,"pts":[[0,0],[472,0]],"sa":null,"ea":null},{"t":"rectangle","x":62,"y":197,"w":476,"h":22,"sc":"#1971c2","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":886929,"rd":1},{"t":"text","x":68,"y":200,"w":61,"h":16,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":894848,"rd":0,"tx":"认知(泛化)","fs":11.5,"lh":1.35},{"t":"text","x":178,"y":200,"w":150,"h":16,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":902767,"rd":0,"tx":"内抑制未建·不协调多余错多","fs":11.5,"lh":1.35},{"t":"text","x":370,"y":200,"w":138,"h":16,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":910686,"rd":0,"tx":"正确示范+形象讲解建概念","fs":11.5,"lh":1.35},{"t":"rectangle","x":62,"y":225,"w":476,"h":22,"sc":"#d9480f","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":918605,"rd":1},{"t":"text","x":68,"y":228,"w":61,"h":16,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":926524,"rd":0,"tx":"联结(分化)","fs":11.5,"lh":1.35},{"t":"text","x":178,"y":228,"w":150,"h":16,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":934443,"rd":0,"tx":"兴奋抑制精确·多余减少渐准","fs":11.5,"lh":1.35},{"t":"text","x":370,"y":228,"w":115,"h":16,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":942362,"rd":0,"tx":"逐一纠错·多球抠细节","fs":11.5,"lh":1.35},{"t":"rectangle","x":62,"y":253,"w":476,"h":22,"sc":"#2f9e44","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":950281,"rd":1},{"t":"text","x":68,"y":256,"w":73,"h":16,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":958200,"rd":0,"tx":"自动化(巩固)","fs":11.5,"lh":1.35},{"t":"text","x":178,"y":256,"w":150,"h":16,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":966119,"rd":0,"tx":"建立动力定型·省注意看全局","fs":11.5,"lh":1.35},{"t":"text","x":370,"y":256,"w":138,"h":16,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":974038,"rd":0,"tx":"坚持练·检查质量精益求精","fs":11.5,"lh":1.35},{"t":"text","x":66,"y":292,"w":415,"h":16,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":981957,"rd":0,"tx":"• 赛艇亚军例：旧错误已自动化焊死，比赛必回弹；苏炳添/刘翔改步代价极高","fs":11.5,"lh":1.35},{"t":"rectangle","x":50,"y":350,"w":500,"h":118.2,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":989876,"rd":1},{"t":"rectangle","x":52,"y":352,"w":496,"h":34.2,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":997795,"rd":1},{"t":"line","x":58,"y":386.2,"w":484,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1005714,"rd":1,"pts":[[0,0.0],[484,0.0]],"sa":null,"ea":null},{"t":"text","x":62,"y":357.8,"w":368,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1013633,"rd":0,"tx":"③ 肌肉群多峰倒U · 开放闭锁 · 11.4 正负迁移对比","fs":15,"lh":1.3},{"t":"text","x":62,"y":392.8,"w":437,"h":67,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1021552,"rd":0,"tx":"• 大小肌肉群与情绪唤醒（右黑板 6 峰倒 U）：小肌群精细动作(射击射箭)\n  最佳唤醒靠左偏低；大肌群爆发力量(举重喊叫拍背)最佳唤醒靠右偏高！\n• 开放技能(乒羽网足篮排，随对手变·外部注意) vs 闭锁技能(游泳田径)\n• 11.4 正负迁移：篮球➔手球/体操➔跳水(陈芋汐)正迁移；网球➔羽毛球负迁移","fs":12,"lh":1.38},{"t":"rectangle","x":580,"y":102,"w":540,"h":172.2,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1029471,"rd":1},{"t":"rectangle","x":582,"y":104,"w":536,"h":34.2,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":1037390,"rd":1},{"t":"line","x":588,"y":138.2,"w":524,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1045309,"rd":1,"pts":[[0,0.0],[524,0.0]],"sa":null,"ea":null},{"t":"text","x":592,"y":109.8,"w":472,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1053228,"rd":0,"tx":"② 桑代克试误/效果律 & 右黑板【练习＋反馈】（教练优于看视频）","fs":15,"lh":1.3},{"t":"text","x":592,"y":144.8,"w":491,"h":121,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1061147,"rd":0,"tx":"★ 课堂核心追问：同等练习量下，为什么请教练教比看费德勒视频自学更好？\n• 桑代克联结主义学习论（猫迷箱实验）：学习实质是经过【试误】形成 S-R 联结；\n• 效果律：刺激与反应联结的加强或减弱，受【反应结果（奖赏/反馈）】影响！\n  (若猫按踏板却从不掉食物，永远学不会！猫从550s乱抓降至<100s全靠反馈)\n• 右黑板顶栏金句：【练习 ＋ 反馈】——看视频只有示范与模糊结果(球进没进)，\n  视频不会观察你哪处发力代偿；教练能在试误当下给出针对细节的精准纠错反馈！\n• 配套理论速览：信息加工理论 · 一般动作程序与图示(不变特征 vs 可变参数)","fs":12.5,"lh":1.38},{"t":"rectangle","x":580,"y":338,"w":540,"h":134.2,"sc":"#c92a2a","bg":"#fff5f5","sw":2,"ss":"solid","r":1,"sd":1069066,"rd":1},{"t":"rectangle","x":582,"y":340,"w":536,"h":34.2,"sc":"transparent","bg":"#ffc9c9","sw":1,"ss":"solid","r":0,"sd":1076985,"rd":1},{"t":"line","x":588,"y":374.2,"w":524,"h":1,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1084904,"rd":1,"pts":[[0,0.0],[524,0.0]],"sa":null,"ea":null},{"t":"text","x":592,"y":345.8,"w":416,"h":20,"sc":"#c92a2a","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1092823,"rd":0,"tx":"④ 11.3 练习曲线与高原现象 · 考试边界 · 30%小论文红线","fs":15,"lh":1.3},{"t":"text","x":592,"y":380.8,"w":515,"h":83,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1100742,"rd":0,"tx":"• 练习曲线(黑板百米13s➔12.9s➔10s拐点)：横轴练次、纵轴表现/用时/错误数；\n  遇【高原现象】(进步暂时停滞，不同于地理高原)须查因并调整训练计划(如乒乓练灵敏)。\n• 高效学习四条件：①明确目标 ②部分/整体练习 ③集中/分布练习 ④及时反馈强化\n  (⚠️ 王老师明确：部分/整体、集中/分布这四种练习法本课考卷不考！)\n• 30% 小论文作业(12月29日A4纸质交)：聚焦单一心理健康维度，有AI痕迹一律0分！","fs":12,"lh":1.38},{"t":"rectangle","x":1150,"y":102,"w":405,"h":258.2,"sc":"#5f3dc4","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":1108661,"rd":1},{"t":"rectangle","x":1152,"y":104,"w":401,"h":34.2,"sc":"transparent","bg":"#f3f0ff","sw":1,"ss":"solid","r":0,"sd":1116580,"rd":1},{"t":"line","x":1158,"y":138.2,"w":389,"h":1,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":1124499,"rd":1,"pts":[[0,0.0],[389,0.0]],"sa":null,"ea":null},{"t":"text","x":1162,"y":109.8,"w":292,"h":20,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1132418,"rd":0,"tx":"⑤ 动作技能学习的 5 大特征（倒讲记忆）","fs":15,"lh":1.3},{"t":"text","x":1162,"y":144.8,"w":238,"h":207,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":1140337,"rd":0,"tx":"1. 绩效进步速度呈递减趋势\n   (后期空间小/要求细/兴趣降)\n2. 动作协调性增强并节省能耗\n   (初开车紧绷如挨打➔老司机)\n3. 新协调模式的形成与稳定\n4. 参与肌群的优化与重组\n   (网球转体甩鞭≠光抡上臂)\n5. 注意资源分配更加优化\n   (熟手自动省油·改游戏键位变蠢)\n\n📝 备注：本课 26-27 节完结第十一章，\n片尾黑板“开卷考”系他人补写非官宣。","fs":12.5,"lh":1.38}]},
+      s2: {"w":1230,"h":562,"name":"第11章动作技能形成_画风2_全章四问推导图.excalidraw","els":[{"t":"text","x":50,"y":28,"w":573,"h":30,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":791901,"rd":0,"tx":"课件第十一章《动作技能的形成过程》：四步追问推导图","fs":22,"lh":1.35},{"t":"text","x":50,"y":60,"w":968,"h":18,"sc":"#6c757d","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":799820,"rd":0,"tx":"逻辑链：Q1 技能定义与三大分类(为何分类) ➔ Q2 三阶段与五特征(为何难改旧动作) ➔ Q3 桑代克与练习曲线(如何学成与突破高原) ➔ Q4 高效条件与正负迁移","fs":13,"lh":1.35},{"t":"rectangle","x":50,"y":102,"w":540,"h":189.2,"sc":"#1971c2","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":807739,"rd":1},{"t":"rectangle","x":52,"y":104,"w":536,"h":34.2,"sc":"transparent","bg":"#e7f5ff","sw":1,"ss":"solid","r":0,"sd":815658,"rd":1},{"t":"line","x":58,"y":138.2,"w":524,"h":1,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":823577,"rd":1,"pts":[[0,0.0],[524,0.0]],"sa":null,"ea":null},{"t":"text","x":62,"y":109.8,"w":385,"h":20,"sc":"#1971c2","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":831496,"rd":0,"tx":"第 1 问：什么是动作技能？为什么要按三大维度分类？","fs":15,"lh":1.3},{"t":"text","x":62,"y":144.8,"w":448,"h":138,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":839415,"rd":0,"tx":"• 历史 4 里程碑：Woodworth(1899 肢体迁移) · Bryan&Harter\n  (1897/1899 电码高原现象) · Hill&Thorndike(打字保持25年)\n  · 二战飞行员双手协调选拔推动学科爆发。\n• 定义：运用知识经验(建构主义盖楼) ➔ 经过练习(排除眨眼/\n  抖腿等本能) ➔ 动作方式/心智活动；高级自动化=技巧(动力定型)。\n• 三大分类实战意义：① 连续(耐忘练体能) vs 分立(易退重巩固)；\n  ② 开放(外部注意·选作小论文对比) vs 闭锁(内部注意)；\n  ③ 大小肌群 ➔ 右黑板 6 峰倒 U：小肌群偏左低唤醒、大肌群偏右高唤醒。","fs":12.5,"lh":1.38},{"t":"rectangle","x":630,"y":102,"w":560,"h":189.2,"sc":"#5f3dc4","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":847334,"rd":1},{"t":"rectangle","x":632,"y":104,"w":556,"h":34.2,"sc":"transparent","bg":"#f3f0ff","sw":1,"ss":"solid","r":0,"sd":855253,"rd":1},{"t":"line","x":638,"y":138.2,"w":544,"h":1,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":863172,"rd":1,"pts":[[0,0.0],[544,0.0]],"sa":null,"ea":null},{"t":"text","x":642,"y":109.8,"w":478,"h":20,"sc":"#5f3dc4","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":871091,"rd":0,"tx":"第 2 问：动作技能分哪三阶段、有哪五特征？为何成熟错动作难改？","fs":15,"lh":1.3},{"t":"text","x":642,"y":144.8,"w":517,"h":138,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":879010,"rd":0,"tx":"• 11.2 形成三阶段（人为划分，指导教练因期施教）：\n  ① 认知/泛化阶段：内抑制未建、动作不协调错多 ➔ 示范+讲解；\n  ② 联结/分化阶段：兴奋抑制渐精确、多余减少 ➔ 逐一纠错抠细节；\n  ③ 自动化/巩固阶段：建立动力定型、省注意看全局 ➔ 精益求精。\n• 赛艇奥运亚军提问：小将动作不标准却夺冠，比赛总回弹旧动作？\n  答：旧动作已自动化焊死，重走三阶段时间与成绩代价极大(苏炳添例)，\n  系统纠错必须抓紧前两阶段！\n• 5 大特征：进步递减(兴趣动机) · 省能耗(开车) · 新协调 · 肌群重组 · 注意优化。","fs":12.5,"lh":1.38},{"t":"rectangle","x":50,"y":332,"w":540,"h":189.2,"sc":"#d9480f","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":886929,"rd":1},{"t":"rectangle","x":52,"y":334,"w":536,"h":34.2,"sc":"transparent","bg":"#fff4e6","sw":1,"ss":"solid","r":0,"sd":894848,"rd":1},{"t":"line","x":58,"y":368.2,"w":524,"h":1,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":902767,"rd":1,"pts":[[0,0.0],[524,0.0]],"sa":null,"ea":null},{"t":"text","x":62,"y":339.8,"w":487,"h":20,"sc":"#d9480f","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":910686,"rd":0,"tx":"第 3 问：动作怎么学会（桑代克练习+反馈）？练习曲线遇高原咋办？","fs":15,"lh":1.3},{"t":"text","x":62,"y":374.8,"w":447,"h":138,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":918605,"rd":0,"tx":"• ★为什么请教练教比看费德勒视频自学更好？（同等练习量）\n  答：桑代克联结主义学习论（猫迷箱试误建立 S-R 联结）+ 效果律\n  （结果反馈强化/削弱联结）➔ 右黑板【练习 ＋ 反馈】！视频不会针对\n  你的错误细节纠偏，教练能在试误瞬间给精准正负反馈。\n• 另两大理论：信息加工理论 · 动作程序与图示(不变特征 vs 可变参数)。\n• 11.3 练习曲线（A工作量/B单次用时/C错误数）与 4 种趋势：\n  先快后慢 · 先慢后快 · 【高原现象】(停滞期≠地理高原，须查因换计划，\n  如黑板百米10s拐点或乒乓球补练灵敏素质) · 时起时伏。","fs":12.5,"lh":1.38},{"t":"rectangle","x":630,"y":332,"w":560,"h":189.2,"sc":"#2f9e44","bg":"#ffffff","sw":2,"ss":"solid","r":1,"sd":926524,"rd":1},{"t":"rectangle","x":632,"y":334,"w":556,"h":34.2,"sc":"transparent","bg":"#ebfbee","sw":1,"ss":"solid","r":0,"sd":934443,"rd":1},{"t":"line","x":638,"y":368.2,"w":544,"h":1,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"dashed","r":0,"sd":942362,"rd":1,"pts":[[0,0.0],[544,0.0]],"sa":null,"ea":null},{"t":"text","x":642,"y":339.8,"w":478,"h":20,"sc":"#2f9e44","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":950281,"rd":0,"tx":"第 4 问：如何高效学习技能？正负迁移怎么判断？作业红线是什么？","fs":15,"lh":1.3},{"t":"text","x":642,"y":374.8,"w":441,"h":138,"sc":"#1e1e1e","bg":"transparent","sw":1,"ss":"solid","r":0,"sd":958200,"rd":0,"tx":"• 高效学习动作技能 4 条件：① 明确目的要求；② 部分练习法 vs 整体\n  练习法；③ 集中练习 vs 分布练习（⚠️ 老师明说这四种练习法本课不考，\n  后续《动作技能学习与控制》才考）；④ 及时了解练习效果（强化）。\n• 11.4 动作技能迁移（已有技能对新技能的影响）：\n  - 正向迁移（促进）：篮球 ➔ 手球（持球触压觉）、网球 ➔ 匹克球、\n    体操 ➔ 跳水（陈芋汐转项选材）；\n  - 负向迁移（干扰）：网球（腕固定如钢板） ➔ 羽毛球（灵活用腕）；\n  - 也有无明显迁移。📝 附：12月29日交占总评 30% 的小论文(禁AI)！","fs":12.5,"lh":1.38},{"t":"arrow","x":590,"y":192,"w":40,"h":1,"sc":"#1971c2","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":966119,"rd":1,"pts":[[0,0],[40,0]],"sa":null,"ea":"arrow"},{"t":"arrow","x":910,"y":291.2,"w":590,"h":40.8,"sc":"#5f3dc4","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":974038,"rd":1,"pts":[[0,0.0],[-590,40.8]],"sa":null,"ea":"arrow"},{"t":"arrow","x":590,"y":427,"w":40,"h":1,"sc":"#d9480f","bg":"transparent","sw":2,"ss":"solid","r":1,"sd":981957,"rd":1,"pts":[[0,0],[40,0]],"sa":null,"ea":"arrow"}]}
+    };
+    let cur='s1',sc=0.6,ox=8,oy=8,drag=false,lx=0,ly=0;
+    const vp=document.getElementById('vp'),cv=document.getElementById('cv'),ctx=cv.getContext('2d'),zl=document.getElementById('zl');
+    function jit(v,s,a){const h=Math.sin(s*12.9898)*43758.5453;return v+((h-Math.floor(h))-0.5)*a;}
+    function rr(x,y,w,h,r){const d=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+d,y);ctx.arcTo(x+w,y,x+w,y+h,d);ctx.arcTo(x+w,y+h,x,y+h,d);ctx.arcTo(x,y+h,x,y,d);ctx.arcTo(x,y,x+w,y,d);ctx.closePath();}
+    function drawHead(x1,y1,x2,y2){const a=Math.atan2(y2-y1,x2-x1);ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(x2-10*Math.cos(a-0.48),y2-10*Math.sin(a-0.48));ctx.lineTo(x2,y2);ctx.lineTo(x2-10*Math.cos(a+0.48),y2-10*Math.sin(a+0.48));ctx.stroke();}
+    function renderEls(els,bw,bh,sc,ox,oy){
+      const dpr=window.devicePixelRatio||1,r=vp.getBoundingClientRect();
+      cv.width=Math.max(1,Math.floor(r.width*dpr));cv.height=Math.max(1,Math.floor(r.height*dpr));
+      cv.style.width=r.width+'px';cv.style.height=r.height+'px';
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#ffffff';ctx.fillRect(0,0,r.width,r.height);
+      ctx.save();ctx.translate(ox,oy);ctx.scale(sc,sc);
+      ctx.fillStyle='#e9ecef';for(let x=0;x<bw+80;x+=28){for(let y=0;y<bh+80;y+=28){ctx.fillRect(x,y,1.4,1.4);}}
+      for(const e of els){
+        ctx.save();
+        if(e.t==='rectangle'){
+          const rad=e.rd?Math.min(10,Math.min(e.w,e.h)*0.15):0;
+          if(e.bg&&e.bg!=='transparent'){ctx.fillStyle=e.bg;rr(e.x,e.y,e.w,e.h,rad);ctx.fill();}
+          if(e.sc&&e.sc!=='transparent'){
+            ctx.strokeStyle=e.sc;ctx.lineWidth=e.sw;ctx.setLineDash(e.ss==='dashed'?[7,5]:[]);
+            rr(e.x,e.y,e.w,e.h,rad);ctx.stroke();
+            if(e.r>0&&e.ss==='solid'){ctx.globalAlpha=0.5;ctx.lineWidth=e.sw*0.65;rr(jit(e.x,e.sd,1.1),jit(e.y,e.sd+1,1.1),jit(e.w,e.sd+2,1.1),jit(e.h,e.sd+3,1.1),rad);ctx.stroke();}
+          }
+        }else if(e.t==='line'||e.t==='arrow'){
+          ctx.strokeStyle=e.sc;ctx.lineWidth=e.sw;ctx.lineCap='round';ctx.lineJoin='round';
+          ctx.setLineDash(e.ss==='dashed'?[6,5]:[]);
+          ctx.beginPath();ctx.moveTo(e.x+e.pts[0][0],e.y+e.pts[0][1]);
+          for(let i=1;i<e.pts.length;i++)ctx.lineTo(e.x+e.pts[i][0],e.y+e.pts[i][1]);
+          ctx.stroke();
+          if(e.t==='arrow'&&e.pts.length>=2){
+            const n=e.pts.length;
+            if(e.ea==='arrow') drawHead(e.x+e.pts[n-2][0],e.y+e.pts[n-2][1],e.x+e.pts[n-1][0],e.y+e.pts[n-1][1]);
+            if(e.sa==='arrow') drawHead(e.x+e.pts[1][0],e.y+e.pts[1][1],e.x+e.pts[0][0],e.y+e.pts[0][1]);
+          }
+        }else if(e.t==='text'){
+          ctx.fillStyle=e.sc;ctx.font=`500 ${e.fs}px "PingFang SC", system-ui, sans-serif`;ctx.textBaseline='top';
+          const ls=e.tx.split('\n'),st=e.fs*(e.lh||1.35);
+          for(let i=0;i<ls.length;i++)ctx.fillText(ls[i],e.x,e.y+i*st+1);
+        }
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+    function exportPayload(d){
+      const els=d.els.map((e,i)=>{
+        const b={id:`g_${i}`,type:e.t,x:e.x,y:e.y,width:e.w,height:e.h,angle:0,strokeColor:e.sc,backgroundColor:e.bg,fillStyle:"solid",strokeWidth:e.sw,strokeStyle:e.ss,roughness:e.r,opacity:100,groupIds:[],frameId:null,roundness:e.rd?{type:3}:null,seed:e.sd,version:1,versionNonce:e.sd+9,isDeleted:false,boundElements:[],updated:1763313600000,link:null,locked:false};
+        if(e.t==='text')Object.assign(b,{text:e.tx,fontSize:e.fs,fontFamily:1,textAlign:"left",verticalAlign:"top",containerId:null,originalText:e.tx,lineHeight:e.lh});
+        else if(e.pts)Object.assign(b,{points:e.pts,lastCommittedPoint:null,startBinding:null,endBinding:null,startArrowhead:e.sa||null,endArrowhead:e.ea||null});
+        return b;
+      });
+      const a=document.createElement("a");
+      a.href=URL.createObjectURL(new Blob([JSON.stringify({type:"excalidraw",version:2,source:"https://excalidraw.com",elements:els,appState:{gridSize:null,viewBackgroundColor:"#ffffff"},files:{}},null,2)],{type:"application/json"}));
+      a.download=d.name;a.click();
+    }
+    function draw(){const d=DATA[cur];renderEls(d.els,d.w,d.h,sc,ox,oy);zl.textContent=Math.round(sc*100)+'%';}
+    function fit(){const d=DATA[cur],r=vp.getBoundingClientRect();sc=Math.min((r.width-20)/d.w,(r.height-20)/d.h,1.2);ox=(r.width-d.w*sc)/2;oy=Math.max(10,(r.height-d.h*sc)/2);draw();}
+    function zoomBy(f,cx,cy){const r=vp.getBoundingClientRect();cx=cx??r.width/2;cy=cy??r.height/2;const ns=Math.min(2.8,Math.max(0.25,sc*f));ox=cx-(cx-ox)*(ns/sc);oy=cy-(cy-oy)*(ns/sc);sc=ns;draw();}
+    function sw(k){cur=k;document.getElementById('b-s1').className=k==='s1'?'active-btn':'';document.getElementById('b-s2').className=k==='s2'?'active-btn':'';fit();}
+    function dl(){exportPayload(DATA[cur]);}
+    vp.addEventListener('mousedown',e=>{drag=true;lx=e.clientX;ly=e.clientY;});
+    window.addEventListener('mousemove',e=>{if(!drag)return;ox+=e.clientX-lx;oy+=e.clientY-ly;lx=e.clientX;ly=e.clientY;draw();});
+    window.addEventListener('mouseup',()=>drag=false);
+    vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect();zoomBy(e.deltaY<0?1.12:0.89,e.clientX-r.left,e.clientY-r.top);},{passive:false});
+    let tMode=0,tx=0,ty=0,startDist=0;
+    function tDist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);}
+    function tMid(t,r){return [(t[0].clientX+t[1].clientX)/2-r.left,(t[0].clientY+t[1].clientY)/2-r.top];}
+    vp.addEventListener('touchstart',e=>{if(e.touches.length===1){tMode=1;tx=e.touches[0].clientX;ty=e.touches[0].clientY;}else if(e.touches.length===2){tMode=2;startDist=tDist(e.touches);}},{passive:false});
+    vp.addEventListener('touchmove',e=>{e.preventDefault();if(tMode===1&&e.touches.length===1){ox+=e.touches[0].clientX-tx;oy+=e.touches[0].clientY-ty;tx=e.touches[0].clientX;ty=e.touches[0].clientY;draw();}else if(tMode===2&&e.touches.length===2){const nd=tDist(e.touches);if(startDist>5){const r=vp.getBoundingClientRect(),[cx,cy]=tMid(e.touches,r);zoomBy(nd/startDist,cx,cy);startDist=nd;}}},{passive:false});
+    vp.addEventListener('touchend',()=>tMode=0);
+    window.addEventListener('resize',fit);
+    setTimeout(()=>{const p=new URLSearchParams(location.search);const st=p.get('style');if(st==='s2')sw('s2');else fit();},30);
+  </script>
+</body>
+</html>

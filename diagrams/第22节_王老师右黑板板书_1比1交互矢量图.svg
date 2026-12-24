@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="zh-CN" width="1185" height="1473" viewBox="0 0 1185 1473">
+<title>王莹莹 · 运动心理学 · 第22节右黑板</title>
+<desc>按原色图坐标绘制。浏览器内单击板面切换排字与手描笔迹。疑读见同目录报告。</desc>
+<defs>
+  <linearGradient id="rail" x2="0" y2="1">
+    <stop stop-color="#636967"/><stop offset=".11" stop-color="#c6c8c4"/>
+    <stop offset=".2" stop-color="#f1f1e9"/><stop offset=".49" stop-color="#c6c9c5"/>
+    <stop offset=".86" stop-color="#a1a6a2"/><stop offset="1" stop-color="#505957"/>
+  </linearGradient>
+  <linearGradient id="post">
+    <stop stop-color="#676f6e"/><stop offset=".24" stop-color="#ebede8"/>
+    <stop offset=".77" stop-color="#b6bab6"/><stop offset="1" stop-color="#616967"/>
+  </linearGradient>
+  <radialGradient id="light" cx=".42" cy=".39" r=".73">
+    <stop stop-color="#67847a" stop-opacity=".10"/><stop offset=".85" stop-color="#1b2420" stop-opacity="0"/>
+    <stop offset="1" stop-color="#080e0b" stop-opacity=".26"/>
+  </radialGradient>
+</defs>
+<style>
+  text{font-family:"PingFang SC","Hiragino Sans GB","Kaiti SC",sans-serif;font-weight:500;fill:#f4f4e7;stroke:none}
+  .chalk{fill:none;stroke:#f4f4e7;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+  .thin{stroke-width:3.5}.bold{stroke-width:7}.fade{opacity:.64}
+  .gold{stroke:#f1da96}.mint{stroke:#a3ddcc}text.gold{fill:#f9e2a5;stroke:none}text.mint{fill:#b9ebd9;stroke:none}
+  #ink{display:none}#ink:target{display:inline!important}#ink:target ~ #reading{display:none}
+  a{cursor:pointer}
+</style>
+<g id="board">
+  <path fill="#101513" d="M0 0H1185V1473H0Z"/>
+  <path fill="#1b2420" d="M48 31H1132L1120 1382 43 1390Z"/>
+  <path fill="url(#light)" d="M48 31H1132L1120 1382 43 1390Z"/>
+  <path fill="url(#rail)" d="M3 0H1172V28H3Z"/>
+  <path fill="url(#rail)" d="M7 1395L1161 1386V1431L7 1440Z"/>
+  <path fill="url(#rail)" d="M0 1446L1185 1437V1473H0Z"/>
+  <path fill="url(#post)" d="M5 24H45L40 1437H0Z"/>
+  <path fill="url(#post)" d="M1136 24H1172L1162 1429H1125Z"/>
+  <path stroke="#fff" stroke-opacity=".67" stroke-width="3" d="M40 1398L1124 1389M41 1448L1153 1439"/>
+  <g fill="#535b58"><circle cx="24" cy="765" r="6"/><circle cx="1150" cy="760" r="6"/></g>
+</g>
+<g class="chalk">
+  <path class="bold" d="M590 416C648 414 684 402 740 407S831 405 869 406Q914 406 946 392"/>
+  <g class="thin">
+    <path d="M605 470C541 448 476 482 489 562S564 683 618 663C672 642 689 513 649 466Q634 451 608 452"/>
+    <path d="M786 547C749 515 769 435 834 436C904 429 955 469 944 524S879 599 816 578"/>
+    <path class="fade" d="M810 443Q881 413 929 466Q951 496 939 538M908 454Q939 477 940 533"/>
+  </g>
+  <path class="bold" d="M679 531L728 522M729 511Q753 518 739 538"/>
+  <path d="M833 564Q871 562 905 571L927 562"/>
+  <path class="gold" d="M704 623L769 580M745 588L770 580 761 598M752 649Q782 600 804 575M787 593L804 575 814 582"/>
+</g>
+<g id="ink" class="chalk" style="display:none">
+  <path class="bold" d="M607 309l15 1M602 348q32-22 33-15l-11 35 12-8M570 322q0 14 16 18l-20 36q0 10 83 3
+    M667 324l16-1M668 353q29-23 17 0l-9 21 22-7M714 372l17-45M708 354q46-44 29 20
+    M765 321l9 5M774 345q20-16 13 9l26-31q-9 34-32 70M819 361l20 17
+    M866 319q-1 19 22 12M870 355l25-10-27 51M888 368l14 23M915 350q-5 34 23 1 5-17-23-1"/>
+  <path stroke-width="7" d="M524 499l5 1M512 532q18-24 12 4M509 576l19-14q26-40 48-29l13-23M556 545l-5 12M566 520q-7 65 14 23 17-37 12 4M613 490l24-9-10 30v62M639 516l6 1-7 16
+    M564 585l15-4 2 5-19 18 21-5M572 612l-7 17 12-2q-1 27 17-9M612 592q7-4 3 20t14 9l13-22 12-4
+    M792 489q33-11-6 48 24-34 45-7M803 515q46-30 15 11l-14 9M862 473l10 2M847 503q40-17 1 50M872 513l4 14M887 509l3 10M909 511l-12 12M884 539l39-9"/>
+<a xlink:href="#reading" target="_self" aria-label="切换为清晰排字"><rect width="1185" height="1473" fill="transparent" stroke="none"/></a></g>
+<g id="reading"><text x="565" y="389" font-size="80" letter-spacing="13">运动认知</text>
+  <text x="509" y="552" font-size="68" transform="rotate(-3 509 552)">动作</text>
+  <text x="544" y="630" font-size="46" transform="rotate(-3 544 630)">表征</text>
+  <text x="791" y="542" font-size="65">反应</text>
+<a xlink:href="#ink" target="_self" aria-label="切换为手描笔迹"><rect width="1185" height="1473" fill="transparent"/></a></g>
+</svg>

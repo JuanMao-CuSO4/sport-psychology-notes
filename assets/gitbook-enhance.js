@@ -152,7 +152,7 @@
   // --- Mount 3-Tab Diagram Switcher Cards ---
   function mountDiagramCards() {
     var root = getSiteRoot();
-    var shortLabels = ['🖼️ 画风 1：核心深挖卡', '🔀 画风 2：四问推导图', '🗺️ 全图总览'];
+    var shortLabels = ['🖼️ 画风 1：核心原理卡', '🔀 画风 2：课堂串讲图', '🗺️ 全图总览', '🖌️ 右黑板 1:1 复现'];
     document.querySelectorAll('.sp-diagram-mount').forEach(function(el) {
       if (el.dataset.mounted) return;
       el.dataset.mounted = '1';
@@ -215,13 +215,16 @@
       { short: '02 · 第2章 运动动机', full: 'ch2_motivation_board.html', styles: '', doc: 'chapters/02-motivation.html' },
       { short: '03 · 第6章 人格特征', full: 'ch6_personality_board.html', styles: 'ch6_styles.html', doc: 'chapters/03-personality.html' },
       { short: '04 · 专题1 研究与调控技术', full: 't1_tech_board.html', styles: 't1_styles.html', doc: 'chapters/04-tech.html' },
-      { short: '05 · 专题2 疲劳与耗竭', full: 't2_fatigue_board.html', styles: 't2_styles.html', doc: 'chapters/05-burnout.html' },
+      { short: '05 · 专题2 心理疲劳与恢复', full: 't2_fatigue_board.html', styles: 't2_styles.html', doc: 'chapters/05-burnout.html' },
       { short: '06 · 第3章 应激唤醒焦虑', full: 'ch3_anxiety_board.html', styles: 'ch3_styles.html', doc: 'chapters/06-anxiety.html' },
       { short: '07 · 第4章 训练比赛归因', full: 'ch4_attribution_board.html', styles: 'ch4_styles.html', doc: 'chapters/07-attribution.html' },
       { short: '08 · 第7章 运动感知过程', full: 'ch7_perception_board.html', styles: 'ch7_styles.html', doc: 'chapters/08-perception.html' },
-      { short: '09 · 第8章 运动记忆过程', full: 'ch8_memory_board.html', styles: 'ch8_styles.html', doc: 'chapters/09-memory.html' }
+      { short: '09 · 第8章 运动记忆过程', full: 'ch8_memory_board.html', styles: 'ch8_styles.html', doc: 'chapters/09-memory.html' },
+      { short: '10 · 第9章 运动思维过程', full: 'ch9_thinking_board.html', styles: 'ch9_styles.html', doc: 'chapters/10-thinking.html' },
+      { short: '11 · 第10章 运动注意状态', full: 'ch10_attention_board.html', styles: 'ch10_styles.html', doc: 'chapters/11-attention.html' },
+      { short: '12 · 第11章 动作技能形成', full: 'ch11_motor_skill_board.html', styles: 'ch11_styles.html', doc: 'chapters/12-motor-skill.html' }
     ];
-    var idx = 8, mode = 'full';
+    var idx = 10, mode = 'full';
     function render() {
       var u = units[idx];
       if (!u.styles) mode = 'full';
@@ -501,7 +504,7 @@
       var finalHref = href;
       if (href.indexOf('chapters/') === 0) {
         finalHref = root + href;
-      } else if (href.indexOf('./0') === 0 && root === './') {
+      } else if (/^\.\/(0|1)\d-/.test(href) && root === './') {
         finalHref = './chapters/' + href.slice(2);
       }
       return '<a href="' + finalHref + '">' + label + '</a>';
@@ -550,13 +553,13 @@
     }).join('\n\n====================\n\n');
 
     cachedSysPrompt =
-      '你是上海体育大学王莹莹老师《运动心理学》课程的专属 AI 复习助教。\n' +
+      '你是上海体育大学王莹莹老师《运动心理学》课程的专属 AI 复习助教（v2.0 全学期 27 课 54 路回放精校版）。\n' +
       '请严格遵守以下原则回答同学提问：\n' +
-      '1. **严格以课堂 PPT 与王老师录音口径为准**：王老师明确强调期末闭卷（第 18 周，占总评 60%）只考“新教材与王老师 PPT 共同都有的知识点”，没讲的不考（如旧教材里的突变模型、焦虑方向理论、运动表象与象棋组块等未单列内容明确不考，若问到请主动提醒考纲边界）。\n' +
-      '2. **表达具体自然、多用课堂鲜活实例**：如陈梦决胜局 5:1 被萨马拉暂停逆转、德约医疗暂停、无暂停权挑网球“月亮球”或羽毛球吊球破定势、孙杨高原训练练心肺 vs 苏炳添改步法、课题组乒乓球前16帧遮球路与PS球路算 d\'、壁球博士答辩只谈追球仅拿10/20分反例、老人发钱德西效应、韩国射箭心率描点、摩根冰山与过度训练倒置冰山、篮球教练点名批评小明的凯利三维归因等。\n' +
+      '1. **严格以全学期 27 课 PPT、黑板板书与王老师录音为准**：期末闭卷（第 18 周，含单选、判断、简答、论述，无多选）考查“新教材与课堂 PPT 共同包含的知识点”，课上没讲的不考；博士生代讲两专题（第 09–12 课）明确纳入考试范围；已确认当堂不考的明确边界包括第 8 章 P24「前馈模型与镜像神经系统（MNS）」、第 11 章高效学习中的「部分/整体、集中/分布四种练习法」；片尾黑板“开卷考”系课后他人补写，非官宣。\n' +
+      '2. **表达自然顺口、多用课堂鲜活实例与精准术语**：如郑钦文爆冷与心理现象两大类、格里菲斯 1925、老人递减发钱德西效应、消极强化≠惩罚、MBTI 49 vs 51 一刀切对比 16PF、摩根 POMS 紫红虚线成功组冰山图、乒乓接发球失误 6 原因选型表、心理疲劳 4 状态辨析与刷短视频反例、倒 U 精细偏左体能偏右、内驱力 P=D×H、维纳唯一可控努力、凯利固定行为三线索（小明/100分）、小狗撤板与跳绳、壁球反例与乒乓时间遮蔽预判、图 7-4 转盘追踪单位秒、初学量、象棋/街舞/孙颖莎组块、三个筹码测验与巴德利 100L 双油箱、奈德弗四注意方式、右黑板 100L 容量圆与球桌大斜角心理不应期、过程/当前/主位三定向（朱启南/纳达尔/萨维丽反例）、桑代克「练习＋反馈」解释教练优于看视频、百米曲线破高原现象、正负迁移（陈芋汐体操→跳水 vs 网球→羽毛球）及 30% 小论文 5 条红线。\n' +
       '3. **主动附带站内可点击超链接**：在回答中提及相关章节或核心图解时，请直接使用以下 Markdown 链接格式，方便同学一键跳转或原地弹窗看图（不要编造不存在的文件名）：\n' +
       catalog + '\n\n' +
-      '以下是全书 9 单元精校笔记完整原文库：\n\n' + allDocs;
+      '以下是全学期 12 单元精校笔记完整原文库：\n\n' + allDocs;
     return cachedSysPrompt;
   }
 
@@ -567,7 +570,7 @@
       '00-overview': '全局章节脉络', '01-history': '第1章 简史与任务', '02-motivation': '第2章 运动动机',
       '03-personality': '第6章 人格特征', '04-tech': '专题1 研究调控技术', '05-burnout': '专题2 疲劳与耗竭',
       '06-anxiety': '第3章 应激唤醒焦虑', '07-attribution': '第4章 训练比赛归因',
-      '08-perception': '第7章 运动感知过程', '09-memory': '第8章 运动记忆过程'
+      '08-perception': '第7章 运动感知过程', '09-memory': '第8章 运动记忆过程', '10-thinking': '第9章 运动思维过程', '11-attention': '第10章 运动注意状态', '12-motor-skill': '第11章 动作技能与作业'
     };
     var label = map[slug] || '全书导读';
     var el = document.getElementById('sp-ai-curctx');
@@ -658,12 +661,12 @@
         '<div class="sp-ai-welcome" id="sp-ai-welcome">' +
           '<div class="sp-ai-wicon">✨</div>' +
           '<div style="font-weight:700;font-size:15px;">运动心理学 GitBook 助教</div>' +
-          '<div style="font-size:12px;opacity:0.75;margin-top:3px;">已接入全书 9 单元 PPT + 王老师课堂录音精校库，回答自带图表与章节跳转链接</div>' +
+          '<div style="font-size:12px;opacity:0.75;margin-top:3px;">已接入全学期 12 单元（27 课双视角精校）完整笔记库，回答自带图表与章节跳转链接</div>' +
           '<div class="sp-ai-suggs">' +
             '<button type="button" class="sp-ai-sugg" data-q="帮我用通俗连贯的话串讲一下当前这一章的核心考点，并标出哪些是王老师强调必考、哪些不考？">💡 串讲本章核心必考点与不考边界</button>' +
             '<button type="button" class="sp-ai-sugg" data-q="结合当前这一章，给我出 1 道贴近王老师期末风格的 20 分综合大题（先别给答案，等我作答后你再按得分点批改）！">📝 出 1 道本章期末大题考考我并批改</button>' +
             '<button type="button" class="sp-ai-sugg" data-q="如果期末考“结合你从事的运动项目（以羽毛球或乒乓球为例）谈感知过程并设计测量方案”，怎么按满分四步框架作答？">🏓 示范 20 分运动感知大题满分答法</button>' +
-            '<button type="button" class="sp-ai-sugg" data-q="帮我跨章串联一下：全书哪些章节讲到了“自信心/自我效能”、“冰山图像”以及“樊振东逆转张本智和”？请附上各章跳转链接。">🔗 跨章大串联（自信心 · 正倒冰山 · 樊振东案例）</button>' +
+            '<button type="button" class="sp-ai-sugg" data-q="帮我跨章串联一下：全书哪些章节讲到了“100L 资源/双任务”、“倒 U 曲线”以及“运动认知四大支柱（感知/记忆/思维/注意）”？请附上各章跳转链接。">🔗 跨章大串联（100L 资源 · 倒 U · 运动认知四支柱）</button>' +
           '</div>' +
         '</div>' +
       '</div>' +
