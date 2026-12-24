@@ -1062,9 +1062,9 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'sp-cmp-topbtn';
-      btn.textContent = info.exists ? '🆚 对比旧版' : '🕰️ 旧版存档';
+      btn.textContent = info.exists ? '🆚 逐块对照' : '🆚 全部新旧对照';
       btn.title = info.exists ? '同屏左右对比 v2.0 新版与 v1.0 旧版' : '本章为 v2.0 新增，点击查看 v1.0 旧版目录';
-      btn.onclick = openCmpModal;
+      btn.onclick = function() { var r = getSiteRoot2(); var ch = (info.exists && info.slug !== 'index' && info.slug !== 'whiteboards' && info.slug !== '00-overview') ? ('?ch=' + info.slug) : '?ch=03-personality'; location.href = r + 'compare.html' + ch; };
       header.insertBefore(btn, header.firstChild.nextSibling);
     }
     // Also inject a permanent link to v1.0 archive at bottom of left sidebar summary
@@ -1073,7 +1073,7 @@
       var root = getSiteRoot2();
       var li = document.createElement('li');
       li.className = 'chapter sp-v1-navitem';
-      li.innerHTML = '<a href="' + root + 'v1/index.html" target="_blank" style="color:#d97706;font-weight:700;">🕰️ 完整旧版站点（v1.0 存档） ↗</a>';
+      li.innerHTML = '<a href="' + root + 'compare.html" style="color:#d97706;font-weight:700;">🆚 新旧逐块对照检查台</a>';
       summaryList.appendChild(li);
     }
   }
