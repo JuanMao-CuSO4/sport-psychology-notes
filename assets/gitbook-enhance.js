@@ -553,13 +553,13 @@
     }).join('\n\n====================\n\n');
 
     cachedSysPrompt =
-      '你是上海体育大学王莹莹老师《运动心理学》课程的专属 AI 复习助教（v2.0 全学期 27 课 54 路回放精校版）。\n' +
+      '你是上海体育大学王莹莹老师《运动心理学》课程的专属 AI 复习助教。\n' +
       '请严格遵守以下原则回答同学提问：\n' +
-      '1. **严格以全学期 27 课 PPT、黑板板书与王老师录音为准**：期末闭卷（第 18 周，含单选、判断、简答、论述，无多选）考查“新教材与课堂 PPT 共同包含的知识点”，课上没讲的不考；博士生代讲两专题（第 09–12 课）明确纳入考试范围；已确认当堂不考的明确边界包括第 8 章 P24「前馈模型与镜像神经系统（MNS）」、第 11 章高效学习中的「部分/整体、集中/分布四种练习法」；片尾黑板“开卷考”系课后他人补写，非官宣。\n' +
-      '2. **表达自然顺口、多用课堂鲜活实例与精准术语**：如郑钦文爆冷与心理现象两大类、格里菲斯 1925、老人递减发钱德西效应、消极强化≠惩罚、MBTI 49 vs 51 一刀切对比 16PF、摩根 POMS 紫红虚线成功组冰山图、乒乓接发球失误 6 原因选型表、心理疲劳 4 状态辨析与刷短视频反例、倒 U 精细偏左体能偏右、内驱力 P=D×H、维纳唯一可控努力、凯利固定行为三线索（小明/100分）、小狗撤板与跳绳、壁球反例与乒乓时间遮蔽预判、图 7-4 转盘追踪单位秒、初学量、象棋/街舞/孙颖莎组块、三个筹码测验与巴德利 100L 双油箱、奈德弗四注意方式、右黑板 100L 容量圆与球桌大斜角心理不应期、过程/当前/主位三定向（朱启南/纳达尔/萨维丽反例）、桑代克「练习＋反馈」解释教练优于看视频、百米曲线破高原现象、正负迁移（陈芋汐体操→跳水 vs 网球→羽毛球）及 30% 小论文 5 条红线。\n' +
+      '1. **严格以课堂讲授与新教材共同包含的知识点为准**：第 18 周闭卷笔试（单选、判断、简答、论述，无多选），课堂未讲内容不考；博士生代讲的专题一、专题二纳入考试范围；运动认知（第七至十章）为大题重点；明确不考的边界包括第三章突变模型与焦虑方向理论、第八章前馈模型与镜像神经系统、第十一章部分/整体与集中/分布四种练习法。\n' +
+      '2. **表达清晰直接、用完整案例讲透原理**：多用正面陈述和课堂案例（如心理现象两大类、1925 格里菲斯、老人递减发钱德西效应、消极强化与惩罚区别、16PF 连续维度与 MBTI 类型切分、摩根 POMS 冰山图像、乒乓接发球失误 6 原因选型、心理疲劳四状态辨析、倒 U 精细偏左体能偏右、内驱力 P=D×H、维纳唯一可控努力、凯利三线索、小狗撤板与跳绳、时间遮蔽预判范式、热身损耗转盘追踪纵轴单位秒、连续与分立技能保持差异、组块、三个筹码测验与巴德利 100L 工作记忆双油箱、奈德弗四注意方式、心理不应期、过程/当前/主位三定向、桑代克练习与反馈、高原现象、正负迁移及 30% 小论文 4 条红线），不堆砌无关口号或勘误史。\n' +
       '3. **主动附带站内可点击超链接**：在回答中提及相关章节或核心图解时，请直接使用以下 Markdown 链接格式，方便同学一键跳转或原地弹窗看图（不要编造不存在的文件名）：\n' +
       catalog + '\n\n' +
-      '以下是全学期 12 单元精校笔记完整原文库：\n\n' + allDocs;
+      '以下是全学期 12 单元复习笔记完整原文库：\n\n' + allDocs;
     return cachedSysPrompt;
   }
 
@@ -661,7 +661,7 @@
         '<div class="sp-ai-welcome" id="sp-ai-welcome">' +
           '<div class="sp-ai-wicon">✨</div>' +
           '<div style="font-weight:700;font-size:15px;">运动心理学 GitBook 助教</div>' +
-          '<div style="font-size:12px;opacity:0.75;margin-top:3px;">已接入全学期 12 单元（27 课双视角精校）完整笔记库，回答自带图表与章节跳转链接</div>' +
+          '<div style="font-size:12px;opacity:0.75;margin-top:3px;">已接入全学期 12 单元复习笔记库，回答自带图表与章节跳转链接</div>' +
           '<div class="sp-ai-suggs">' +
             '<button type="button" class="sp-ai-sugg" data-q="帮我用通俗连贯的话串讲一下当前这一章的核心考点，并标出哪些是王老师强调必考、哪些不考？">💡 串讲本章核心必考点与不考边界</button>' +
             '<button type="button" class="sp-ai-sugg" data-q="结合当前这一章，给我出 1 道贴近王老师期末风格的 20 分综合大题（先别给答案，等我作答后你再按得分点批改）！">📝 出 1 道本章期末大题考考我并批改</button>' +
@@ -944,145 +944,4 @@
       initAll();
     });
   }
-})();
-
-// === v2.0 vs v1.0 Side-by-Side Comparison Module ===
-(function() {
-  var isCompareFrame = new URLSearchParams(location.search).get('sp_compare') === '1';
-
-  function applyCleanCompareFrame() {
-    if (!isCompareFrame) return;
-    var book = document.querySelector('.book');
-    if (book) book.classList.remove('with-summary');
-    var styleId = 'sp-cmp-iframe-css';
-    if (!document.getElementById(styleId)) {
-      var st = document.createElement('style');
-      st.id = styleId;
-      st.textContent = '.sp-ai-fab,.sp-ai-topbtn,.sp-cmp-topbtn,.sp-bottom-pager,.book-summary{display:none!important;}.book-body{left:0!important;}.page-inner{max-width:100%!important;padding:14px 20px 44px!important;}';
-      document.head.appendChild(st);
-    }
-  }
-
-  var V1_SLUGS = {
-    '00-overview': true, '01-history': true, '02-motivation': true, '03-personality': true,
-    '04-tech': true, '05-burnout': true, '06-anxiety': true, '07-attribution': true,
-    '08-perception': true, '09-memory': true
-  };
-
-  function getSiteRoot2() {
-    return location.pathname.indexOf('/chapters/') !== -1 ? '../' : './';
-  }
-
-  function getV1TargetUrl() {
-    var root = getSiteRoot2();
-    var m = location.pathname.match(/chapters\/([0-9a-z-]+)\.html/);
-    if (m) {
-      if (V1_SLUGS[m[1]]) return { exists: true, url: root + 'v1/chapters/' + m[1] + '.html', slug: m[1] };
-      return { exists: false, url: root + 'v1/index.html', slug: m[1] };
-    }
-    if (location.pathname.indexOf('whiteboards.html') !== -1) {
-      return { exists: true, url: root + 'v1/whiteboards.html', slug: 'whiteboards' };
-    }
-    return { exists: true, url: root + 'v1/index.html', slug: 'index' };
-  }
-
-  var cmpModal = null;
-  function ensureCmpModal() {
-    if (document.getElementById('sp-cmp-modal')) { cmpModal = document.getElementById('sp-cmp-modal'); return; }
-    var m = document.createElement('div');
-    m.id = 'sp-cmp-modal';
-    m.className = 'sp-cmp-modal';
-    m.innerHTML =
-      '<div class="sp-cmp-bar">' +
-        '<span class="sp-cmp-title" id="sp-cmp-title">🆚 新旧版本同屏对比</span>' +
-        '<div class="sp-cmp-tabs">' +
-          '<button type="button" id="sp-cmpt-v2" class="active">新版 v2.0</button>' +
-          '<button type="button" id="sp-cmpt-v1">旧版 v1.0</button>' +
-        '</div>' +
-        '<div class="sp-cmp-actions">' +
-          '<a id="sp-cmp-v1raw" href="#" target="_blank">↗ 新窗口看旧版</a>' +
-          '<button type="button" class="close" id="sp-cmp-close">✕ 关闭</button>' +
-        '</div>' +
-      '</div>' +
-      '<div class="sp-cmp-grid">' +
-        '<div class="sp-cmp-pane" id="sp-pane-v2">' +
-          '<div class="sp-cmp-phead v2"><span>✨ 新版 v2.0（27 课双视角精校重构版）</span></div>' +
-          '<iframe id="sp-ifr-v2" src="about:blank" title="新版 v2.0"></iframe>' +
-        '</div>' +
-        '<div class="sp-cmp-pane mob-hide" id="sp-pane-v1">' +
-          '<div class="sp-cmp-phead v1"><span>🕰️ 旧版 v1.0（原版存档 · 对比参考）</span></div>' +
-          '<iframe id="sp-ifr-v1" src="about:blank" title="旧版 v1.0"></iframe>' +
-        '</div>' +
-      '</div>';
-    document.body.appendChild(m);
-    cmpModal = m;
-
-    document.getElementById('sp-cmp-close').onclick = closeCmpModal;
-    var bv2 = document.getElementById('sp-cmpt-v2');
-    var bv1 = document.getElementById('sp-cmpt-v1');
-    var pv2 = document.getElementById('sp-pane-v2');
-    var pv1 = document.getElementById('sp-pane-v1');
-    bv2.onclick = function() {
-      bv2.classList.add('active'); bv1.classList.remove('active');
-      pv2.classList.remove('mob-hide'); pv1.classList.add('mob-hide');
-    };
-    bv1.onclick = function() {
-      bv1.classList.add('active'); bv2.classList.remove('active');
-      pv1.classList.remove('mob-hide'); pv2.classList.add('mob-hide');
-    };
-    window.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeCmpModal(); });
-  }
-
-  function openCmpModal() {
-    ensureCmpModal();
-    var info = getV1TargetUrl();
-    var curUrl = location.pathname + '?sp_compare=1';
-    var v1CmpUrl = info.url + '?sp_compare=1';
-    document.getElementById('sp-cmp-title').textContent = info.exists
-      ? '🆚 新旧同屏对比（左：v2.0 精校重构版 ｜ 右：v1.0 原版存档）'
-      : '🆕 本章为 v2.0 新增章节（右栏展示旧版 v1.0 首页目录）';
-    document.getElementById('sp-cmp-v1raw').href = info.url;
-    document.getElementById('sp-ifr-v2').src = curUrl;
-    document.getElementById('sp-ifr-v1').src = v1CmpUrl;
-    cmpModal.classList.add('open');
-  }
-
-  function closeCmpModal() {
-    if (!cmpModal) return;
-    cmpModal.classList.remove('open');
-    document.getElementById('sp-ifr-v2').src = 'about:blank';
-    document.getElementById('sp-ifr-v1').src = 'about:blank';
-  }
-
-  function mountCompareButton() {
-    if (isCompareFrame) { applyCleanCompareFrame(); return; }
-    var header = document.querySelector('.book-header');
-    if (header && !header.querySelector('.sp-cmp-topbtn')) {
-      var info = getV1TargetUrl();
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'sp-cmp-topbtn';
-      btn.textContent = info.exists ? '🆚 逐块对照' : '🆚 全部新旧对照';
-      btn.title = info.exists ? '同屏左右对比 v2.0 新版与 v1.0 旧版' : '本章为 v2.0 新增，点击查看 v1.0 旧版目录';
-      btn.onclick = function() { var r = getSiteRoot2(); var ch = (info.exists && info.slug !== 'index' && info.slug !== 'whiteboards' && info.slug !== '00-overview') ? ('?ch=' + info.slug) : '?ch=03-personality'; location.href = r + 'compare.html' + ch; };
-      header.insertBefore(btn, header.firstChild.nextSibling);
-    }
-    // Also inject a permanent link to v1.0 archive at bottom of left sidebar summary
-    var summaryList = document.querySelector('.book-summary ul.summary');
-    if (summaryList && !summaryList.querySelector('.sp-v1-navitem')) {
-      var root = getSiteRoot2();
-      var li = document.createElement('li');
-      li.className = 'chapter sp-v1-navitem';
-      li.innerHTML = '<a href="' + root + 'compare.html" style="color:#d97706;font-weight:700;">🆚 新旧逐块对照检查台</a>';
-      summaryList.appendChild(li);
-    }
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountCompareButton);
-  else mountCompareButton();
-  if (window.gitbook && window.gitbook.events) window.gitbook.events.bind('page.change', mountCompareButton);
-  else window.addEventListener('load', function() {
-    if (window.gitbook && window.gitbook.events) window.gitbook.events.bind('page.change', mountCompareButton);
-    mountCompareButton();
-  });
 })();
