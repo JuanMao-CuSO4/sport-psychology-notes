@@ -860,13 +860,13 @@
       "updated": 1763313600000,
       "link": null,
       "locked": false,
-      "text": "警惕常见误判",
+      "text": "常见归因偏差",
       "fontSize": 12,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top",
       "containerId": null,
-      "originalText": "警惕常见误判",
+      "originalText": "常见归因偏差",
       "lineHeight": 1.25
     },
     {

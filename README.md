@@ -1,13 +1,13 @@
-# 📘 《运动心理学》全学期 27 课精校电子书与 Excalidraw 交互白板（v2.0）
+# 📘 《运动心理学》期末复习笔记与交互白板
 
-- 🌐 **在线 GitBook / HonKit 电子书站点（内置 DeepSeek-V4.1-Flash / V4-Pro 全书 AI 助教 ＋ 手机卡片适配）**：  
+- 🌐 **在线 GitBook 电子书站点（内置 DeepSeek-V4.1-Flash / V4-Pro 全书 AI 助教 ＋ 手机卡片适配）**：  
   👉 **https://juanmao-cuso4.github.io/sport-psychology-notes/**
-- 📑 **标准 GitBook 目录索引**：[SUMMARY.md](./SUMMARY.md)
-- 📄 **单文件完整总汇版（双端同步主档，12 单元全集）**：[运动心理学-已讲章节全套追问与三图总汇.md](./运动心理学-已讲章节全套追问与三图总汇.md)
+- 📑 **标准目录索引**：[SUMMARY.md](./SUMMARY.md)
+- 📄 **单文件完整总汇版（12 单元全集）**：[运动心理学-已讲章节全套追问与三图总汇.md](./运动心理学-已讲章节全套追问与三图总汇.md)
 
 ## 📚 分章直达索引（全学期 12 单元 + 全局导图）
 
-1. [00 · 全局章节脉络闭环与新旧教材对照](./chapters/00-overview.md)
+1. [00 · 全局章节脉络与章节号对照](./chapters/00-overview.md)
 2. [01 · 第一章《运动心理学的简史与任务》](./chapters/01-history.md)
 3. [02 · 第二章《运动活动的动机》](./chapters/02-motivation.md)
 4. [03 · 课件第六章（课本第七章）《运动员的人格特征》](./chapters/03-personality.md)
