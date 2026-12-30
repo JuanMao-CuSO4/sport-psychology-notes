@@ -1,12 +1,13 @@
 # Summary
 
 * [📘 课程导读与目录总览](README.md)
-* [00 · 全局章节脉络闭环](chapters/00-overview.md)
+* [🎯 期末考试重点汇总（结课最终版）](运动心理学-期末考试重点汇总.md)
+* [00 · 全局章节脉络与考情](chapters/00-overview.md)
 * [01 · 第一章：简史与任务](chapters/01-history.md)
 * [02 · 第二章：运动活动的动机](chapters/02-motivation.md)
 * [03 · 第六章：运动员的人格特征](chapters/03-personality.md)
 * [04 · 专题一：研究与调控新技术](chapters/04-tech.md)
-* [05 · 专题二：心理疲劳、倦怠与恢复](chapters/05-burnout.md)
+* [05 · 专题二：心理疲劳与恢复（不考拓展）](chapters/05-burnout.md)
 * [06 · 第三章：应激、唤醒及焦虑](chapters/06-anxiety.md)
 * [07 · 第四章：训练比赛的归因](chapters/07-attribution.md)
 * [08 · 第七章：运动活动的感知过程](chapters/08-perception.md)
@@ -14,3 +15,4 @@
 * [10 · 第九章：运动活动的思维过程](chapters/10-thinking.md)
 * [11 · 第十章：运动活动的注意状态](chapters/11-attention.md)
 * [12 · 第十一章：动作技能形成与作业](chapters/12-motor-skill.md)
+* [13 · 第十二章：心理技能训练](chapters/13-pst.md)
